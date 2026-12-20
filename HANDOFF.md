@@ -30,5 +30,9 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 - **Owner likes the smooth/cartoony art (2026-12-20)**: Word Road MAY switch to that look later, not yet. Test page `smooth.html` (owner request, A02-01): BUILT on `split`. Link: https://mjmpercussion-s.github.io/word-road/smooth.html . Simplified on purpose (Spanish, English→Spanish, 3 lives, missed words). Owner decides whether the real game should switch to this style.
 - Then French, German, Swedish, Korean (words only), then Spanish (Spain).
 
+## Saved pixel-art version
+- Git tag **`pixel-art-v1`** = Word Road exactly as it was with the pixel art (2026-12-20). If the game switches to the cartoony look and the owner wants pixels back, restore from this tag (e.g. `git checkout pixel-art-v1 -- index.html`, then re-apply any newer word/feature changes). View it: https://github.com/mjmpercussion-s/word-road/tree/pixel-art-v1
+- If the switch happens, plan it so the art is one swappable layer (drawing code separate from game logic); then a PIXEL / SMOOTH setting is possible too.
+
 ## Chat log
 - A02-01: Word Road split (copy Spanish out of A01, language picker, menu links between the two apps)
