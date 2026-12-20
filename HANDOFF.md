@@ -5,10 +5,10 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 **About the owner:** new to coding: explain every step simply. Accuracy first, then speed; ask rather than guess; be blunt. Progress update every 5–10 min on long tasks. Never put the owner's private email anywhere; commit identity `mjmpercussion-s <mjmpercussion-s@users.noreply.github.com>`.
 
 ## Status (2026-12-20, A02-01)
-- Built on test branch **`split`** (NOT live). Test link: https://raw.githack.com/mjmpercussion-s/word-road/split/index.html
+- **LIVE on `main` (owner said "merge", 2026-12-20).** Future work: use a test branch first (owner's process), merge on "merge".
 - Play link once merged to `main` and GitHub Pages is on (Settings → Pages → Deploy from branch `main`, folder `/`): https://mjmpercussion-s.github.io/word-road/
 - Repo is Public (needed for free GitHub Pages).
-- Catch Me If You Can's matching changes are on its branch `wordroad-split`. Merge BOTH together when the owner says "merge".
+- Catch Me If You Can's matching changes were merged to its `main` at the same time.
 
 ## What's in the app
 - `index.html`: the whole game (copied from A01 `main` at commit d7ece3e, incl. the location tag).
@@ -26,9 +26,8 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 - NOT yet tested: real phones; the live links (bests carrying over between the two live apps).
 
 ## Next
-- Owner tests both test links on a phone, then says "merge".
 - After merge: turn on GitHub Pages; update the friends' guide play link to Word Road; owner re-pastes `Code.gs` (new Language column) when they deploy the sheet.
-- Smooth/cartoony-art test version (owner request, A02-01).
+- **Owner likes the smooth/cartoony art (2026-12-20)**: Word Road MAY switch to that look later, not yet. Test page `smooth.html` (owner request, A02-01): BUILT on `split`. Link: https://mjmpercussion-s.github.io/word-road/smooth.html . Simplified on purpose (Spanish, English→Spanish, 3 lives, missed words). Owner decides whether the real game should switch to this style.
 - Then French, German, Swedish, Korean (words only), then Spanish (Spain).
 
 ## Chat log
