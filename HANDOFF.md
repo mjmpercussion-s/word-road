@@ -31,7 +31,7 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 - Then French, German, Swedish, Korean (words only), then Spanish (Spain).
 
 ## Saved pixel-art version
-- Git tag **`pixel-art-v1`** = Word Road exactly as it was with the pixel art (2026-12-20). If the game switches to the cartoony look and the owner wants pixels back, restore from this tag (e.g. `git checkout pixel-art-v1 -- index.html`, then re-apply any newer word/feature changes). View it: https://github.com/mjmpercussion-s/word-road/tree/pixel-art-v1
+- Git branch **`pixel-art-v1`** (a frozen copy; never build on it) = Word Road exactly as it was with the pixel art (2026-12-20). If the game switches to the cartoony look and the owner wants pixels back, restore from this tag (e.g. `git checkout pixel-art-v1 -- index.html`, then re-apply any newer word/feature changes). View it: https://github.com/mjmpercussion-s/word-road/tree/pixel-art-v1
 - If the switch happens, plan it so the art is one swappable layer (drawing code separate from game logic); then a PIXEL / SMOOTH setting is possible too.
 
 ## Chat log
