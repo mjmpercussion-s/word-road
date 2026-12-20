@@ -28,7 +28,7 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 ## Next
 - Owner tests both test links on a phone, then says "merge".
 - After merge: turn on GitHub Pages; update the friends' guide play link to Word Road; owner re-pastes `Code.gs` (new Language column) when they deploy the sheet.
-- Smooth/cartoony-art test version (owner request, A02-01).
+- Smooth/cartoony-art test page `smooth.html` (owner request, A02-01): BUILT on `split`. Test link: https://raw.githack.com/mjmpercussion-s/word-road/split/smooth.html . Simplified on purpose (Spanish, English→Spanish, 3 lives, missed words). Owner decides whether the real game should switch to this style.
 - Then French, German, Swedish, Korean (words only), then Spanish (Spain).
 
 ## Chat log
