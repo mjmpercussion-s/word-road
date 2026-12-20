@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Word Road (question test)</title>
+<!-- TEST PAGE (owner request, A02-01): two ways to show the answer signs without hiding them behind the question box.
+     FADE + PAUSE: signs fade in under the box, wait a moment, then drive down.
+     HORIZON: the road goes back to a horizon under the box; signs fade in far away (but not tiny) and grow as they come.
+     Simplified on purpose; the real game (index.html) is not changed. Uses words.csv and questions.csv. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b2d42;--card:#fffdf7;--muted:#8d8a80;--orange:#ff8a3d;--orangeDark:#c95f1c;--good:#2fbf71;--bad:#ef4b4b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#f3c47a;overscroll-behavior:none}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
+#stage{position:relative;height:100dvh;width:100vw;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 10px) 10px 0;pointer-events:none}
+.pill{background:var(--card);border-radius:18px;padding:5px 12px;font-weight:700;font-size:20px;box-shadow:0 3px 0 #0003;text-align:center;line-height:1.1}
+.pill small{display:block;font-size:10px;color:var(--muted);letter-spacing:.12em}
+#hearts{color:var(--bad);letter-spacing:2px}
+#hearts i{color:#d9d4c7;font-style:normal}
+#qcard{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translateX(-50%);background:var(--card);border-radius:20px;padding:8px 16px 10px;text-align:center;box-shadow:0 5px 0 #0002,0 10px 24px #0002;width:min(56%,280px);pointer-events:none;z-index:3}
+#qcard small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+#qcard b{display:block;font-size:26px;font-weight:700;line-height:1.15;margin-top:2px}
+#qcard .hint{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:3px}
+.blank{display:inline-block;width:2.1em;border-bottom:3px solid currentColor;margin:0 .1em;transform:translateY(-.12em)}
+#qcard.pop{animation:pop .3s ease-out}
+@keyframes pop{0%{transform:translateX(-50%) scale(.9)}100%{transform:translateX(-50%) scale(1)}}
+#tag{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);background:#2b2d42cc;color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;pointer-events:none;white-space:nowrap}
+#toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:30px;font-weight:700;color:#fff;text-shadow:0 3px 0 #0004,0 0 12px #0004;opacity:0;pointer-events:none;white-space:nowrap}
+#toast.on{animation:toast .9s ease-out}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%)}}
+.ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:#2b2d4266;text-align:center;z-index:5}
+.ov.on{display:flex}
+.panel{background:var(--card);border-radius:28px;padding:20px 20px 18px;width:min(360px,100%);box-shadow:0 6px 0 #0002,0 18px 40px #0003;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:94dvh;overflow-y:auto}
+h1{margin:0;font-size:34px;line-height:1.05;color:var(--orange)}
+h2{margin:0;font-size:28px}
+.sub{margin:0;color:var(--muted);font-weight:600}
+.btn{font:inherit;font-weight:700;font-size:19px;border:0;border-radius:999px;padding:12px 26px;background:var(--orange);color:#fff;box-shadow:0 5px 0 var(--orangeDark);cursor:pointer;width:100%}
+.btn small{display:block;font-size:12px;font-weight:600;opacity:.9;margin-top:2px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--orangeDark)}
+.btn.alt{background:#e9e4d6;color:var(--ink);box-shadow:0 5px 0 #c9c2ad;font-size:16px}
+.big{font-size:46px;font-weight:700;margin:0;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:5px 4px;border-top:1px solid #0001;text-align:left}
+td:last-child{text-align:right;color:var(--good);font-weight:700}
+.note{font-size:13px;color:var(--muted);margin:0}
+a{color:var(--orange)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="hud"><div class="pill"><small>SCORE</small><span id="score">0</span></div><div class="pill"><small>LIVES</small><span id="hearts"></span></div></div>
+  <div id="qcard" hidden><small id="qpre">IN SPANISH:</small><b id="qword"></b><span class="hint" id="qhint"></span></div>
+  <div id="tag" hidden></div>
+  <div id="toast"></div>
+  <div class="ov on" id="ovStart"><div class="panel">
+    <h1>Question test</h1>
+    <p class="sub">Two ways to show the answers without hiding them behind the question box. Try both.</p>
+    <button class="btn" data-style="fade">FADE + PAUSE<small>signs fade in under the box, wait, then drive</small></button>
+    <button class="btn" data-style="horizon">HORIZON<small>signs come from far away and grow</small></button>
+    <p class="note">Tap left or right side to change lanes.<br>This is only a test page. <a href="index.html">Back to Word Road</a></p>
+  </div></div>
+  <div class="ov" id="ovOver"><div class="panel">
+    <h2>Out of lives!</h2>
+    <p class="big" id="final">0</p>
+    <p class="sub" id="stats"></p>
+    <table id="missed"></table>
+    <button class="btn" id="again">PLAY AGAIN</button>
+    <button class="btn alt" id="home">TRY THE OTHER ONE</button>
+  </div></div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const cv = $('c'), g = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function fit() { DPR = Math.min(3, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+addEventListener('resize', fit); fit();
+
+// ---------- Questions: translate words (words.csv) + fill-the-gap sentences (questions.csv) ----------
+let WORDS = [{en: 'dog', es: 'perro', cat: 'a'}, {en: 'cat', es: 'gato', cat: 'a'}, {en: 'bird', es: 'pájaro', cat: 'a'}, {en: 'red', es: 'rojo', cat: 'c'}, {en: 'blue', es: 'azul', cat: 'c'}];
+let GAPS = [{shown: '___ libro', ans: 'el', wrong: 'la', hint: 'book'}, {shown: '___ mesa', ans: 'la', wrong: 'el', hint: 'table'}, {shown: 'Yo ___ cansado.', ans: 'estoy', wrong: 'soy', hint: 'I am tired.'}];
+function parseCSV(t) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (ch === '"') q = false; else f += ch; }
+    else if (ch === '"') q = true; else if (ch === ',') { row.push(f); f = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+fetch('words.csv').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+  const ws = parseCSV(t).slice(1).filter(r => r[0] && r[1] && !r[4] && (r[3] || '').trim() === 'Easy').map(r => ({en: r[0].trim(), es: r[1].trim(), cat: r[2].trim()}));
+  if (ws.length > 20) WORDS = ws;
+}).catch(() => {});
+fetch('questions.csv').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+  const qs = parseCSV(t).slice(1).filter(r => ['ella', 'serestar', 'qword'].includes(r[0]) && (r[5] || '').trim() === 'Easy' && r[1].includes('_'))
+    .map(r => ({shown: r[1], ans: r[2], wrong: r[3], hint: r[4]}));
+  if (qs.length > 10) GAPS = qs;
+}).catch(() => {});
+
+// ---------- State ----------
+let style = 'fade', state = 'title', lane = 1, carX = 0, scroll = 0, lives = 3, score = 0, streak = 0, correct = 0, asked = 0;
+let gate = null, nextIn = 0, missed = [], recent = [], parts = [], deco = [], shake = 0;
+const READ_T = 5.2;                 // seconds from the signs appearing until they reach the car (same in both styles)
+const HOLD_T = 1.0, FADE_T = .45;   // FADE + PAUSE: how long the signs wait under the box, and the fade-in time
+const MIN_SCALE = .55;              // HORIZON: how big a sign is when it first appears far away (1 = full size). Real distance would be ~.2
+const roadW = () => Math.min(W * .84, 430);
+const carY = () => H - 150;
+const qBottom = () => { const q = $('qcard'); return q.hidden ? 120 : q.offsetTop + q.offsetHeight; };
+const horizonY = () => qBottom() + 14;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const blankHTML = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/_{2,}/g, '<span class="blank"></span>');   // one plain line, no letter count
+
+function newGate() {
+  let q;
+  if (Math.random() < .5) {
+    const pool = WORDS.filter(w => !recent.includes(w.en)), w = pool[Math.random() * pool.length | 0] || WORDS[0];
+    let others = WORDS.filter(o => o.cat === w.cat && o.es !== w.es); if (!others.length) others = WORDS.filter(o => o.es !== w.es);
+    q = {pre: 'IN SPANISH:', text: w.en, hint: '', ans: w.es, wrong: others[Math.random() * others.length | 0].es, key: w.en, miss: w.en};
+  } else {
+    const pool = GAPS.filter(x => !recent.includes(x.shown)), x = pool[Math.random() * pool.length | 0] || GAPS[0];
+    q = {pre: 'FILL THE GAP:', text: x.shown, hint: x.hint, ans: x.ans, wrong: x.wrong, key: x.shown, miss: x.shown};
+  }
+  recent.push(q.key); if (recent.length > 14) recent.shift();
+  const side = Math.random() < .5 ? 0 : 2;
+  gate = {q, side, words: side === 0 ? [q.ans, q.wrong] : [q.wrong, q.ans], t: 0, done: false, hit: -1, y: 0, k: 1, a: 0};
+  $('qpre').textContent = q.pre; $('qword').innerHTML = blankHTML(q.text); $('qhint').textContent = q.hint; $('qcard').hidden = false;
+  $('qcard').classList.remove('pop'); void $('qcard').offsetWidth; $('qcard').classList.add('pop');
+}
+function start(st) {
+  style = st; state = 'play'; lane = 1; carX = laneX(1, carY()); lives = 3; score = 0; streak = 0; correct = 0; asked = 0; missed = []; parts = [];
+  nextIn = .5; gate = null; hud();
+  $('tag').textContent = style === 'fade' ? 'Test: FADE + PAUSE' : 'Test: HORIZON'; $('tag').hidden = false;
+  $('ovStart').classList.remove('on'); $('ovOver').classList.remove('on');
+}
+function hud() { $('score').textContent = score; $('hearts').innerHTML = '♥'.repeat(lives) + `<i>${'♥'.repeat(3 - lives)}</i>`; }
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
+function burst(x, y, cols, n = 22) { for (let i = 0; i < n; i++) { const a = rnd(0, 7), s = rnd(80, 260); parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, r: rnd(3, 7), life: rnd(.5, 1), col: cols[i % cols.length]}); } }
+function gameOver() {
+  state = 'over'; $('qcard').hidden = true; $('tag').hidden = true;
+  $('final').textContent = score; $('stats').textContent = `${correct} right out of ${asked}`;
+  $('missed').innerHTML = '';
+  for (const q of missed) { const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'); a.innerHTML = blankHTML(q.miss); b.textContent = q.ans; tr.append(a, b); $('missed').append(tr); }
+  setTimeout(() => $('ovOver').classList.add('on'), 700);
+}
+
+// ---------- Where things are on screen ----------
+// HORIZON: the road narrows toward a horizon line just under the question box.
+// p = 0 at the horizon, 1 at the car. Screen height follows p^1.7 (things far away move slowly, close ones fast).
+const persp = p => Math.pow(p, 1.7);
+function roadHalfAt(y) {
+  if (style !== 'horizon' || state === 'title') return roadW() / 2;
+  const hy = horizonY(), f = Math.max(0, (y - hy) / (carY() - hy));
+  return roadW() / 2 * (.38 + .62 * f);        // 38% wide at the horizon
+}
+const laneX = (i, y) => W / 2 + (i - 1) * roadHalfAt(y) * 2 / 3;
+
+// ---------- Update ----------
+function update(dt) {
+  const v = state === 'play' ? 200 : 70;
+  scroll += v * dt;
+  if (!deco.length || deco[deco.length - 1].p > .12) deco.push({p: 0, side: Math.random() < .5 ? -1 : 1, off: rnd(1.12, 1.5), k: Math.random() < .5 ? 'tree' : 'cactus'});
+  for (const d of deco) d.p += dt * .32;
+  deco = deco.filter(d => d.p < 1.25);
+  carX += (laneX(lane, carY()) - carX) * Math.min(1, dt * 14);
+  for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; p.life -= dt; }
+  parts = parts.filter(p => p.life > 0);
+  shake = Math.max(0, shake - dt);
+  if (state !== 'play') return;
+  if (!gate) { if ((nextIn -= dt) <= 0) newGate(); return; }
+  gate.t += dt;
+  const top = qBottom() + 40, end = carY() - 40;
+  if (style === 'fade') {
+    gate.a = Math.min(1, gate.t / FADE_T); gate.k = 1;
+    const m = Math.max(0, gate.t - HOLD_T) / READ_T;           // after the pause, drive down at the usual pace
+    gate.y = top + (end - top) * m;
+  } else {
+    const p = Math.min(1.2, gate.t / (READ_T + HOLD_T));         // same total time as FADE + PAUSE
+    gate.a = Math.min(1, gate.t / FADE_T);
+    gate.y = horizonY() + 22 + (end - horizonY() - 22) * persp(p);
+    gate.k = MIN_SCALE + (1 - MIN_SCALE) * persp(Math.min(1, p));
+  }
+  if (!gate.done && gate.y >= end) {
+    gate.done = true; asked++;
+    if (lane === gate.side) { streak++; correct++; score += 10 * Math.min(5, 1 + Math.floor(streak / 3)); toast('¡Correcto!'); burst(laneX(lane, end), end, ['#ffd23f', '#2fbf71', '#fff', '#ff8a3d']); }
+    else { lives--; streak = 0; missed.push(gate.q); shake = .35; toast(`${gate.q.ans}`); burst(laneX(lane, end), end, ['#ef4b4b', '#fff', '#2b2d42'], 16); }
+    gate.hit = lane; hud();
+    if (lives <= 0) gameOver();
+  }
+  if (gate.done && gate.y > H + 80) { gate = null; nextIn = .3; lane = 1; }
+}
+
+// ---------- Drawing ----------
+function rr(x, y, w, h, r) { g.beginPath(); if (g.roundRect) return g.roundRect(x, y, w, h, r); r = Math.min(r, w / 2, h / 2); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function blob(x, y, rx, ry) { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); }
+function drawWorld() {
+  const hz = style === 'horizon' && state !== 'title' ? horizonY() : -10;
+  g.fillStyle = '#f3c47a'; g.fillRect(0, 0, W, H);
+  if (hz > 0) {                                                  // sky + far hills above the horizon
+    const sk = g.createLinearGradient(0, 0, 0, hz); sk.addColorStop(0, '#8fd0ff'); sk.addColorStop(1, '#d7f0ff');
+    g.fillStyle = sk; g.fillRect(0, 0, W, hz);
+    g.fillStyle = '#e9b86d'; g.beginPath(); g.moveTo(0, hz);
+    for (let x = 0; x <= W; x += 20) g.lineTo(x, hz - 10 - 8 * Math.sin(x / 45) - 5 * Math.sin(x / 17)); g.lineTo(W, hz); g.fill();
+  }
+  // road as a stack of thin rows, so it can narrow toward the horizon
+  const top = Math.max(0, hz);
+  for (let y = top; y < H; y += 3) {
+    const h = roadHalfAt(y), x0 = W / 2 - h;
+    g.fillStyle = '#5d6271'; g.fillRect(x0, y, h * 2, 3.5);
+    const kw = Math.max(3, h * .05), band = ((y + scroll * (style === 'horizon' ? .5 + .5 * persp(Math.max(0, (y - top) / (carY() - top))) : 1)) % 40) < 20;
+    g.fillStyle = band ? '#f05a5a' : '#fffdf7'; g.fillRect(x0 - kw, y, kw, 3.5); g.fillRect(x0 + h * 2, y, kw, 3.5);
+    if (((y + scroll) % 60) < 26) { g.fillStyle = '#fffdf2'; const lw = Math.max(2, h * .025); g.fillRect(W / 2 - h / 3 - lw / 2, y, lw, 3.5); g.fillRect(W / 2 + h / 3 - lw / 2, y, lw, 3.5); }
+  }
+  // roadside trees and cacti (they also come from the horizon in HORIZON)
+  for (const d of deco) {
+    const y = top + (H + 40 - top) * persp(Math.min(1, d.p)), s = style === 'horizon' && state !== 'title' ? .45 + .75 * persp(Math.min(1, d.p)) : 1;
+    const x = W / 2 + d.side * (roadHalfAt(y) * d.off + 18 * s);
+    if (x < -30 || x > W + 30) continue;
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.fillStyle = 'rgba(60,30,10,.18)'; blob(3, 10, 16, 6);
+    if (d.k === 'tree') { g.fillStyle = '#9a6a3f'; rr(-3, -4, 6, 14, 3); g.fill(); g.fillStyle = '#3e9b4f'; blob(0, -14, 15, 15); g.fillStyle = '#4fb35f'; blob(-4, -18, 9, 9); }
+    else { g.fillStyle = '#3e9b4f'; rr(-4, -26, 8, 34, 4); g.fill(); rr(-13, -16, 6, 14, 3); g.fill(); rr(-13, -6, 10, 5, 2.5); g.fill(); rr(7, -20, 6, 12, 3); g.fill(); rr(4, -11, 9, 5, 2.5); g.fill(); }
+    g.restore();
+  }
+}
+function drawGate() {
+  if (!gate) return;
+  const y = gate.y, k = gate.k, lw = roadHalfAt(y) * 2 / 3, bh = 56 * k;   // lw: lane width here (narrower near the horizon)
+  g.save(); g.globalAlpha = gate.a;
+  // barrier in the middle lane
+  const mw = lw * .7, mx = W / 2 - mw / 2, my = y + bh * .25;
+  g.save(); rr(mx, my, mw, 18 * k, 9 * k); g.clip(); g.fillStyle = '#fffdf7'; g.fillRect(mx, my, mw, 18 * k);
+  g.fillStyle = '#f05a5a'; for (let i = -2; i < 14; i++) { g.beginPath(); g.moveTo(mx + i * 12 * k, my + 18 * k); g.lineTo(mx + i * 12 * k + 6 * k, my + 18 * k); g.lineTo(mx + i * 12 * k + 12 * k, my); g.lineTo(mx + i * 12 * k + 6 * k, my); g.fill(); }
+  g.restore();
+  for (const i of [0, 2]) {
+    const word = gate.words[i === 0 ? 0 : 1], w2 = (roadW() / 3 - 14) * k, x = laneX(i, y) - w2 / 2;   // signs start at MIN_SCALE size, bigger than true distance would make them
+    const hit = gate.hit === i, right = gate.side === i;
+    g.fillStyle = '#00000026'; rr(x + 3, y - bh / 2 + 5, w2, bh, 16 * k); g.fill();
+    g.fillStyle = hit ? (right ? '#2fbf71' : '#ef4b4b') : '#fffdf7'; rr(x, y - bh / 2, w2, bh, 16 * k); g.fill();
+    g.fillStyle = hit ? '#fff' : '#2b2d42'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    let fs = Math.round(26 * k); g.font = `700 ${fs}px Fredoka, system-ui, sans-serif`;
+    while (g.measureText(word).width > w2 - 12 && fs > 10) { fs--; g.font = `700 ${fs}px Fredoka, system-ui, sans-serif`; }
+    g.fillText(word, x + w2 / 2, y + 1);
+  }
+  g.restore();
+}
+function drawCar() {
+  const x = carX, y = carY(), tilt = (laneX(lane, y) - carX) / 300;
+  g.save(); g.translate(x, y); g.rotate(tilt);
+  g.fillStyle = '#00000030'; blob(4, 8, 30, 46);
+  g.fillStyle = '#2b2d42'; for (const [a, b] of [[-25, -24], [25, -24], [-25, 22], [25, 22]]) { rr(a - 6, b - 10, 12, 20, 6); g.fill(); }
+  const body = g.createLinearGradient(-24, 0, 24, 0); body.addColorStop(0, '#2f6fe0'); body.addColorStop(.5, '#4f8ff7'); body.addColorStop(1, '#2f6fe0');
+  g.fillStyle = body; rr(-24, -42, 48, 84, 20); g.fill();
+  g.fillStyle = '#bfe3ff'; rr(-17, -24, 34, 18, 8); g.fill(); g.fillStyle = '#9fcff5'; rr(-16, 16, 32, 12, 6); g.fill();
+  g.fillStyle = '#3a7cea'; rr(-16, -4, 32, 18, 7); g.fill(); g.fillStyle = '#ffffff55'; rr(-12, -2, 9, 14, 4); g.fill();
+  g.fillStyle = '#fff6b0'; blob(-14, -38, 5, 5); blob(14, -38, 5, 5); g.fillStyle = '#ff6b6b'; rr(-19, 36, 9, 5, 2); g.fill(); rr(10, 36, 9, 5, 2); g.fill();
+  g.restore();
+}
+function draw() {
+  g.save(); if (shake > 0) g.translate(rnd(-1, 1) * shake * 16, rnd(-1, 1) * shake * 16);
+  drawWorld(); drawGate(); drawCar();
+  for (const p of parts) { g.globalAlpha = Math.max(0, Math.min(1, p.life * 2)); g.fillStyle = p.col; blob(p.x, p.y, p.r, p.r); }
+  g.globalAlpha = 1; g.restore();
+}
+
+// ---------- Controls ----------
+function steer(d) { if (state !== 'play' || !gate || gate.done) return; lane = Math.max(0, Math.min(2, lane + d)); }
+$('stage').addEventListener('pointerdown', e => { if (e.target.closest('button, a, .panel')) return; steer(e.clientX < W / 2 ? -1 : 1); });
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft') steer(-1); else if (e.key === 'ArrowRight') steer(1); });
+for (const b of document.querySelectorAll('[data-style]')) b.addEventListener('click', () => start(b.dataset.style));
+$('again').addEventListener('click', () => start(style));
+$('home').addEventListener('click', () => { state = 'title'; $('ovOver').classList.remove('on'); $('ovStart').classList.add('on'); });
+let last = performance.now();
+function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt); draw(); requestAnimationFrame(frame); }
+carX = W / 2; hud(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
