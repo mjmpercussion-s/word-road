@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Word Road (smooth test)</title>
+<!-- TEST PAGE (owner request, A02-01): a simplified Word Road with smooth, cartoony art instead of pixel art.
+     Separate from index.html; uses words.csv. Spanish, English -> Spanish only. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b2d42;--card:#fffdf7;--accent:#ff8a3d;--good:#2fbf71;--bad:#ef4b4b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#79c96a;overscroll-behavior:none}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
+#stage{position:relative;height:100dvh;width:100vw;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none}
+.pill{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:18px;box-shadow:0 3px 0 #0002}
+#hearts{color:var(--bad);letter-spacing:2px}
+#hearts i{color:#d9d4c7;font-style:normal}
+#qcard{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translateX(-50%);background:var(--card);border-radius:22px;padding:10px 22px 12px;text-align:center;box-shadow:0 5px 0 #0002,0 10px 24px #0002;min-width:62%;max-width:92%;pointer-events:none}
+#qcard small{display:block;font-size:13px;font-weight:600;color:#8d8a80;letter-spacing:.5px}
+#qcard b{display:block;font-size:30px;font-weight:700;line-height:1.15}
+#qcard.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:translateX(-50%) scale(.85)}60%{transform:translateX(-50%) scale(1.06)}100%{transform:translateX(-50%) scale(1)}}
+#toast{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:34px;font-weight:700;color:#fff;text-shadow:0 3px 0 #0003;opacity:0;pointer-events:none;white-space:nowrap}
+#toast.on{animation:toast .9s ease-out}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%)}}
+.ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:#2b2d4266;text-align:center}
+.ov.on{display:flex}
+.panel{background:var(--card);border-radius:28px;padding:22px 22px 20px;width:min(360px,100%);box-shadow:0 6px 0 #0002,0 18px 40px #0003;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:92dvh;overflow-y:auto}
+h1{margin:0;font-size:44px;line-height:1;color:var(--accent);text-shadow:0 3px 0 #c95f1c33}
+h2{margin:0;font-size:30px}
+.sub{margin:0;color:#8d8a80;font-weight:600}
+.btn{font:inherit;font-weight:700;font-size:22px;border:0;border-radius:999px;padding:12px 34px;background:var(--accent);color:#fff;box-shadow:0 5px 0 #c95f1c;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c95f1c}
+.btn.alt{background:#e9e4d6;color:var(--ink);box-shadow:0 5px 0 #c9c2ad;font-size:17px;padding:9px 24px}
+.big{font-size:52px;font-weight:700;margin:0;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td{padding:5px 4px;border-top:1px solid #0001;text-align:left}
+td:last-child{text-align:right;color:var(--good);font-weight:700}
+.note{font-size:13px;color:#8d8a80;margin:0}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="hud"><div class="pill" id="score">0</div><div class="pill" id="hearts"></div></div>
+  <div id="qcard" hidden><small>IN SPANISH:</small><b id="qword"></b></div>
+  <div id="toast"></div>
+  <div class="ov on" id="ovStart"><div class="panel">
+    <h1>Word Road</h1>
+    <p class="sub">Smooth art test · Spanish</p>
+    <p class="note">Tap the left or right side to change lanes. Drive into the right Spanish word.</p>
+    <button class="btn" id="go">START</button>
+    <p class="note">Best: <span id="best">0</span></p>
+    <p class="note">This is only a look-and-feel test.<br><a href="index.html">Back to the normal test version</a></p>
+  </div></div>
+  <div class="ov" id="ovOver"><div class="panel">
+    <h2>Out of lives!</h2>
+    <p class="big" id="final">0</p>
+    <p class="sub" id="stats"></p>
+    <table id="missed"></table>
+    <button class="btn" id="again">PLAY AGAIN</button>
+    <button class="btn alt" id="home">MENU</button>
+  </div></div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const cv = $('c'), g = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function fit() {
+  DPR = Math.min(3, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+addEventListener('resize', fit); fit();
+
+// ---------- Words (from words.csv; a few built-in ones if it can't load) ----------
+let WORDS = [
+  {en: 'dog', es: 'perro', cat: 'Animals', d: 0}, {en: 'cat', es: 'gato', cat: 'Animals', d: 0}, {en: 'bird', es: 'pájaro', cat: 'Animals', d: 0},
+  {en: 'red', es: 'rojo', cat: 'Colours', d: 0}, {en: 'blue', es: 'azul', cat: 'Colours', d: 0}, {en: 'green', es: 'verde', cat: 'Colours', d: 0},
+];
+function parseCSV(t) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (ch === '"') q = false; else f += ch; }
+    else if (ch === '"') q = true; else if (ch === ',') { row.push(f); f = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+fetch('words.csv').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+  const ws = parseCSV(t).slice(1).filter(r => r[0] && r[1] && !r[4])   // skip words tied to one country (carro/coche rule)
+    .map(r => ({en: r[0].trim(), es: r[1].trim(), cat: r[2].trim(), d: Math.max(0, ['easy', 'medium', 'hard'].indexOf((r[3] || '').trim().toLowerCase()))}));
+  if (ws.length > 20) WORDS = ws;
+}).catch(() => {});
+
+// ---------- Game state ----------
+const LANES = [-1, 0, 1];             // left, middle (barrier), right
+let state = 'title', lane = 1, carX = 0, scroll = 0, speed = 0, lives = 3, score = 0, streak = 0, correct = 0, asked = 0;
+let gate = null, nextIn = 0, missed = [], recent = [], parts = [], deco = [], shake = 0, t = 0;
+let best = 0; try { best = +localStorage.getItem('wordroad-smooth-best') || 0; } catch (e) {}
+$('best').textContent = best;
+const roadW = () => Math.min(W * .76, 430);
+const laneX = i => W / 2 + LANES[i] * roadW() / 3;
+const carY = () => H * .78;
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+function pickWord() {
+  const lv = Math.min(2, Math.floor(correct / 8));            // easy first, then medium, then hard
+  let pool = WORDS.filter(w => w.d <= lv && !recent.includes(w.en));
+  if (pool.length < 4) pool = WORDS;
+  const w = pool[Math.random() * pool.length | 0];
+  let others = WORDS.filter(o => o.cat === w.cat && o.es !== w.es && o.en !== w.en);
+  if (!others.length) others = WORDS.filter(o => o.es !== w.es);
+  const o = others[Math.random() * others.length | 0];
+  recent.push(w.en); if (recent.length > 12) recent.shift();
+  return {w, wrong: o.es};
+}
+function newGate() {
+  const {w, wrong} = pickWord(), side = Math.random() < .5 ? 0 : 2;
+  gate = {y: -90, w, side, words: side === 0 ? [w.es, wrong] : [wrong, w.es], done: false, hit: -1};
+  $('qword').textContent = w.en; $('qcard').hidden = false;
+  $('qcard').classList.remove('pop'); void $('qcard').offsetWidth; $('qcard').classList.add('pop');
+}
+function start() {
+  state = 'play'; lane = 1; carX = laneX(1); lives = 3; score = 0; streak = 0; correct = 0; asked = 0; missed = []; parts = [];
+  speed = 150; nextIn = .6; gate = null; hud();
+  $('ovStart').classList.remove('on'); $('ovOver').classList.remove('on');
+}
+function hud() {
+  $('score').textContent = score;
+  $('hearts').innerHTML = '♥'.repeat(lives) + `<i>${'♥'.repeat(3 - lives)}</i>`;
+}
+function toast(txt, col) { const e = $('toast'); e.textContent = txt; e.style.color = col; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
+function burst(x, y, cols, n = 22) {
+  for (let i = 0; i < n; i++) { const a = rnd(0, Math.PI * 2), s = rnd(80, 260); parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, r: rnd(3, 7), life: rnd(.5, 1), col: cols[i % cols.length]}); }
+}
+function gameOver() {
+  state = 'over'; $('qcard').hidden = true;
+  const isBest = score > best; if (isBest) { best = score; try { localStorage.setItem('wordroad-smooth-best', best); } catch (e) {} }
+  $('best').textContent = best; $('final').textContent = score;
+  $('stats').textContent = `${correct} right out of ${asked}` + (isBest ? ' · New best!' : '');
+  $('missed').innerHTML = '';
+  for (const w of missed) { const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'); a.textContent = w.en; b.textContent = w.es; tr.append(a, b); $('missed').append(tr); }
+  setTimeout(() => $('ovOver').classList.add('on'), 700);
+}
+
+// ---------- Update ----------
+function update(dt) {
+  t += dt;
+  const v = state === 'play' ? speed : 70;
+  scroll += v * dt;
+  // roadside trees, bushes and flowers
+  if (!deco.length || deco[deco.length - 1].y > 40) {
+    const left = Math.random() < .5, edge = (W - roadW()) / 2;
+    if (edge > 18) deco.push({x: left ? rnd(8, edge - 14) : rnd(W - edge + 14, W - 8), y: -60, k: Math.random() < .45 ? 'tree' : Math.random() < .6 ? 'bush' : 'flower', s: rnd(.8, 1.25), c: Math.random()});
+  }
+  for (const d of deco) d.y += v * dt;
+  deco = deco.filter(d => d.y < H + 80);
+  carX += (laneX(lane) - carX) * Math.min(1, dt * 14);
+  for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; p.life -= dt; }
+  parts = parts.filter(p => p.life > 0);
+  shake = Math.max(0, shake - dt);
+  if (state !== 'play') return;
+  if (!gate) { if ((nextIn -= dt) <= 0) newGate(); return; }
+  gate.y += v * dt;
+  if (!gate.done && gate.y >= carY() - 40) {
+    gate.done = true; asked++;
+    if (lane === gate.side) {
+      streak++; correct++; const pts = 10 * Math.min(5, 1 + Math.floor(streak / 3)); score += pts;
+      toast(streak >= 3 ? `¡Correcto! x${Math.min(5, 1 + Math.floor(streak / 3))}` : '¡Correcto!', '#fff');
+      burst(laneX(lane), gate.y, ['#ffd23f', '#2fbf71', '#fff', '#ff8a3d']); gate.hit = lane;
+      speed = Math.min(330, speed + 6);
+    } else {
+      lives--; streak = 0; missed.push(gate.w); shake = .35; gate.hit = lane;
+      toast(`${gate.w.en} = ${gate.w.es}`, '#fff');
+      burst(laneX(lane), gate.y, ['#ef4b4b', '#fff', '#2b2d42'], 16);
+      try { navigator.vibrate?.(90); } catch (e) {}
+    }
+    hud();
+    if (lives <= 0) gameOver();
+  }
+  if (gate.y > H + 100) { gate = null; nextIn = .35; lane = 1; }
+}
+
+// ---------- Drawing (smooth shapes, no pixel art) ----------
+function rr(x, y, w, h, r) {
+  g.beginPath();
+  if (g.roundRect) return g.roundRect(x, y, w, h, r);
+  r = Math.min(r, w / 2, h / 2);                    // older phones: draw the rounded box by hand
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function drawRoad() {
+  const rw = roadW(), x0 = (W - rw) / 2;
+  // grass with soft darker patches
+  g.fillStyle = '#79c96a'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#6dbd5e';
+  for (let i = -1; i < H / 120 + 2; i++) {
+    const y = i * 120 + (scroll % 120);
+    g.beginPath(); g.ellipse(W * .12, y, 40, 22, 0, 0, Math.PI * 2); g.ellipse(W * .9, y + 60, 46, 24, 0, 0, Math.PI * 2); g.fill();
+  }
+  // kerbs: soft rounded red/white blocks
+  for (const kx of [x0 - 10, x0 + rw]) {
+    for (let y = -40 + (scroll % 40); y < H + 40; y += 40) {
+      g.fillStyle = ((Math.floor((y - scroll) / 40) % 2) + 2) % 2 ? '#fff' : '#f05a5a';
+      rr(kx, y, 10, 40, 4); g.fill();
+    }
+  }
+  // asphalt with a soft gradient
+  const gr = g.createLinearGradient(x0, 0, x0 + rw, 0);
+  gr.addColorStop(0, '#565b69'); gr.addColorStop(.5, '#626878'); gr.addColorStop(1, '#565b69');
+  g.fillStyle = gr; g.fillRect(x0, 0, rw, H);
+  // dashed lane lines with rounded ends
+  g.strokeStyle = '#fffdf2'; g.lineWidth = 6; g.lineCap = 'round';
+  for (const lx of [x0 + rw / 3, x0 + rw * 2 / 3]) {
+    for (let y = -60 + (scroll % 60); y < H + 60; y += 60) { g.beginPath(); g.moveTo(lx, y); g.lineTo(lx, y + 26); g.stroke(); }
+  }
+}
+function drawDeco(d) {
+  g.save(); g.translate(d.x, d.y); g.scale(d.s, d.s);
+  g.fillStyle = '#00000022'; g.beginPath(); g.ellipse(4, 10, d.k === 'tree' ? 20 : 13, 7, 0, 0, Math.PI * 2); g.fill();
+  if (d.k === 'tree') {
+    g.fillStyle = '#9a6a3f'; rr(-4, -4, 8, 16, 3); g.fill();
+    g.fillStyle = '#3e9b4f'; g.beginPath(); g.arc(0, -14, 18, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#4fb35f'; g.beginPath(); g.arc(-5, -19, 11, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#ffffff33'; g.beginPath(); g.arc(-8, -23, 5, 0, Math.PI * 2); g.fill();
+  } else if (d.k === 'bush') {
+    g.fillStyle = '#4aa65a';
+    for (const [x, y, r] of [[-8, 0, 9], [7, 0, 9], [0, -6, 10]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = '#ffffff2a'; g.beginPath(); g.arc(-3, -9, 4, 0, Math.PI * 2); g.fill();
+  } else {
+    const col = d.c < .33 ? '#ff7eb6' : d.c < .66 ? '#ffd23f' : '#ffffff';
+    g.fillStyle = col;
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; g.beginPath(); g.arc(Math.cos(a) * 5, Math.sin(a) * 5, 4, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = '#ff9b3d'; g.beginPath(); g.arc(0, 0, 3.5, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+}
+function drawGate() {
+  if (!gate) return;
+  const y = gate.y, lw = roadW() / 3, bw = lw - 14, bh = 58;
+  // middle barrier: rounded, striped
+  g.save(); rr(laneX(1) - lw / 2 + 10, y + 10, lw - 20, 22, 11); g.clip();
+  for (let i = -2; i < 12; i++) { g.fillStyle = i % 2 ? '#fff' : '#f05a5a'; g.beginPath(); g.moveTo(laneX(1) - lw / 2 + i * 14, y + 10); g.lineTo(laneX(1) - lw / 2 + i * 14 + 14, y + 10); g.lineTo(laneX(1) - lw / 2 + i * 14, y + 32); g.lineTo(laneX(1) - lw / 2 + i * 14 - 14, y + 32); g.fill(); }
+  g.restore();
+  // answer signs: rounded cards with a soft shadow
+  for (const i of [0, 2]) {
+    const word = gate.words[i === 0 ? 0 : 1], x = laneX(i) - bw / 2;
+    const hit = gate.hit === i, right = gate.side === i;
+    g.fillStyle = '#00000026'; rr(x + 3, y + 6, bw, bh, 16); g.fill();
+    g.fillStyle = hit ? (right ? '#2fbf71' : '#ef4b4b') : '#fffdf7'; rr(x, y, bw, bh, 16); g.fill();
+    g.fillStyle = hit ? '#fff' : '#2b2d42'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    let fs = 24; g.font = `600 ${fs}px Fredoka, system-ui, sans-serif`;
+    while (g.measureText(word).width > bw - 16 && fs > 12) { fs--; g.font = `600 ${fs}px Fredoka, system-ui, sans-serif`; }
+    g.fillText(word, x + bw / 2, y + bh / 2 + 1);
+  }
+}
+function drawCar() {
+  const x = carX, y = carY(), tilt = (laneX(lane) - carX) / 300;
+  g.save(); g.translate(x, y); g.rotate(tilt);
+  g.fillStyle = '#00000030'; g.beginPath(); g.ellipse(4, 8, 30, 46, 0, 0, Math.PI * 2); g.fill();     // shadow
+  g.fillStyle = '#2b2d42';                                                                                // tyres
+  for (const [tx, ty] of [[-25, -24], [25, -24], [-25, 22], [25, 22]]) { rr(tx - 6, ty - 10, 12, 20, 6); g.fill(); }
+  const body = g.createLinearGradient(-24, 0, 24, 0); body.addColorStop(0, '#2f6fe0'); body.addColorStop(.5, '#4f8ff7'); body.addColorStop(1, '#2f6fe0');
+  g.fillStyle = body; rr(-24, -42, 48, 84, 20); g.fill();                                                // body
+  g.fillStyle = '#bfe3ff'; rr(-17, -24, 34, 18, 8); g.fill();                                            // windscreen
+  g.fillStyle = '#9fcff5'; rr(-16, 16, 32, 12, 6); g.fill();                                             // back window
+  g.fillStyle = '#3a7cea'; rr(-16, -4, 32, 18, 7); g.fill();                                             // roof
+  g.fillStyle = '#ffffff55'; rr(-12, -2, 9, 14, 4); g.fill();                                            // shine
+  g.fillStyle = '#fff6b0'; g.beginPath(); g.arc(-14, -38, 5, 0, Math.PI * 2); g.arc(14, -38, 5, 0, Math.PI * 2); g.fill();   // headlights
+  g.fillStyle = '#ff6b6b'; rr(-19, 36, 9, 5, 2); g.fill(); rr(10, 36, 9, 5, 2); g.fill();                // tail lights
+  g.restore();
+}
+function draw() {
+  g.save();
+  if (shake > 0) g.translate(rnd(-1, 1) * shake * 18, rnd(-1, 1) * shake * 18);
+  drawRoad();
+  for (const d of deco) drawDeco(d);
+  drawGate();
+  drawCar();
+  for (const p of parts) { g.globalAlpha = Math.max(0, Math.min(1, p.life * 2)); g.fillStyle = p.col; g.beginPath(); g.arc(p.x, p.y, p.r, 0, Math.PI * 2); g.fill(); }
+  g.globalAlpha = 1;
+  g.restore();
+}
+
+// ---------- Controls ----------
+function steer(d) { if (state !== 'play' || !gate || gate.done) return; lane = Math.max(0, Math.min(2, lane + d)); }
+$('stage').addEventListener('pointerdown', e => {
+  if (e.target.closest('button, a, .panel')) return;
+  steer(e.clientX < W / 2 ? -1 : 1);
+});
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a') steer(-1);
+  else if (e.key === 'ArrowRight' || e.key === 'd') steer(1);
+  else if ((e.key === ' ' || e.key === 'Enter') && state !== 'play') start();
+});
+$('go').addEventListener('click', start);
+$('again').addEventListener('click', start);
+$('home').addEventListener('click', () => { state = 'title'; $('ovOver').classList.remove('on'); $('ovStart').classList.add('on'); });
+
+let last = performance.now();
+function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt); draw(); requestAnimationFrame(frame); }
+carX = laneX(1); hud(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
