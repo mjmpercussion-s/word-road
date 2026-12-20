@@ -1,8 +1,35 @@
 # HANDOFF: Word Road (A02)
 
-Word Road is the language-learning driving game split out of A01 "Catch Me If You Can". Full split plan: A01's `CHANGE_LIST.md` → "WORD ROAD SPLIT PLAN". The owner is new to coding: explain every step simply, ask rather than guess, be blunt.
+Word Road is the language-learning driving game split out of A01 "Catch Me If You Can" (`mjmpercussion-s/catch-me-if-you-can`). The full split plan, owner decisions and reminders still live in A01's `CHANGE_LIST.md` ("Long-term direction", "WORD ROAD SPLIT PLAN"); until Word Road gets its own CHANGE_LIST.md, read that too. A01's `HANDOFF.md` describes the game engine (Spanish mode = `mode 'math'`, `pack 'es'`).
 
-Play link (once built and GitHub Pages is on): https://mjmpercussion-s.github.io/word-road/
+**About the owner:** new to coding: explain every step simply. Accuracy first, then speed; ask rather than guess; be blunt. Progress update every 5–10 min on long tasks. Never put the owner's private email anywhere; commit identity `mjmpercussion-s <mjmpercussion-s@users.noreply.github.com>`.
+
+## Status (2026-12-20, A02-01)
+- Built on test branch **`split`** (NOT live). Test link: https://raw.githack.com/mjmpercussion-s/word-road/split/index.html
+- Play link once merged to `main` and GitHub Pages is on (Settings → Pages → Deploy from branch `main`, folder `/`): https://mjmpercussion-s.github.io/word-road/
+- Repo is Public (needed for free GitHub Pages).
+- Catch Me If You Can's matching changes are on its branch `wordroad-split`. Merge BOTH together when the owner says "merge".
+
+## What's in the app
+- `index.html`: the whole game (copied from A01 `main` at commit d7ece3e, incl. the location tag).
+  - Menu (approved mockup): WORD ROAD logo, START (opens the Spanish setup screen), language button (`#bLang` → `#ovLang` picker), GAMES link back to Catch Me If You Can, RESET HIGH SCORES (Spanish only).
+  - Languages: `LANGS` list (search "Languages (Word Road)"). Only Spanish (Latin America) is `ready`; French, German, Swedish, Korean, Spanish (Spain) show as COMING SOON, in the owner's order. Picked language saved as `wordroad-lang`.
+  - Removed: Music, Math setup/questions, the stick man, Overtake's menu entry. **Still in the file but unreachable:** the Overtake/Freestyle engine code (traffic, freestyle, power-up), because the road/car drawing and update loop share it. Cleaning that out is a later job.
+  - Saved-data names are the old `overtake-…` ones on purpose (same github.io address as A01, so bests, settings and the tracking link carry over).
+- `words.csv`, `verbs.csv`, `questions.csv`: Spanish data. After editing, run `python3 tools/syncwords.py`.
+- `tools/tracking/Code.gs`: the tracking sheet script. New **Language** column added at the end of both tabs (only ADD columns, never rename/reorder).
+- `tools/loadcheck.js`: load-error check (`node tools/loadcheck.js index.html`).
+
+## Tested (A02-01, headless phone-size browser, both apps served from one local address)
+- Menu, language picker (coming-soon ones can't be picked), setup screen, a Spanish run with an autopilot (right answers, then wrong ones), game over + missed words, Spanish-only reset list, no page errors.
+- Tracking: a `#track=` link links the phone; quitting with SAVE sent a run to a fake sheet, with `language: "SPANISH (LATIN AMERICA)"`.
+- NOT yet tested: real phones; the live links (bests carrying over between the two live apps).
+
+## Next
+- Owner tests both test links on a phone, then says "merge".
+- After merge: turn on GitHub Pages; update the friends' guide play link to Word Road; owner re-pastes `Code.gs` (new Language column) when they deploy the sheet.
+- Smooth/cartoony-art test version (owner request, A02-01).
+- Then French, German, Swedish, Korean (words only), then Spanish (Spain).
 
 ## Chat log
 - A02-01: Word Road split (copy Spanish out of A01, language picker, menu links between the two apps)
