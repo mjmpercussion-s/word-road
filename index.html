@@ -7,14 +7,14 @@
 <meta name="claude:search" content="Word Road is a retro pixel-art driving game for phones for learning languages. You steer your car into the lane with the right answer. Spanish (Latin America) now, more languages coming.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--ink:#fff8ec;--red:#e83b3b;--gold:#ffd23f;--clear:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#6b3f22;overscroll-behavior:none}
-body{font:13px/1.6 'Press Start 2P',ui-monospace,monospace;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
+body{font:13px/1.6 var(--fun);color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
 #stage{position:relative;height:100dvh;width:100vw;overflow:hidden;background:#e0a458;touch-action:none}
-canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:crisp-edges;image-rendering:pixelated}
+canvas{position:absolute;inset:0;width:100%;height:100%}
 #hud{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 10px 10px;pointer-events:none;text-shadow:2px 2px 0 #000b}
 .stat b{display:block;font-size:17px;font-weight:400;margin-top:6px}
 .mid{text-align:center}
@@ -184,7 +184,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #lessonB .vt td:last-child{font-weight:800}
 #lessonB td.irr{color:#ff9a7a}
 #lessonOk{width:auto;height:auto;padding:10px 26px;background:#7fd0ff;color:#1b1420;border-color:#fff8ec;font:800 14px var(--clear)}
-#missed h3{margin:0 0 6px;font:400 10px 'Press Start 2P',monospace;color:#ff7a6a;text-align:center}
+#missed h3{margin:0 0 6px;text-align:center}
 #missed table{width:100%;border-collapse:collapse}
 #missed td{padding:4px 2px;border-top:1px solid #fff8ec22}
 #missed .a{color:#7fe07f;text-align:right;padding-left:10px}
@@ -285,6 +285,157 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 .menu button.alt{min-width:120px;height:44px;font-size:13px}
 .blink{animation:bl 1s steps(2,start) infinite}
 @keyframes bl{50%{opacity:0}}
+/* ---------- Cartoony theme (A02-01): smooth, rounded look. Change colours in :root below. ---------- */
+:root{--ink:#fffdf7;--cream:#fffdf7;--dark:#2b2d42;--muted:#8d8a80;--orange:#ff8a3d;--orangeDark:#c95f1c;--good:#2fbf71;--bad:#ef4b4b;--gold:#ffd23f;--blue:#4f8ff7;
+  --clear:'Fredoka',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--fun:'Fredoka',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+html,body{background:#7cc576}
+body{font:600 15px/1.4 var(--fun);letter-spacing:.02em}
+#stage{background:#f3c47a}
+button{font-family:var(--fun);font-weight:700;color:var(--dark);background:var(--cream);border:0;border-radius:16px;box-shadow:0 4px 0 #0003;letter-spacing:.04em}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+button:focus-visible{outline:3px solid var(--orange)}
+button[aria-pressed=true]{color:var(--muted);border:0}
+#hud,#hud2{text-shadow:none}
+#snd,#pause{width:46px;height:46px;border-radius:50%;padding:0}
+#hud .stat{background:var(--cream);color:var(--muted);border-radius:18px;padding:5px 14px 6px;font:700 11px/1.1 var(--fun);letter-spacing:.12em;box-shadow:0 3px 0 #0003;text-align:center}
+#hud .stat b{color:var(--dark);font:700 22px/1.1 var(--fun);letter-spacing:.02em;margin-top:2px}
+#mathBox{background:var(--cream);color:var(--muted);border-radius:18px;padding:5px 14px 7px;font:700 11px/1.1 var(--fun);letter-spacing:.14em;box-shadow:0 3px 0 #0003;text-align:center}
+#lives{color:var(--bad);font:700 20px/1.1 var(--fun);letter-spacing:.12em;margin-top:3px}
+#lives i{color:#d9d4c7}
+.qbtns{gap:7px}
+.qbtns button{width:56px;height:46px;font:700 12px/1.15 var(--fun);letter-spacing:.06em;border-radius:16px}
+#spd,#dir,#lang{font:700 12px/1.15 var(--fun)}
+#locTag{background:var(--cream);border:0;border-radius:14px;box-shadow:0 3px 0 #0003;opacity:1;padding:5px 10px 5px 7px;bottom:calc(env(safe-area-inset-bottom) + 86px)}
+#locTag svg{border-radius:3px;box-shadow:none}
+#locTag span{font:700 12px/1.15 var(--fun);color:var(--dark);letter-spacing:.06em}
+#locTag small{font:600 10px/1.2 var(--fun);color:var(--muted)}
+#mathQ{background:var(--cream);color:var(--dark);border:3px solid var(--cream);border-radius:22px;box-shadow:0 5px 0 #0002,0 10px 24px #0002;padding:10px 16px 9px}
+#mathQ b{color:var(--dark);font-family:var(--fun);font-weight:700;letter-spacing:.02em}
+#mathQ .pre{font:600 12px var(--fun);color:var(--muted);letter-spacing:.08em;margin-bottom:4px}
+#mathQ small{font:700 11px var(--fun);color:var(--orange);letter-spacing:.08em;margin-top:5px}
+#mathQ #mty{font:700 14px/1.1 var(--fun);letter-spacing:.08em}
+#mathQ .hn{font:600 13px/1.25 var(--fun);color:var(--muted)}
+#mathQ .rg{color:var(--orange)}
+#mathQ.pp{padding-top:28px}
+@keyframes qpop{0%{transform:scale(1.25);color:var(--orange)}100%{transform:scale(1)}}
+#boards div{background:var(--cream);color:var(--dark);border:0;border-radius:16px;box-shadow:0 4px 0 #0003;font-family:var(--fun);font-weight:700}
+#pop{font:700 26px var(--fun);color:#fff;text-shadow:0 3px 0 #0005,0 0 12px #0004;letter-spacing:.03em}
+#stage.es #pop{font-size:26px}
+#modeCard h2{font-family:var(--fun);font-weight:700;letter-spacing:.06em}
+#modeCard.spanish h2{color:var(--cream);text-shadow:0 4px 0 var(--orange),0 8px 16px #0005;transform:none}
+#modeCard p{background:var(--cream);color:var(--dark);text-shadow:none;border-radius:999px;padding:8px 16px;font:700 14px var(--fun)}
+#typeCard{background:var(--cream);color:var(--dark);border:4px solid currentColor;border-radius:24px;box-shadow:0 6px 0 #0003}
+#typeCard p{color:var(--muted);font-family:var(--fun)}
+#typeCard h3{font-family:var(--fun);font-weight:700}
+#typeCard #tcS{color:var(--dark)}
+.ov{background:#2b2d4280;gap:18px}
+h1{font-family:var(--fun);font-weight:700;color:var(--cream);letter-spacing:.06em;line-height:1.12;text-shadow:0 4px 0 #0003,0 6px 18px #0004}
+.ov p{text-shadow:0 2px 6px #0008}
+.big{font:700 44px/1 var(--fun);color:var(--gold);text-shadow:0 3px 0 #0004}
+.dim{color:#f4efe4;line-height:1.5}
+.menu{gap:14px}
+.menu button{border-radius:999px}
+.menu button.alt,.menu button.mnu{background:#e9e4d6;color:var(--dark);box-shadow:0 5px 0 #c9c2ad;border-radius:999px;font-size:15px;min-width:140px;height:48px}
+/* Menu */
+#ovTitle{background:linear-gradient(#2b2d4200,#2b2d4222 45%,#2b2d4266);justify-content:flex-start;gap:24px;padding-top:calc(env(safe-area-inset-top) + 9vh)}
+.logo,.logo.wr{background:var(--cream);border-radius:30px;padding:16px 10px 14px;width:min(360px,90vw);box-shadow:0 6px 0 #0002,0 14px 34px #0004;margin:0}
+.logo::before,.logo::after{display:none}
+.logo span,.logo.wr span{font:700 clamp(38px,12.5vw,52px)/1 var(--fun);color:var(--orange);transform:none;text-shadow:0 3px 0 #c95f1c40;letter-spacing:.04em;text-align:center}
+.logo .l2,.logo.wr .l2{font:700 clamp(14px,4.6vw,18px)/1.2 var(--fun);color:var(--dark);text-shadow:none;text-align:center;padding:0;margin-top:8px;letter-spacing:.12em}
+.tag{background:#2b2d42b8;color:var(--cream);border-radius:999px;padding:7px 16px;font:600 14px var(--fun);letter-spacing:.04em;text-shadow:none!important;margin:2px 0 0!important}
+#ovTitle .menu{gap:16px;margin-top:4px}
+#ovTitle .menu button#bLang{height:auto;min-width:0;padding:0;background:none;box-shadow:none;border-radius:999px}
+#langPick{box-shadow:0 4px 0 #0003;background:var(--cream);display:flex;flex-direction:row;align-items:center;gap:8px;height:auto;min-width:0;width:auto;padding:10px 18px;border-radius:999px;font:700 16px var(--fun);color:var(--dark);pointer-events:auto}
+#langPick small{font:600 11px var(--fun);color:var(--muted);letter-spacing:.1em}
+#langPick #langSub{font-size:13px;letter-spacing:.02em}
+#langPick i{font-style:normal;color:var(--orange)}
+#ovTitle .menu button#bEndless{background:var(--orange);color:#fff;border:0;border-radius:999px;box-shadow:0 6px 0 var(--orangeDark);height:auto!important;min-width:230px!important;padding:10px 0 12px;gap:0;font:700 34px/1 var(--fun)!important;letter-spacing:.08em}
+#ovTitle .menu button#bEndless small{color:#fff!important;font:700 13px/1 var(--fun);letter-spacing:.12em;margin-top:5px;opacity:.9}
+#bGames{display:flex;align-items:center;gap:7px;background:#2b2d42d0;color:var(--cream);text-decoration:none;border-radius:999px;padding:10px 18px;font:600 14px var(--fun);letter-spacing:.02em;box-shadow:0 3px 0 #0003;pointer-events:auto}
+#ovTitle .menu button#bReset{font:600 13px var(--fun);color:var(--cream);text-shadow:0 1px 4px #000a;margin-top:0}
+/* Language picker */
+#ovLang{background:#2b2d42e6}
+#langList button{background:var(--cream);color:var(--dark);border-radius:18px;font:700 17px var(--fun);gap:3px}
+#langList button small{font:600 12px var(--fun);color:var(--muted);letter-spacing:.04em}
+#langList button.on{background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--orangeDark)}
+#langList button.on small{color:#fff}
+/* Setup screen */
+#ovEs{background:#2b2d42e6}
+#ovEs h1{font-size:clamp(28px,9vw,36px)}
+#ovEs .lbl{font:700 12px var(--fun);color:#e9e4d6;letter-spacing:.14em}
+#esDiff button{background:var(--cream);border-radius:16px;font:700 13px var(--fun);gap:3px;padding:9px 2px 8px}
+#esDiff small{font:600 10px var(--fun);color:var(--muted)}
+#esDiff .on{background:var(--orange);color:#fff!important;box-shadow:0 4px 0 var(--orangeDark)}
+#esDiff .on small{color:#fff}
+#esInfo{font:600 14px/1.35 var(--fun);color:var(--cream)}
+#esInfo i{color:#ffc08f}
+#esTypesB{background:var(--cream);color:var(--dark);border:0;border-radius:999px;font:700 14px/1.2 var(--fun);padding:10px 12px}
+#esCats button{background:var(--cream);color:var(--dark);border:0;border-radius:14px;box-shadow:0 3px 0 #0003;font:700 13.5px/1.15 var(--fun)}
+#esCats button .n{color:var(--muted)}
+#esCats button.off{color:var(--muted);opacity:.7}
+#esCats button.all{color:var(--orange)}
+#esCats .bx{border-radius:6px;border:2px solid #cfc8b6}
+#esCats .bx.x{background:var(--good);border-color:var(--good);color:#fff}
+#esGo,#ovEs .menu button#esGo{background:var(--orange);color:#fff;border:0;border-radius:999px;box-shadow:0 6px 0 var(--orangeDark);font:700 22px var(--fun)!important}
+#esTypes .qbox,#qsave .qbox,#rcf .qbox,#lesson .qbox{background:var(--cream);color:var(--dark);border:0;border-radius:24px;box-shadow:0 8px 0 #0002,0 16px 40px #0005;text-shadow:none}
+#esTypes .qq,#qsave .qq,#rcf .qq{font:700 18px var(--fun);color:var(--dark)}
+#esTypes .s,#rcf .s{font:600 13px var(--fun);color:var(--muted)}
+#esTypeL button{background:#f3efe4;color:var(--dark);border:0;border-radius:14px;box-shadow:0 2px 0 #0002;font:700 14px/1.15 var(--fun)}
+#esTypeL button small{color:var(--muted);font:600 12px var(--fun)}
+#esTypeL button.all{color:var(--orange)}
+#esTypeL .bx{border-radius:6px}
+#esTypeL .bx.x::after{color:#fff}
+#esTypesOk,#lessonOk{background:var(--orange);color:#fff;border:0;border-radius:999px;box-shadow:0 5px 0 var(--orangeDark);font:700 16px var(--fun)}
+/* Game over */
+#stage.onover #hud2,#stage.onover #locTag{visibility:hidden}
+#ovOver{gap:14px}
+#ovOver.ms{gap:12px}
+#ovOver h1{font-size:clamp(34px,11vw,46px);letter-spacing:.07em;line-height:1.15}
+#ovOver .dim{font-size:16px;line-height:1.55}
+#newBest{font:700 18px var(--fun);color:var(--gold);letter-spacing:.08em}
+#missed{background:var(--cream);color:var(--dark);border:0;border-radius:22px;box-shadow:0 6px 0 #0002;padding:12px 16px;font:700 16px/1.3 var(--fun)}
+#missed h3{font:700 13px var(--fun);color:var(--bad);letter-spacing:.12em;margin:0 0 8px}
+#missed td{border-top:1px solid #0000000f;padding:6px 2px}
+#missed .a{color:var(--good)}
+#missed .exb{border:2px solid var(--blue);color:var(--blue);font:700 15px/1 var(--fun);background:none;box-shadow:none}
+#missedTip{font:600 12px var(--fun);color:var(--muted);margin-top:8px;text-shadow:none}
+.savebox{background:var(--cream);color:var(--dark);border:0;border-radius:999px;box-shadow:0 3px 0 #0003;font:600 14px var(--fun);padding:8px 14px}
+.savebox .bx{border:2px solid #cfc8b6;border-radius:6px;color:var(--good)}
+#retry{font:700 16px var(--fun);letter-spacing:.1em}
+.ibtn{border:2px solid var(--cream);color:var(--cream);font:700 15px/1 var(--fun)}
+#qsave .ibtn{border-color:var(--muted);color:var(--muted)}
+.iinfo{font:600 13px/1.4 var(--fun);color:var(--dark);background:#f3efe4;border-left:0;border-radius:14px}
+#iSaveT{background:var(--cream);border:0;border-radius:16px;box-shadow:0 6px 18px #0005}
+#lessonB{font:600 15px/1.4 var(--fun);color:var(--dark)}
+#lessonB h3{font:700 19px var(--fun)}
+#lessonB p.why{color:var(--orange)}
+#lessonB p.note{color:var(--muted)}
+#lessonB td{border-top:1px solid #0000000f}
+#lessonB td:first-child{color:var(--blue)}
+#lessonB td.irr{color:var(--bad)}
+/* Pause, save pop-up, reset */
+#pauseTap{font:700 17px var(--fun);letter-spacing:.1em}
+#qsave .qnew{font:700 15px var(--fun);color:var(--orange)}
+#qsave .qsc{font:700 34px var(--fun);color:var(--dark)}
+#qYes,#rcfYes{background:var(--orange)!important;color:#fff;border:0;box-shadow:0 4px 0 var(--orangeDark)}
+#qNo,#rcfNo{background:#e9e4d6;color:var(--dark)}
+#qsave .qb button,#rcf .qb button{border-radius:999px;font:700 14px var(--fun);padding:12px 16px}
+#qX{color:var(--muted);box-shadow:none;background:none}
+#ovReset{background:#2b2d42f2}
+#ovReset h1{font-size:28px;color:var(--cream)}
+#ovReset .sub{font:600 14px var(--fun);color:#e9e4d6}
+#rList .h{font:700 12px var(--fun);color:var(--gold);letter-spacing:.12em}
+#rList .r{background:var(--cream);border:0;border-radius:14px;box-shadow:0 3px 0 #0003;padding:8px 10px}
+#rList .n{font:700 14px var(--fun);color:var(--dark)}
+#rList .v{font:700 15px var(--fun);color:var(--orange)}
+#rList button{background:var(--bad);color:#fff;border:0;border-radius:999px;font:700 12px var(--fun);height:32px;padding:0 12px;box-shadow:0 3px 0 #a33}
+#rcf .w{font:700 14px var(--fun);color:var(--orange)}
+/* Arrival scene */
+#arrive{border:5px solid var(--cream);border-radius:26px;box-shadow:0 8px 0 #0002,0 16px 40px #0005}
+#arrive .aban{background:var(--cream);color:var(--dark);border:0;border-radius:18px;font:700 13px var(--fun);letter-spacing:.12em;box-shadow:0 4px 0 #0003}
+#arrive .aban b{font:700 30px var(--fun);letter-spacing:.04em}
+#arrive .aban small{color:var(--orange);font:700 13px var(--fun)}
+#arrive .acar{background:var(--blue);border:0;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.blink,#pop.on{animation:none}#pop.on{opacity:1}}
 </style>
 </head>
@@ -423,10 +574,11 @@ DRIVE OFF TO KEEP FREESTYLING</p>
   </div>
   <div class="ov on" id="ovTitle">
     <div class="logo wr"><span>WORD ROAD</span><span class="l2">LEARN AS YOU DRIVE</span></div>
-    <p class="tag">PICK A LANGUAGE, THEN START</p>
+    <p class="tag">Steer into the right answer</p>
     <div class="menu">
-      <button id="bEndless">START<small><span id="langNow">SPANISH</span> &middot; BEST <span id="esbest1">-</span></small></button>
-      <div class="alts"><button id="bLang" class="link sel"><span id="langBtn">SPANISH</span><span class="mb"><span id="langSub">LATIN AMERICA</span> &#9660;</span></button><a id="bGames" class="link" href="https://mjmpercussion-s.github.io/catch-me-if-you-can/">&#127918; GAMES<span class="mb">CATCH ME IF YOU CAN &#8599;</span></a></div>
+      <button id="bLang"><span id="langPick"><small>LANGUAGE</small><span id="langBtn">Spanish</span><small id="langSub">(Latin America)</small><i>&#9662;</i></span></button>
+      <button id="bEndless">START<small>BEST <span id="esbest1">-</span></small></button>
+      <a id="bGames" href="https://mjmpercussion-s.github.io/catch-me-if-you-can/">&#127918; More games: Catch Me If You Can &#8599;</a>
       <button id="bReset">RESET HIGH SCORES</button>
     </div>
   </div>
@@ -595,7 +747,8 @@ const grass = document.createElement('canvas'); grass.width = W; grass.height = 
 let meter = 0, power = 0, boost = 1;
 let mode = 'endless';                         // 'endless' or 'music'
 // Offroad break
-const CX = 48, ZOFF = .4, TS = 2.25, RES = 2;  // road centre, zoom when offroad, truck size, canvas detail
+const CX = 48, ZOFF = .4, TS = 2.25;  // road centre, zoom when offroad, truck size
+let RES = 2;   // canvas pixels per game unit (set in fit: screen size x pixel density, so shapes are smooth)
 const OFF_SPD = 3.1, OFF_MAX = 940;   // (zoomed out further, so faster to feel the same)         // offroad speed: 2.5x road speed, capped
 let offBoost = 1;
 let dirtIn = 0, dirtSide = 0, edgeTap = {d: 0, n: 0, at: 0};   // triple-tap-the-edge countdown
@@ -637,8 +790,8 @@ function fit() {
   H = Math.max(120, Math.round(r.height / S));
   WT = Math.max(W, Math.round(r.width / S));       // wider screens just get more desert
   OX = Math.floor((WT - W) / 2);
-  cv.width = WT * RES; cv.height = H * RES;
-  g.imageSmoothingEnabled = false;
+  RES = S * Math.min(3, devicePixelRatio || 1);
+  cv.width = Math.round(WT * RES); cv.height = Math.round(H * RES);
 }
 
 function reset() {
@@ -655,9 +808,10 @@ function reset() {
 function show(id) {
   for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovEs', 'ovReset', 'ovLang']) $(o).classList.toggle('on', o === id);
   $('pause').hidden = !!id && id !== 'ovPause';
+  stage.classList.toggle('onover', id === 'ovOver');   // game over: the bottom bar would crowd the buttons
   stage.classList.toggle('onmenu', ['ovTitle', 'ovEs', 'ovReset', 'ovLang'].includes(id));   // nothing on the menus that does nothing   // the pause button only shows while playing or paused (it does nothing on the menus)
   $('scen').style.visibility = id === 'ovPause' ? 'hidden' : '';
-  $('boards').style.visibility = id === 'ovPause' || mth.arr > 0 ? 'hidden' : '';   // they would cover the pause screen
+  $('boards').style.visibility = id === 'ovPause' || id === 'ovOver' || mth.arr > 0 ? 'hidden' : '';   // they would cover the pause screen
   $('arrive').style.animationPlayState = id === 'ovPause' ? 'paused' : 'running';
   $('arrive').style.visibility = id === 'ovPause' ? 'hidden' : '';
 }
@@ -2476,12 +2630,6 @@ function showMissed(list) {
     tr.append(c); tb.append(tr);
   }
 }
-// Barrier in the narrow middle lane, just below the answer boards (so it doesn't take board space)
-function drawGate(gt) {
-  const y = Math.round(gt.y + (gt.bhG || 12) / 2 + 2), x0 = 42, n = 4, sw = 3;
-  g.fillStyle = '#1b1a22'; g.fillRect(x0 - 1, y - 1, n * sw + 2, 6);
-  for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? '#fff8ec' : '#e83b3b'; g.fillRect(x0 + i * sw, y, sw, 4); }
-}
 // Position the HTML answer boards over their gates
 const mctx = document.createElement('canvas').getContext('2d');
 // Biggest font size (px) that fits text in a board of width w
@@ -2506,7 +2654,8 @@ function boardLayout(text, w, max1, max2) {
 }
 const BOARD_W = 43, BOARD_H1 = 12, BOARD_H2 = 17;   // board size in game pixels (one line / two lines)
 function placeBoards() {
-  const bw = BOARD_W * S;
+  const bw = BOARD_W * S, qb = $('mathQ');
+  $('boards').style.clipPath = qb.hidden ? '' : `inset(${Math.round(qb.offsetTop + qb.offsetHeight + 6)}px 0 0 0)`;   // boards come out from under the question box
   for (const gt of mth.gates) {
     if (gt._S !== S) {                             // work out text sizes once per gate (and on resize)
       gt._S = S;
@@ -2531,285 +2680,136 @@ function placeBoards() {
 // ---------- Main update ----------
 function update(dt) {
   let vs = 0;
-  if (menuMan) {
-    menuMan.t += dt;
-    const m = menuMan;
-    if (m.st === 'wave') { m.x = (RL - 2) / 2; m.y = H - 27; }
-    else if (m.st === 'startle') {                 // little surprised hop first
-      m.y = m.y0 - 4 * Math.sin(Math.PI * Math.min(1, m.t / .28));
-      if (m.t >= .32) { m.st = 'run'; m.t = 0; m.y = m.y0; dust(m.x, m.y0 + 5, 6, ['#c98a4a', '#ecb877']); }
-    } else {                                       // then speeds up into a bouncy sprint across the road
-      m.sp = Math.min(62, m.sp + 120 * dt);
-      m.x += m.sp * dt; m.y0 -= m.sp * .22 * dt;
-      m.ph += m.sp * dt * .55;                     // stride follows speed, so the legs never look like they're sliding
-      m.y = m.y0 - Math.abs(Math.sin(m.ph)) * 1.6;
-      if ((m.puff -= dt) <= 0) { m.puff = .14; dust(m.x, m.y0 + 5, 2, ['#c98a4a', '#ecb877', '#8a8290']); }
-      if (m.x > W + OX + 16) menuMan = null;
-    }
-  }
   if (state === 'title') vs = 45;
   if (state === 'play' && mode === 'math') { updateMath(dt); vs = mth.v * mK(); }
-  else if (state === 'play') {
-    if (!off) t += dt;                              // offroad: speed, score and power are frozen
-    tipTick(dt);
-    const vb = Math.min(VMAX, V0 + ACC * t);       // normal speed for this moment
-    if (power > 0 && !off) {
-      const before = power;
-      power -= dt;
-      if (before > SLOW_AT && power <= SLOW_AT) { pop('SLOWING DOWN'); beep(520, .15, 'triangle'); }
-      if (power <= 0) { power = 0; pop('POWER DOWN'); stopMusic(); beep(300, .2, 'triangle'); }
-      if (Math.ceil(before / PDUR * NEED) !== Math.ceil(power / PDUR * NEED) || (before >= WARN_AT && power < WARN_AT)) drawMeter();
-    }
-    const target = power > SLOW_AT ? BOOST : 1;      // boost ends before invincibility does
-    boost += (target - boost) * Math.min(1, dt * 5);
-    if (Math.abs(boost - target) < .005) boost = target;
-    v = vb * boost;
-    // Offroad goes faster (no traffic to worry about); eases back to road speed during the countdown
-    // Offroad blend: morph eases toward 0 (truck) while offroad, and toward 1 (car) over the countdown
-    if (off) {
-      if (resume > 0) morph = Math.max(morph, resumeEase());   // follows the countdown exactly, so GO lands at full road speed
-      else morph += (0 - morph) * Math.min(1, dt * 2.5);
-      if (!resume && morph < .005) morph = 0;
-    } else morph = 1;
-    hyperK += ((off && hyper ? HYPER_X : 1) - hyperK) * Math.min(1, dt * 2.5);
-    padT = Math.max(0, padT - dt);
-    padK += ((padT > 0 ? 1.6 : 1) - padK) * Math.min(1, dt * 4);
-    const offFull = Math.min(OFF_SPD, Math.max(1, OFF_MAX / v)) * hyperK * padK;
-    offBoost = off ? offFull + (1 - offFull) * morph : 1;
-    v *= offBoost;
-    vs = v;
-    if (dirtIn > 0 && !off) {
-      const before = Math.ceil(dirtIn / .8);
-      dirtIn -= dt;
-      if (dirtIn <= 0) { dirtIn = 0; toggleOff(); }
-      else {
-        if (Math.ceil(dirtIn / .8) !== before) beep(400, .08, 'square', .06);
-        $('dnum').textContent = Math.ceil(dirtIn / .8);
-      }
-    }
-    if (!off) dist += v * dt;
-    if (off && (wipe > 0 || roll > 0)) tx = px;                  // no steering while tumbling
-    if (off && keyDir && air <= 0) tx += keyDir * 120 * dt;
-    if (off && drag && (roll > 0 || wipe > 0)) drag.target = px;   // pick steering up from wherever the flip lands you
-    if (off && !resume && drag && drag.moved && !drag.swiped && roll <= 0 && wipe <= 0) steerHold(dt);
-    const steer = (off ? 420 + v * .3 : 140 + v * .25) * dt;
-    px += clamp(tx - px, -steer, steer);
-    // Offroad: leave one side of the screen, come back on the other
-    if (zoomed()) { const fh = fieldHalf(); if (px < CX - fh) wrapShift(2 * fh); else if (px >= CX + fh) wrapShift(-2 * fh); }
-    if (!off) {
-      nextRow -= v * dt;
-      if (nextRow <= 0) { spawnRow(); nextRow = 42 + v * .12 + rnd(0, 22); }
-    } else if (!resume) {                          // freestyle: traffic keeps driving on the road (just for squashing)
-      nextRow -= v * dt;
-      if (nextRow <= 0) { spawnOffRow(); nextRow = 70 + v * .15 + rnd(0, 60); }
-    }
-    if (off) flattenCars();
-    if (!resume) updateCars(dt);                  // traffic frozen during the countdown
-    if (grace > 0) {
-      grace -= dt;
-      // never let the merge protection run out while a car is overlapping you
-      if (grace <= 0 && cars.some(c => Math.abs(c.x - px) < 9 && Math.abs(c.y - py()) < (c.h + 15) / 2 + 2)) grace = .05;
-    }
-    if (off) updateOff(dt);
-    const step = Math.floor(mphOf(vb) / 25);
-    if (step > lastMphStep && state === 'play') { lastMphStep = step; pop('SPEED UP!'); beep(660, .1, 'triangle'); }
-  }
-  if (state === 'over' || state === 'play' || state === 'done' || state === 'title') {
-    for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .96; p.vy *= .96; p.life -= dt; }
-    parts = parts.filter(p => p.life > 0);
-    shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt);
-  }
-  if (off) zoom = ZOFF + (1 - ZOFF) * morph;     // zoom follows the truck/car blend
-  else { zoom += (1 - zoom) * Math.min(1, dt * 4); if (Math.abs(zoom - 1) < .005) zoom = 1; }
-  for (const r of ramps) r.y += vs * dt;
-  for (const m of tracks) m.y += vs * dt;
-  for (const o of hoops) o.y += vs * dt;
-  for (const b of pads) b.y += vs * dt;
-  const Pb = py() + (H - py()) / ZOFF;          // bottom of the zoomed-out view
-  ramps = ramps.filter(r => r.y < Pb + 30);
-  if (tracks.length && tracks[0].y > Pb + 30) tracks = tracks.filter(m => m.y < Pb + 30);
-  hoops = hoops.filter(o => o.y < Pb + 30); pads = pads.filter(b => b.y < Pb + 40);
+  for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .96; p.vy *= .96; p.life -= dt; }
+  parts = parts.filter(p => p.life > 0);
+  shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt);
   scroll += vs * dt;
   nextDeco -= vs * dt;
-  if (nextDeco <= 0 && !(mode === 'math' && pack === 'es')) {
-    const left = Math.random() < .5, fh = fieldHalf();
-    deco.push({x: left ? rnd(CX - fh, RL - 7) : rnd(RR + 3, CX + fh), y: py() - py() / ZOFF - 10, s: decoS[Math.random() * decoS.length | 0]});
-    nextDeco = rnd(6, 18);
+  if (nextDeco <= 0 && state === 'title') {         // roadside things on the menu only (a run uses the place's scenery)
+    const left = Math.random() < .5;
+    deco.push({x: left ? rnd(5 - OX, RL - 7) : rnd(RR + 7, W + OX - 5), y: -12, k: ['cactus', 'cactus', 'bush', 'rock'][Math.random() * 4 | 0]});
+    nextDeco = rnd(8, 20);
   }
   for (const d of deco) d.y += vs * dt;
-  deco = deco.filter(d => d.y < Pb + 10);
+  deco = deco.filter(d => d.y < H + 12);
   engine();
-  musicTick();
 }
 
-// ---------- Drawing ----------
-function drawPlayer(x) {
-  const P = py();
-  const X = Math.round(x - 4.5), Y = Math.round(P - 7.5);
-  if (power > 0 && state === 'play' && !off) {
-    // rainbow exhaust trail
-    const tc = ['#e83b3b', '#f07a2a', '#ffd23f', '#4fa548', '#2f7fd6', '#8a5cc7'], k = performance.now() / 60 | 0;
-    for (let i = 0; i < 6; i++) { g.fillStyle = tc[(i + k) % 6]; g.fillRect(X + 2, Y + 15 + i * 2, 1, 2); g.fillRect(X + 6, Y + 15 + i * 2, 1, 2); }
+// ---------- Drawing (smooth cartoon art; the old pixel version is saved on branch pixel-art-v1) ----------
+// Everything is drawn in game units (the road column is 96 wide) on a full-resolution canvas,
+// so all shapes come out smooth. All the colours are in ART, so the look can be changed in one place.
+const ART = {
+  sand: '#f3c47a', sandDark: '#e8b264', sandLite: '#f9d699',
+  grass: '#7cc576', grassDark: '#6cb865', grassLite: '#8fd487',
+  road: '#596072', roadMid: '#666d80', kerbRed: '#f05a5a', kerbWhite: '#fffdf7', edgeYellow: '#ffd23f', line: '#fffdf2',
+  car: '#2f6fe0', carMid: '#4f8ff7', roof: '#3a7cea', glass: '#bfe3ff', glassBack: '#9fcff5', tyre: '#2b2d42',
+};
+function rr(x, y, w, h, r) {                      // rounded box path
+  g.beginPath();
+  if (g.roundRect) return g.roundRect(x, y, w, h, r);
+  r = Math.min(r, w / 2, h / 2);
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function blob(x, y, rx, ry) { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); }
+// Soft patches on the ground: a fixed pattern that repeats every 64 units down the screen
+const PATCH = Array.from({length: 10}, (_, i) => ({x: (i * 41) % 96 + 2, y: (i * 23) % 64, rx: 5 + (i % 3) * 2.5, ry: 2.4 + (i % 2) * 1.4, lite: i % 3 === 0}));
+function drawGround(yt, yb, grassy) {
+  g.fillStyle = grassy ? ART.grass : ART.sand; g.fillRect(-OX - 2, yt, W + 2 * OX + 4, yb - yt);
+  const so = scroll % 64;
+  for (let y0 = Math.floor((yt - so) / 64) * 64 + so - 64; y0 < yb + 64; y0 += 64)
+    for (let x0 = Math.floor(-OX / 96) * 96 - 96; x0 < W + OX + 96; x0 += 96)
+      for (const p of PATCH) {
+        g.fillStyle = p.lite ? (grassy ? ART.grassLite : ART.sandLite) : (grassy ? ART.grassDark : ART.sandDark);
+        blob(x0 + p.x, y0 + p.y, p.rx, p.ry);
+      }
+}
+function drawRoad(yt, yb) {
+  const gr = g.createLinearGradient(RL, 0, RR, 0);
+  gr.addColorStop(0, ART.road); gr.addColorStop(.5, ART.roadMid); gr.addColorStop(1, ART.road);
+  g.fillStyle = gr; g.fillRect(RL, yt, RR - RL, yb - yt);
+  const so = scroll % 8;                          // kerbs: rounded red and white blocks
+  for (let y = Math.floor((yt - so) / 8) * 8 + so - 8; y < yb; y += 8) {
+    for (const kx of [RL - 2.3, RR + .1]) {
+      g.fillStyle = ART.kerbWhite; rr(kx, y + .25, 2.2, 3.5, 1); g.fill();
+      g.fillStyle = ART.kerbRed; rr(kx, y + 4.25, 2.2, 3.5, 1); g.fill();
+    }
   }
-  const blinkFast = (performance.now() / 90 | 0) % 2 === 0;
-  const gold = power > 0 && (power >= WARN_AT || blinkFast);
-  if (grace > 0 && !blinkFast) return;            // blinking while merging back onto the road
-  if (!off && !air && !spin) { g.drawImage(gold ? goldS : meS, X, Y); return; }
-  // Offroad: the truck shrinks and fades into the road car as morph goes 0 -> 1
-  const truckA = off ? clamp((.85 - morph) / .35, 0, 1) : 0, base = off ? TS - (TS - 1) * morph : 1;
-  const rk = off && roll > 0 ? 1 - (1 - (1 - roll / ROLL_DUR)) ** 2 : 0;   // side flip progress (eased)
-  const lift = 1 + .35 * Math.sin(Math.PI * rk);
-  const air1 = (air > 0 ? 1 + airPeak * Math.sin(Math.PI * (1 - air / airDur)) : 1) * lift, sc = air1 * base;
-  const w = truckA > 0 ? truckMe.width : meS.width, h = truckA > 0 ? truckMe.height : meS.height;
-  if (off || air1 > 1) {   // ground shadow: the higher the truck, the smaller, fainter and further offset it gets
-    const hgt = clamp((air1 - 1) / 1, 0, 1), k = 1 - .4 * hgt;
-    const sw = (w / 2 + .5) * base * k, sh = (h / 2 - .5) * base * k;
-    const sx = x + hgt * 9 * base, sy = P + 1.5 * base + hgt * 20 * base;
-    g.fillStyle = `rgba(40,20,10,${(.55 - .25 * hgt).toFixed(3)})`;
-    g.beginPath(); g.ellipse(sx, sy, sw, sh, off ? yaw * (1 - morph) : 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = ART.edgeYellow; g.fillRect(RL + 1, yt, .8, yb - yt);
+  g.fillStyle = ART.line; g.fillRect(RR - 1.8, yt, .8, yb - yt);
+  g.strokeStyle = ART.line; g.lineWidth = 1.1; g.lineCap = 'round';   // dashed lane lines with round ends
+  const sd = scroll % 16;
+  for (const x of DIVS) for (let y = Math.floor((yt - sd) / 16) * 16 + sd - 16; y < yb; y += 16) {
+    g.beginPath(); g.moveTo(x + .5, y + .6); g.lineTo(x + .5, y + 7.4); g.stroke();
   }
-  g.save();
-  g.translate(x, P - (air1 - 1) * 10 * base);
-  g.rotate(spin * Math.PI / 180 + (off ? yaw * (1 - morph) : 0));
-  g.scale(sc, sc);
-  if (off && hyper && air <= 0 && truckA > .5) {   // hyper flames from the back
-    const f = performance.now() / 50 | 0, hh = truckMe.height;
-    g.fillStyle = f % 2 ? '#ffd23f' : '#f07a2a';
-    g.fillRect(-5, hh / 2 - 1, 3, 4 + f % 3); g.fillRect(2, hh / 2 - 1, 3, 4 + (f + 1) % 3);
-    g.fillStyle = '#fff8ec'; g.fillRect(-4, hh / 2 - 1, 1, 2); g.fillRect(3, hh / 2 - 1, 1, 2);
-  }
-  if (rk) drawRoll(-rollDir * rk * 2 * Math.PI, truckMe.width, truckMe.height);
-  else {
-    if (truckA < 1) { g.globalAlpha = 1 - truckA; g.drawImage(meS, -meS.width / 2, -meS.height / 2); }
-    if (truckA > 0) { g.globalAlpha = truckA; g.drawImage(truckMe, -truckMe.width / 2, -truckMe.height / 2); }
-    g.globalAlpha = 1;
+}
+// Roadside things on the menu (in a run, the place's own scenery icons are used instead)
+function drawDeco(d) {
+  g.save(); g.translate(d.x, d.y);
+  g.fillStyle = 'rgba(60,30,10,.18)'; blob(1, 4.2, d.k === 'rock' ? 4 : 3.6, 1.4);      // shadow
+  if (d.k === 'cactus') {
+    g.fillStyle = '#3e9b4f';
+    rr(-1.4, -7, 2.8, 11, 1.4); g.fill();
+    rr(-4.4, -4, 2.2, 4.5, 1.1); g.fill(); rr(-4.4, .1, 3.4, 1.8, .9); g.fill();
+    rr(2.2, -5.5, 2.2, 4, 1.1); g.fill(); rr(1.2, -1.8, 3.2, 1.8, .9); g.fill();
+    g.fillStyle = '#5bb56a'; rr(-.8, -6.3, .9, 9, .45); g.fill();
+  } else if (d.k === 'bush') {
+    g.fillStyle = '#6aa84f';
+    for (const [x, y, r] of [[-2.2, 1, 2.6], [2, 1, 2.6], [0, -1.4, 3]]) blob(x, y, r, r);
+    g.fillStyle = '#ffffff33'; blob(-1, -2.4, 1.1, 1.1);
+  } else {
+    g.fillStyle = '#a08468'; blob(0, 1, 3.6, 2.6);
+    g.fillStyle = '#b89c80'; blob(-.8, .2, 2, 1.3);
   }
   g.restore();
 }
-
-// Fire hoop seen from above at a slant: back half drawn under the truck, front half over it
-function drawHoop(o, back) {
-  const f = performance.now() / 80 | 0, x = o.x, y = o.y;
-  if (back) { g.fillStyle = '#3a2412'; g.fillRect(x - 18, y - 2, 2, 12); g.fillRect(x + 16, y - 2, 2, 12); }   // posts
-  const arc = () => { g.beginPath(); g.ellipse(x, y, 17, 7, 0, back ? Math.PI : 0, back ? 2 * Math.PI : Math.PI); g.stroke(); };
-  g.lineWidth = 6; g.strokeStyle = f % 2 ? '#d64545' : '#f07a2a'; arc();
-  g.lineWidth = 3; g.strokeStyle = f % 2 ? '#ffd23f' : '#fff1a8'; arc();
+// The barrier in the narrow middle lane under each question
+function drawGate(gt) {
+  const y = gt.y + (gt.bhG || 12) / 2 + 1.6, x0 = 42, w = 12, h = 4.4;
+  g.fillStyle = 'rgba(0,0,0,.22)'; rr(x0 + .5, y + .9, w, h, h / 2); g.fill();
+  g.save(); rr(x0, y, w, h, h / 2); g.clip();
+  g.fillStyle = ART.kerbWhite; g.fillRect(x0, y, w, h);
+  g.fillStyle = ART.kerbRed;
+  for (let i = -1; i < 5; i++) { g.beginPath(); g.moveTo(x0 + i * 3, y + h); g.lineTo(x0 + i * 3 + 1.5, y + h); g.lineTo(x0 + i * 3 + 3, y); g.lineTo(x0 + i * 3 + 1.5, y); g.fill(); }
+  g.restore();
 }
-// Boost pad: dark plate with moving gold arrows
-function drawPad(b) {
-  const x = Math.round(b.x - 8), y = Math.round(b.y - 12), k = (performance.now() / 120 | 0) % 3;
-  g.fillStyle = b.used ? '#5a4a3a' : '#2a2430'; g.fillRect(x, y, 16, 24);
-  for (let i = 0; i < 3; i++) {
-    g.fillStyle = i === k ? '#fff8ec' : '#ffd23f';
-    const yy = y + 16 - i * 7;
-    for (let j = 0; j < 4; j++) { g.fillRect(x + 4 + j, yy - j, 1, 2); g.fillRect(x + 11 - j, yy - j, 1, 2); }
-  }
+// The player's car: a rounded cartoon car, 9 wide and 15 long like the old one
+function drawPlayer(x) {
+  const P = py(), tilt = clamp((tx - px) / 60, -.18, .18);
+  g.save(); g.translate(x, P); g.rotate(tilt); g.scale(.1875, .1875);   // drawn at 48 x 84, shrunk to 9 x 15.75
+  g.fillStyle = 'rgba(0,0,0,.22)'; blob(5, 9, 30, 46);                  // shadow
+  g.fillStyle = ART.tyre;
+  for (const [x1, y1] of [[-25, -24], [25, -24], [-25, 22], [25, 22]]) { rr(x1 - 6, y1 - 10, 12, 20, 6); g.fill(); }
+  const body = g.createLinearGradient(-24, 0, 24, 0);
+  body.addColorStop(0, ART.car); body.addColorStop(.5, ART.carMid); body.addColorStop(1, ART.car);
+  g.fillStyle = body; rr(-24, -42, 48, 84, 20); g.fill();
+  g.fillStyle = ART.glass; rr(-17, -24, 34, 18, 8); g.fill();          // windscreen
+  g.fillStyle = ART.glassBack; rr(-16, 16, 32, 12, 6); g.fill();       // back window
+  g.fillStyle = ART.roof; rr(-16, -4, 32, 18, 7); g.fill();            // roof
+  g.fillStyle = 'rgba(255,255,255,.35)'; rr(-12, -2, 9, 14, 4); g.fill();   // shine
+  g.fillStyle = '#fff6b0'; blob(-14, -38, 5, 5); blob(14, -38, 5, 5);  // headlights
+  g.fillStyle = '#ff6b6b'; rr(-19, 36, 9, 5, 2); g.fill(); rr(10, 36, 9, 5, 2); g.fill();   // tail lights
+  g.restore();
 }
-
-function drawRoll(th, w, h) {
-  const a = w / 2, b = truckSide.width / 2, c = Math.cos(th), s = Math.sin(th);
-  const face = (img, cx, wd, mirror, shade) => {
-    if (wd < .5) return;
-    g.save(); g.translate(cx, 0); if (mirror) g.scale(-1, 1);
-    g.drawImage(img, -wd / 2, -h / 2, wd, h);
-    g.restore();
-  };
-  if (c > 0) face(truckMe, -b * s, 2 * a * c, false, 0);
-  if (c < 0) face(truckUnder, b * s, -2 * a * c, false, 0);
-  if (s > 0) face(truckSide, a * c, 2 * b * s, false, .15 + .25 * (1 - s));
-  if (s < 0) face(truckSide, -a * c, -2 * b * s, true, .15 + .25 * (1 + s));
-}
-
 function draw() {
   g.setTransform(RES, 0, 0, RES, 0, 0);
   g.save();
   g.translate(OX, 0);
-  if (shake > 0) g.translate(Math.round(rnd(-2, 2)), Math.round(rnd(-2, 2)));
-  // Zoom around the road centre at the car's height
-  const P = py();
-  g.translate(CX, P); g.scale(zoom, zoom); g.translate(-CX, -P);
-  const hv = (CX + OX) / zoom, xl = CX - hv, xr = CX + hv, yt = P - P / zoom, yb = P + (H - P) / zoom;
-  const so = Math.floor(scroll), ground = mode === 'math' && pack === 'es' && PLACES[mth.place || 0].ground === 'grass' ? grass : sand;
-  const from = step => Math.floor((yt - so % step) / step) * step + so % step;   // first row of a repeating pattern
-  for (let y = from(64); y < yb; y += 64) for (let x = Math.floor(xl / W) * W; x < xr; x += W) g.drawImage(ground, x, y);
-  for (const d of deco) g.drawImage(d.s, Math.round(d.x), Math.round(d.y));
-  for (const b of pads) drawPad(b);
-  for (const r of ramps) g.drawImage(r.sp, Math.round(r.x - r.wd / 2), Math.round(r.y - r.h / 2), r.wd, r.h);
-
-  // Road
-  g.fillStyle = '#3b3946'; g.fillRect(RL, yt, RR - RL, yb - yt);
-  for (let y = from(8); y < yb; y += 8) {
-    g.fillStyle = '#d64545'; g.fillRect(RL - 2, y, 2, 4); g.fillRect(RR, y, 2, 4);
-    g.fillStyle = '#f2efe6'; g.fillRect(RL - 2, y + 4, 2, 4); g.fillRect(RR, y + 4, 2, 4);
-  }
-  g.fillStyle = '#f2c230'; g.fillRect(RL + 1, yt, 1, yb - yt);
-  g.fillStyle = '#f2efe6'; g.fillRect(RR - 2, yt, 1, yb - yt);
-  for (let y = from(16); y < yb; y += 16) for (const x of DIVS) g.fillRect(x, y, 1, 8);
-
-  // Tyre tracks: two lines from the rear tyres
-  if (tracks.length > 1) {
-    g.strokeStyle = 'rgba(110,60,25,.32)'; g.lineWidth = 5; g.beginPath();
-    const k2 = TS / 2;
-    for (const side of [-12 * k2, 12 * k2]) {
-      for (let i = 1; i < tracks.length; i++) {
-        const a = tracks[i - 1], b = tracks[i];
-        if (b.gap) continue;
-        g.moveTo(a.x + Math.cos(a.a) * side - Math.sin(a.a) * 12 * k2, a.y + Math.sin(a.a) * side + Math.cos(a.a) * 12 * k2);
-        g.lineTo(b.x + Math.cos(b.a) * side - Math.sin(b.a) * 12 * k2, b.y + Math.sin(b.a) * side + Math.cos(b.a) * 12 * k2);
-      }
-    }
-    g.stroke();
-  }
-  for (const o of hoops) drawHoop(o, true);        // back half of each hoop, under the truck
-  // Hyper speed: streaks across the whole view
-  if (off && hyper && state === 'play') {
-    g.fillStyle = 'rgba(255,248,236,.6)';
-    for (let i = 0; i < 14; i++) g.fillRect(rnd(xl, xr) | 0, rnd(yt, yb) | 0, 1, rnd(20, 50) | 0);
-  }
-  // Speed streaks on the sand when going fast
-  if (state === 'play' && v > 180 && !off) {
-    g.fillStyle = 'rgba(255,248,236,.55)';
-    const n = Math.floor((v - 180) / 30) + 1;
-    for (let i = 0; i < n; i++) {
-      const x = Math.random() < .5 ? rnd(1 - OX, 21) : rnd(75, 95 + OX);
-      g.fillRect(x | 0, rnd(0, H) | 0, 1, rnd(6, 14) | 0);
-    }
-  }
-
+  if (shake > 0) g.translate(rnd(-1.5, 1.5), rnd(-1.5, 1.5));
+  const yt = -2, yb = H + 2;
+  drawGround(yt, yb, mode === 'math' && state !== 'title' && PLACES[mth.place || 0].ground === 'grass');
+  for (const d of deco) drawDeco(d);
+  drawRoad(yt, yb);
   if (mode === 'math' && state !== 'title') for (const gt of mth.gates) drawGate(gt);
   if (mode === 'math') placeBoards();
-  if (mode === 'math' && pack === 'es') placeIcons();
-  // Traffic
-  const blinkOn = (performance.now() / 150 | 0) % 2 === 0;
-  for (const c of cars) {
-    const x = Math.round(c.x - c.w / 2), y = Math.round(c.y - c.h / 2);
-    if (c.flat) {                                  // squashed: wider, flatter, darker
-      g.globalAlpha = .9; g.drawImage(c.sp, x - 2, y + c.h * .2, c.w + 4, c.h * .6); g.globalAlpha = 1;
-      g.fillStyle = 'rgba(20,16,24,.35)'; g.fillRect(x - 2, Math.round(y + c.h * .2), c.w + 4, Math.round(c.h * .6));
-      continue;
-    }
-    g.drawImage(c.sp, x, y);
-    if (c.dir && blinkOn) {
-      g.fillStyle = '#ffb21a';
-      const bx = c.dir < 0 ? x : x + c.w - 1;
-      g.fillRect(bx, y + 1, 1, 2); g.fillRect(bx, y + c.h - 3, 1, 2);
-    }
-  }
-
-  // Player (hidden after crash so the explosion takes over)
-  if (state !== 'over' || parts.length === 0 || parts.length > 25) {
-    drawPlayer(px);
-    // Doodle-Jump style: near an edge, the part that's off-screen shows on the other side
-    if (zoomed()) { const fh = fieldHalf(); if (px > CX + fh - 16) drawPlayer(px - 2 * fh); if (px < CX - fh + 16) drawPlayer(px + 2 * fh); }
-  }
-  for (const o of hoops) drawHoop(o, false);       // front half of each hoop goes over the truck
-  for (const p of parts) { g.fillStyle = p.col; g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
+  if (mode === 'math') placeIcons();
+  drawPlayer(px);
+  for (const p of parts) { g.globalAlpha = clamp(p.life * 2, 0, 1); g.fillStyle = p.col; blob(p.x, p.y, .8, .8); }
+  g.globalAlpha = 1;
   g.restore();
-  if (flash > 0) { g.fillStyle = 'rgba(255,248,236,.7)'; g.fillRect(0, 0, WT, H); }
-
+  if (flash > 0) { g.fillStyle = 'rgba(255,253,247,.7)'; g.fillRect(0, 0, WT, H); }
   $('score').textContent = score();
-  if (off) $('stunts').textContent = stunts;
-  $('mph').textContent = state === 'title' ? 0 : mph();
 }
 
 // ---------- Sound (made in code, no files) ----------
@@ -3102,7 +3102,8 @@ const curLang = () => LANGS.find(l => l.id === langId);
 const langLabel = () => curLang().name + ' (' + curLang().sub + ')';
 function langUI() {
   const l = curLang();
-  $('langNow').textContent = l.name; $('langBtn').textContent = l.flag + ' ' + l.name; $('langSub').textContent = l.sub;
+  const nice = t => t.charAt(0) + t.slice(1).toLowerCase().replace(/ (\w)/g, (m, c) => ' ' + c.toUpperCase());   // SPANISH -> Spanish
+  $('langBtn').textContent = l.flag + ' ' + nice(l.name); $('langSub').textContent = '(' + nice(l.sub) + ')';
 }
 function openLang() {
   $('langList').replaceChildren(...LANGS.map(l => {
