@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Word Road (question test)</title>
 <!-- TEST PAGE (owner request, A02-01): two ways to show the answer signs without hiding them behind the question box.
-     FADE + PAUSE: signs fade in under the box, wait a moment, then drive down.
-     HORIZON: the road goes back to a horizon under the box; signs fade in far away (but not tiny) and grow as they come.
+     1 FADE + PAUSE, and 3 versions of HORIZON (A subtle, B medium, C deep). Settings in STYLES at the top of the script.
      Simplified on purpose; the real game (index.html) is not changed. Uses words.csv and questions.csv. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,9 +60,11 @@ a{color:var(--orange)}
   <div id="toast"></div>
   <div class="ov on" id="ovStart"><div class="panel">
     <h1>Question test</h1>
-    <p class="sub">Two ways to show the answers without hiding them behind the question box. Try both.</p>
-    <button class="btn" data-style="fade">FADE + PAUSE<small>signs fade in under the box, wait, then drive</small></button>
-    <button class="btn" data-style="horizon">HORIZON<small>signs come from far away and grow</small></button>
+    <p class="sub">Four ways to show the answers without hiding them behind the question box. Try them all.</p>
+    <button class="btn" data-style="fade">1 · FADE + PAUSE<small>signs fade in under the box, wait, then drive</small></button>
+    <button class="btn" data-style="hA">2 · HORIZON A · subtle<small>road narrows a little · signs start at 75% size · dunes</small></button>
+    <button class="btn" data-style="hB">3 · HORIZON B · medium<small>signs start at 60% size · hills</small></button>
+    <button class="btn" data-style="hC">4 · HORIZON C · deep<small>road narrows a lot · signs start at 50% size · mountains</small></button>
     <p class="note">Tap left or right side to change lanes.<br>This is only a test page. <a href="index.html">Back to Word Road</a></p>
   </div></div>
   <div class="ov" id="ovOver"><div class="panel">
@@ -72,7 +73,7 @@ a{color:var(--orange)}
     <p class="sub" id="stats"></p>
     <table id="missed"></table>
     <button class="btn" id="again">PLAY AGAIN</button>
-    <button class="btn alt" id="home">TRY THE OTHER ONE</button>
+    <button class="btn alt" id="home">TRY ANOTHER ONE</button>
   </div></div>
 </div>
 <script>
@@ -109,16 +110,27 @@ fetch('questions.csv').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
 }).catch(() => {});
 
 // ---------- State ----------
-let style = 'fade', state = 'title', lane = 1, carX = 0, scroll = 0, lives = 3, score = 0, streak = 0, correct = 0, asked = 0;
+// The four test styles. Horizon ones: narrow = road width at the horizon (1 = no narrowing),
+// minScale = sign size when it first appears (1 = full size; true distance would be about .2), sky = extra sky height in px.
+const STYLES = {
+  fade: {name: 'FADE + PAUSE'},
+  hA: {name: 'HORIZON A · subtle', narrow: .70, minScale: .75, sky: 0, land: 'dunes'},
+  hB: {name: 'HORIZON B · medium', narrow: .45, minScale: .60, sky: 24, land: 'hills'},
+  hC: {name: 'HORIZON C · deep', narrow: .28, minScale: .50, sky: 60, land: 'mountains'},
+};
+let style = 'fade', S0 = STYLES.fade, state = 'title', lane = 1, carX = 0, lives = 3, score = 0, streak = 0, correct = 0, asked = 0;
 let gate = null, nextIn = 0, missed = [], recent = [], parts = [], deco = [], shake = 0;
-const READ_T = 5.2;                 // seconds from the signs appearing until they reach the car (same in both styles)
-const HOLD_T = 1.0, FADE_T = .45;   // FADE + PAUSE: how long the signs wait under the box, and the fade-in time
-const MIN_SCALE = .55;              // HORIZON: how big a sign is when it first appears far away (1 = full size). Real distance would be ~.2
+let roadPos = 0;                    // how far the road has moved (in "trip" units: 1 = one sign's whole journey)
+const READ_T = 5.2;                 // seconds a sign takes from appearing to reaching the car
+const HOLD_T = 1.0, FADE_T = .45;   // FADE + PAUSE: wait under the box, and fade-in time
+const P0 = .03;                     // HORIZON: signs appear just below the horizon line
+const horizon = () => !!S0.narrow && state !== 'title';
 const roadW = () => Math.min(W * .84, 430);
 const carY = () => H - 150;
 const qBottom = () => { const q = $('qcard'); return q.hidden ? 120 : q.offsetTop + q.offsetHeight; };
-const horizonY = () => qBottom() + 14;
+const horizonY = () => qBottom() + 14 + (S0.sky || 0);
 const rnd = (a, b) => a + Math.random() * (b - a);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const blankHTML = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/_{2,}/g, '<span class="blank"></span>');   // one plain line, no letter count
 
 function newGate() {
@@ -133,14 +145,14 @@ function newGate() {
   }
   recent.push(q.key); if (recent.length > 14) recent.shift();
   const side = Math.random() < .5 ? 0 : 2;
-  gate = {q, side, words: side === 0 ? [q.ans, q.wrong] : [q.wrong, q.ans], t: 0, done: false, hit: -1, y: 0, k: 1, a: 0};
+  gate = {q, side, words: side === 0 ? [q.ans, q.wrong] : [q.wrong, q.ans], t: 0, done: false, hit: -1, y: 0, k: 1, a: 0, p: P0};
   $('qpre').textContent = q.pre; $('qword').innerHTML = blankHTML(q.text); $('qhint').textContent = q.hint; $('qcard').hidden = false;
   $('qcard').classList.remove('pop'); void $('qcard').offsetWidth; $('qcard').classList.add('pop');
 }
 function start(st) {
-  style = st; state = 'play'; lane = 1; carX = laneX(1, carY()); lives = 3; score = 0; streak = 0; correct = 0; asked = 0; missed = []; parts = [];
-  nextIn = .5; gate = null; hud();
-  $('tag').textContent = style === 'fade' ? 'Test: FADE + PAUSE' : 'Test: HORIZON'; $('tag').hidden = false;
+  style = st; S0 = STYLES[st]; state = 'play'; lane = 1; lives = 3; score = 0; streak = 0; correct = 0; asked = 0; missed = []; parts = []; deco = [];
+  nextIn = .5; gate = null; hud(); carX = laneX(1, carY());
+  $('tag').textContent = 'Test: ' + S0.name; $('tag').hidden = false;
   $('ovStart').classList.remove('on'); $('ovOver').classList.remove('on');
 }
 function hud() { $('score').textContent = score; $('hearts').innerHTML = '♥'.repeat(lives) + `<i>${'♥'.repeat(3 - lives)}</i>`; }
@@ -155,23 +167,25 @@ function gameOver() {
 }
 
 // ---------- Where things are on screen ----------
-// HORIZON: the road narrows toward a horizon line just under the question box.
-// p = 0 at the horizon, 1 at the car. Screen height follows p^1.7 (things far away move slowly, close ones fast).
-const persp = p => Math.pow(p, 1.7);
-function roadHalfAt(y) {
-  if (style !== 'horizon' || state === 'title') return roadW() / 2;
-  const hy = horizonY(), f = Math.max(0, (y - hy) / (carY() - hy));
-  return roadW() / 2 * (.38 + .62 * f);        // 38% wide at the horizon
-}
-const laneX = (i, y) => W / 2 + (i - 1) * roadHalfAt(y) * 2 / 3;
+// Everything on the road (signs, lines, kerbs, trees) uses one "trip" position p: 0 = horizon (or top), 1 = the car.
+// HORIZON: screen height follows p^1.7, so far things move slowly and near things fast, all at the same road speed.
+const persp = p => Math.pow(Math.max(0, p), 1.7);
+const topY = () => horizon() ? horizonY() : qBottom() + 12;
+const yOf = p => horizon() ? horizonY() + (carY() - horizonY()) * persp(p) : topY() + (carY() - topY()) * p;
+const pMax = () => horizon() ? Math.pow((H + 20 - horizonY()) / (carY() - horizonY()), 1 / 1.7) : (H + 20 - topY()) / (carY() - topY());
+const halfAtP = p => roadW() / 2 * (horizon() ? S0.narrow + (1 - S0.narrow) * persp(p) : 1);
+const laneXp = (i, p) => W / 2 + (i - 1) * halfAtP(p) * 2 / 3;
+const pOfY = y => horizon() ? Math.pow(clamp((y - horizonY()) / (carY() - horizonY()), 0, 9), 1 / 1.7) : (y - topY()) / (carY() - topY());
+const laneX = (i, y) => laneXp(i, pOfY(y));
+const speedP = () => 1 / READ_T;               // the road moves at the same pace as the signs
 
 // ---------- Update ----------
 function update(dt) {
-  const v = state === 'play' ? 200 : 70;
-  scroll += v * dt;
-  if (!deco.length || deco[deco.length - 1].p > .12) deco.push({p: 0, side: Math.random() < .5 ? -1 : 1, off: rnd(1.12, 1.5), k: Math.random() < .5 ? 'tree' : 'cactus'});
-  for (const d of deco) d.p += dt * .32;
-  deco = deco.filter(d => d.p < 1.25);
+  const vp = state === 'play' ? speedP() : .08;
+  roadPos += vp * dt;
+  if (!deco.length || deco[deco.length - 1].p > .1) deco.push({p: 0, side: Math.random() < .5 ? -1 : 1, off: rnd(1.15, 1.55), k: Math.random() < .5 ? 'tree' : 'cactus'});
+  for (const d of deco) d.p += vp * dt;
+  deco = deco.filter(d => d.p < pMax() + .1);
   carX += (laneX(lane, carY()) - carX) * Math.min(1, dt * 14);
   for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; p.life -= dt; }
   parts = parts.filter(p => p.life > 0);
@@ -179,17 +193,12 @@ function update(dt) {
   if (state !== 'play') return;
   if (!gate) { if ((nextIn -= dt) <= 0) newGate(); return; }
   gate.t += dt;
-  const top = qBottom() + 40, end = carY() - 40;
-  if (style === 'fade') {
-    gate.a = Math.min(1, gate.t / FADE_T); gate.k = 1;
-    const m = Math.max(0, gate.t - HOLD_T) / READ_T;           // after the pause, drive down at the usual pace
-    gate.y = top + (end - top) * m;
-  } else {
-    const p = Math.min(1.2, gate.t / (READ_T + HOLD_T));         // same total time as FADE + PAUSE
-    gate.a = Math.min(1, gate.t / FADE_T);
-    gate.y = horizonY() + 22 + (end - horizonY() - 22) * persp(p);
-    gate.k = MIN_SCALE + (1 - MIN_SCALE) * persp(Math.min(1, p));
-  }
+  gate.a = Math.min(1, gate.t / FADE_T);
+  if (!horizon() && gate.t < HOLD_T) gate.p = 0;          // FADE + PAUSE: wait under the box (the road keeps moving)
+  else gate.p += speedP() * dt;
+  gate.y = yOf(gate.p) + (horizon() ? 0 : 30);
+  gate.k = horizon() ? S0.minScale + (1 - S0.minScale) * persp(Math.min(1, gate.p)) : 1;
+  const end = carY() - 40;
   if (!gate.done && gate.y >= end) {
     gate.done = true; asked++;
     if (lane === gate.side) { streak++; correct++; score += 10 * Math.min(5, 1 + Math.floor(streak / 3)); toast('¡Correcto!'); burst(laneX(lane, end), end, ['#ffd23f', '#2fbf71', '#fff', '#ff8a3d']); }
@@ -201,31 +210,55 @@ function update(dt) {
 }
 
 // ---------- Drawing ----------
-function rr(x, y, w, h, r) { g.beginPath(); if (g.roundRect) return g.roundRect(x, y, w, h, r); r = Math.min(r, w / 2, h / 2); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function rr(x, y, w, h, r) { g.beginPath(); if (g.roundRect) return g.roundRect(x, y, w, h, Math.max(0, r)); r = Math.min(r, w / 2, h / 2); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function blob(x, y, rx, ry) { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); }
-function drawWorld() {
-  const hz = style === 'horizon' && state !== 'title' ? horizonY() : -10;
-  g.fillStyle = '#f3c47a'; g.fillRect(0, 0, W, H);
-  if (hz > 0) {                                                  // sky + far hills above the horizon
-    const sk = g.createLinearGradient(0, 0, 0, hz); sk.addColorStop(0, '#8fd0ff'); sk.addColorStop(1, '#d7f0ff');
-    g.fillStyle = sk; g.fillRect(0, 0, W, hz);
+// a strip of road between trip positions p0 and p1, from lane offset a to b (-1 = left edge, 1 = right edge; can go past)
+function quad(p0, p1, a, b) {
+  const y0 = yOf(p0), y1 = yOf(p1), h0 = halfAtP(p0), h1 = halfAtP(p1);
+  g.beginPath(); g.moveTo(W / 2 + a * h0, y0); g.lineTo(W / 2 + b * h0, y0); g.lineTo(W / 2 + b * h1, y1); g.lineTo(W / 2 + a * h1, y1); g.closePath(); g.fill();
+}
+function drawSky(hz) {
+  const sk = g.createLinearGradient(0, 0, 0, hz); sk.addColorStop(0, '#8fd0ff'); sk.addColorStop(1, '#dff3ff');
+  g.fillStyle = sk; g.fillRect(0, 0, W, hz);
+  if (S0.land === 'mountains') {
+    g.fillStyle = '#9aa7d6'; g.beginPath(); g.moveTo(0, hz);
+    for (const [x, h] of [[0, 20], [.12, 52], [.24, 26], [.38, 64], [.52, 30], [.66, 58], [.8, 24], [.92, 46], [1, 22]]) g.lineTo(x * W, hz - h);
+    g.lineTo(W, hz); g.fill();
+    g.fillStyle = '#fffdf7';
+    for (const [x, h] of [[.12, 52], [.38, 64], [.66, 58], [.92, 46]]) { g.beginPath(); g.moveTo(x * W, hz - h); g.lineTo(x * W - 11, hz - h + 13); g.lineTo(x * W + 11, hz - h + 13); g.fill(); }
+  } else if (S0.land === 'hills') {
+    g.fillStyle = '#e3ae62'; g.beginPath(); g.moveTo(0, hz);
+    for (let x = 0; x <= W; x += 12) g.lineTo(x, hz - 14 - 12 * Math.sin(x / 55) - 6 * Math.sin(x / 23)); g.lineTo(W, hz); g.fill();
+  } else {
     g.fillStyle = '#e9b86d'; g.beginPath(); g.moveTo(0, hz);
-    for (let x = 0; x <= W; x += 20) g.lineTo(x, hz - 10 - 8 * Math.sin(x / 45) - 5 * Math.sin(x / 17)); g.lineTo(W, hz); g.fill();
+    for (let x = 0; x <= W; x += 12) g.lineTo(x, hz - 6 - 4 * Math.sin(x / 40)); g.lineTo(W, hz); g.fill();
   }
-  // road as a stack of thin rows, so it can narrow toward the horizon
-  const top = Math.max(0, hz);
-  for (let y = top; y < H; y += 3) {
-    const h = roadHalfAt(y), x0 = W / 2 - h;
-    g.fillStyle = '#5d6271'; g.fillRect(x0, y, h * 2, 3.5);
-    const kw = Math.max(3, h * .05), band = ((y + scroll * (style === 'horizon' ? .5 + .5 * persp(Math.max(0, (y - top) / (carY() - top))) : 1)) % 40) < 20;
-    g.fillStyle = band ? '#f05a5a' : '#fffdf7'; g.fillRect(x0 - kw, y, kw, 3.5); g.fillRect(x0 + h * 2, y, kw, 3.5);
-    if (((y + scroll) % 60) < 26) { g.fillStyle = '#fffdf2'; const lw = Math.max(2, h * .025); g.fillRect(W / 2 - h / 3 - lw / 2, y, lw, 3.5); g.fillRect(W / 2 + h / 3 - lw / 2, y, lw, 3.5); }
+}
+function drawWorld() {
+  g.fillStyle = '#f3c47a'; g.fillRect(0, 0, W, H);
+  const pm = pMax(), p0 = horizon() ? 0 : (0 - topY()) / (carY() - topY()) - .05;
+  if (horizon()) drawSky(horizonY());
+  g.fillStyle = '#5d6271'; quad(p0, pm, -1, 1);                       // asphalt
+  // kerbs: red and white blocks that move with the road. Near the horizon they blend into one soft colour (no flicker).
+  const KP = .07, ph = roadPos % KP;
+  g.fillStyle = '#f7a9a0'; quad(p0, pm, -1.07, -1); quad(p0, pm, 1, 1.07);
+  for (let p = p0 - KP + (KP - ph); p < pm; p += KP) {
+    const fade = horizon() ? clamp(persp(p) * 4, 0, 1) : 1;
+    g.globalAlpha = fade; g.fillStyle = '#f05a5a'; quad(p, p + KP / 2, -1.07, -1); quad(p, p + KP / 2, 1, 1.07);
+    g.fillStyle = '#fffdf7'; quad(p + KP / 2, p + KP, -1.07, -1); quad(p + KP / 2, p + KP, 1, 1.07);
   }
-  // roadside trees and cacti (they also come from the horizon in HORIZON)
+  g.globalAlpha = 1;
+  // lane dashes, also moving with the road and fading out toward the horizon
+  const DP = .11, dh = roadPos % DP;
+  for (let p = p0 - DP + (DP - dh); p < pm; p += DP) {
+    g.globalAlpha = horizon() ? clamp(persp(p) * 5, 0, .95) : .95; g.fillStyle = '#fffdf2';
+    for (const c of [-1 / 3, 1 / 3]) quad(p, p + DP * .45, c - .018, c + .018);
+  }
+  g.globalAlpha = 1;
   for (const d of deco) {
-    const y = top + (H + 40 - top) * persp(Math.min(1, d.p)), s = style === 'horizon' && state !== 'title' ? .45 + .75 * persp(Math.min(1, d.p)) : 1;
-    const x = W / 2 + d.side * (roadHalfAt(y) * d.off + 18 * s);
-    if (x < -30 || x > W + 30) continue;
+    const y = yOf(d.p), s = horizon() ? .4 + .75 * persp(Math.min(1, d.p)) : 1;
+    const x = W / 2 + d.side * (halfAtP(d.p) * d.off + 16 * s);
+    if (x < -30 || x > W + 30 || y < (horizon() ? horizonY() : -40)) continue;
     g.save(); g.translate(x, y); g.scale(s, s);
     g.fillStyle = 'rgba(60,30,10,.18)'; blob(3, 10, 16, 6);
     if (d.k === 'tree') { g.fillStyle = '#9a6a3f'; rr(-3, -4, 6, 14, 3); g.fill(); g.fillStyle = '#3e9b4f'; blob(0, -14, 15, 15); g.fillStyle = '#4fb35f'; blob(-4, -18, 9, 9); }
@@ -235,7 +268,7 @@ function drawWorld() {
 }
 function drawGate() {
   if (!gate) return;
-  const y = gate.y, k = gate.k, lw = roadHalfAt(y) * 2 / 3, bh = 56 * k;   // lw: lane width here (narrower near the horizon)
+  const y = gate.y, k = gate.k, lw = halfAtP(pOfY(y)) * 2 / 3, bh = 56 * k;   // lw: lane width here (narrower near the horizon)
   g.save(); g.globalAlpha = gate.a;
   // barrier in the middle lane
   const mw = lw * .7, mx = W / 2 - mw / 2, my = y + bh * .25;
@@ -279,10 +312,11 @@ $('stage').addEventListener('pointerdown', e => { if (e.target.closest('button, 
 addEventListener('keydown', e => { if (e.key === 'ArrowLeft') steer(-1); else if (e.key === 'ArrowRight') steer(1); });
 for (const b of document.querySelectorAll('[data-style]')) b.addEventListener('click', () => start(b.dataset.style));
 $('again').addEventListener('click', () => start(style));
-$('home').addEventListener('click', () => { state = 'title'; $('ovOver').classList.remove('on'); $('ovStart').classList.add('on'); });
+$('home').addEventListener('click', () => { state = 'title'; S0 = STYLES.fade; $('ovOver').classList.remove('on'); $('ovStart').classList.add('on'); });
 let last = performance.now();
 function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt); draw(); requestAnimationFrame(frame); }
 carX = W / 2; hud(); requestAnimationFrame(frame);
+window.__p = {get gate() { return gate; }, get lane() { return lane; }, steer, get state() { return state; }};   // test hook
 }
 </script>
 </body>
