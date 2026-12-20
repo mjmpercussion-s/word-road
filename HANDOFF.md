@@ -10,6 +10,14 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 - Repo is Public (needed for free GitHub Pages).
 - Catch Me If You Can's matching changes were merged to its `main` at the same time.
 
+## Cartoony art (LIVE since 2026-12-20, A02-01; owner approved mockup 2 + spacing notes, asked for it to be live by morning)
+- All drawing is smooth vector art on a full-resolution canvas (`RES` = game unit × screen pixel density). Drawing code: section "Drawing (smooth cartoon art…)" — `ART` colour list, `drawGround` (sand or grass per place), `drawRoad`, `drawDeco` (menu cacti/bushes/rocks), `drawGate` (barrier), `drawPlayer` (car), `draw`.
+- Look of every screen: the "Cartoony theme" CSS block near the end of `<style>` (colours in `:root`: --cream, --dark, --orange, --good, --bad…; font Fredoka from Google Fonts).
+- Menu layout (owner's mockup-2 feedback): title on a white card, "Steer into the right answer" pill, LANGUAGE picker pill (`#bLang`/`#langPick`) above START, START shows BEST, "🎮 More games: Catch Me If You Can ↗" link (`#bGames`), reset link.
+- Answer signs are clipped so they slide out from under the question box and never cover the place tag; the bottom bar hides on game over.
+- The old Overtake/Freestyle/traffic/power-up/pixel-sprite code is REMOVED (file 216 KB → ~178 KB). The pixel version is on branch `pixel-art-v1`.
+- Fixed an old bug: tapping SPEED threw an error (a variable named `L` hid the `L()` text helper). The same bug is still in Catch Me If You Can's Math mode (noted in its CHANGE_LIST).
+
 ## What's in the app
 - `index.html`: the whole game (copied from A01 `main` at commit d7ece3e, incl. the location tag).
   - Menu (approved mockup): WORD ROAD logo, START (opens the Spanish setup screen), language button (`#bLang` → `#ovLang` picker), GAMES link back to Catch Me If You Can, RESET HIGH SCORES (Spanish only).
@@ -27,7 +35,7 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 
 ## Next
 - Update the friends' guide play link to Word Road; owner re-pastes `Code.gs` (new Language column) when they deploy the sheet.
-- **Owner likes the smooth/cartoony art (2026-12-20)**: Word Road MAY switch to that look later, not yet. Test page `smooth.html` (owner request, A02-01): BUILT on `split`. Link: https://mjmpercussion-s.github.io/word-road/smooth.html . Simplified on purpose (Spanish, English→Spanish, 3 lives, missed words). Owner decides whether the real game should switch to this style.
+- Cartoony art: DONE (see above). The separate test page Test page `smooth.html` (owner request, A02-01): BUILT on `split`. Link: https://mjmpercussion-s.github.io/word-road/smooth.html . Simplified on purpose (Spanish, English→Spanish, 3 lives, missed words). Owner decides whether the real game should switch to this style.
 - Then French, German, Swedish, Korean (words only), then Spanish (Spain).
 
 ## Saved pixel-art version
