@@ -7,14 +7,14 @@
 <meta name="claude:search" content="Word Road is a retro pixel-art driving game for phones for learning languages. You steer your car into the lane with the right answer. Spanish (Latin America) now, more languages coming.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--ink:#fff8ec;--red:#e83b3b;--gold:#ffd23f;--clear:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#6b3f22;overscroll-behavior:none}
-body{font:13px/1.6 'Press Start 2P',ui-monospace,monospace;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
+body{font:13px/1.6 var(--fun);color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
 #stage{position:relative;height:100dvh;width:100vw;overflow:hidden;background:#e0a458;touch-action:none}
-canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:crisp-edges;image-rendering:pixelated}
+canvas{position:absolute;inset:0;width:100%;height:100%}
 #hud{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 10px 10px;pointer-events:none;text-shadow:2px 2px 0 #000b}
 .stat b{display:block;font-size:17px;font-weight:400;margin-top:6px}
 .mid{text-align:center}
@@ -28,51 +28,19 @@ button svg{display:block;margin:auto}
 #snd .mute{display:none}
 #snd[aria-pressed=true] .mute{display:inline}
 #snd[aria-pressed=true] .waves{display:none}
-#dirt{font-size:10px;line-height:1.6}
 #hud2{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:10px 10px calc(env(safe-area-inset-bottom) + 14px);pointer-events:none;text-shadow:2px 2px 0 #000b}
 .right{text-align:right}
-#segs{display:flex;gap:2px;margin-top:8px}
-#segs i{width:6px;height:14px;background:#1b142099;border:1px solid #fff8ec99;box-shadow:1px 1px 0 #000a}
-#segs i.f{background:var(--gold);border-color:#fff8ec}
-#segs.pow i.f{background:#fff8ec;border-color:var(--gold)}
-#segs.warn i.f{animation:bl .25s steps(2,start) infinite}
-#resumeOv{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center;text-shadow:3px 3px 0 #000}
-#resumeOv[hidden]{display:none}
-#resumeOv{transition:opacity .3s}
-#hint{opacity:0;transition:opacity .8s}
-#hint.show{opacity:1}
-#resumeOv p{margin:0;position:relative;background:#1b1420b8;padding:8px 12px}
-.rtitle{font-size:20px;color:var(--gold)}
-.rnum{font-size:60px;line-height:1}
-.rtaps{position:absolute;left:0;right:0;top:62%;display:flex;justify-content:space-between;padding:0 12px;font-size:17px;color:var(--gold)}
-.rtaps span{background:#1b1420b8;padding:10px}
-.rhint{white-space:pre-line}
 #modeCard{position:absolute;z-index:3;left:0;right:0;top:24%;text-align:center;pointer-events:none;opacity:0}
 #modeCard.on{animation:card 2.4s ease-out forwards}
 #modeCard h2{margin:0;font-size:clamp(26px,9vw,40px);font-weight:400;letter-spacing:2px;line-height:1.1}
 #modeCard h2 span{display:inline-block;animation:wave 1s ease-in-out infinite}
-#modeCard.overtake h2{color:var(--red);text-shadow:3px 3px 0 #fff8ec,6px 6px 0 #000}
-#modeCard.freestyle h2{color:#ffd23f;text-shadow:3px 3px 0 #2f7fd6,6px 6px 0 #000;transform:rotate(-4deg)}
 #modeCard p{margin:12px auto 0;display:inline-block;font-size:13px;color:#fff8ec;background:#1b1420c8;padding:8px 12px;text-shadow:2px 2px 0 #000}
 @keyframes card{0%{opacity:0;transform:scale(.3)}12%{opacity:1;transform:scale(1.15)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
 @keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-#edgeCount{position:absolute;z-index:2;top:58%;font-size:20px;color:#fff8ec;text-shadow:3px 3px 0 #000;pointer-events:none;opacity:0;background:#1b1420b8;padding:8px 10px}
-#edgeCount.l{left:14px}
-#edgeCount.r{right:14px}
-#edgeCount.on{animation:ecount .7s ease-out forwards}
-#edgeCount.on.three{color:var(--gold)}
-@keyframes ecount{0%{opacity:1;transform:scale(1.4)}25%{transform:scale(1)}70%{opacity:1}100%{opacity:0}}
-#offTip{position:absolute;z-index:3;font-size:9px;line-height:1.7;color:#1b1420;background:var(--gold);padding:6px 5px;box-shadow:3px 3px 0 #000a;pointer-events:none;text-align:center;animation:tipd 1s ease-in-out infinite;white-space:nowrap}
-#offTip[hidden]{display:none}
-#offTip .arr{font-size:14px}
-@keyframes tip{50%{transform:translateX(-6px)}}
-@keyframes tipd{50%{transform:translateY(-5px)}}
-#hyper{font-size:11px}
 #spd{font-size:9px;line-height:1.7}
 #spd[hidden]{display:none}
 .qbtns{display:flex;gap:6px;pointer-events:auto}
 .qbtns[hidden]{display:none}
-#mphBox[hidden]{display:none}
 #dir{font-size:9px;line-height:1.7}
 #dir[hidden]{display:none}
 #lang{font:800 11px/1.3 var(--clear)}
@@ -80,7 +48,7 @@ button svg{display:block;margin:auto}
 /* Spanish-mode text in Spanish: the pixel font can't show accented capitals, so use the clear font */
 #stage.es .ov p,#stage.es .ov button,#stage.es #pop,#stage.es #modeCard h2,#stage.es #modeCard p,#stage.es #mathQ .pre,#stage.es #mathQ small,#stage.es #spd,#stage.es #dir{font-family:var(--clear);font-weight:800}
 #stage.es #pop{font-size:20px}
-#hyper[hidden],#pause[hidden]{display:none}
+#pause[hidden]{display:none}
 #locTag{position:absolute;z-index:2;left:10px;bottom:calc(env(safe-area-inset-bottom) + 78px);display:flex;align-items:center;gap:6px;padding:4px 7px 4px 5px;background:#1b1420b0;border:1px solid #fff8ec40;pointer-events:none;opacity:.9}   /* where you are on the trip: easy to find, easy to ignore */
 #locTag[hidden]{display:none}
 #locTag svg{width:21px;height:14px;flex:none;box-shadow:0 0 0 1px #0006}
@@ -88,15 +56,6 @@ button svg{display:block;margin:auto}
 #locTag small{font:700 9px/1.2 var(--clear);color:#d8c8b8}
 #locTag small:empty{display:none}
 #stage.onmenu #hud .left,#stage.onmenu #hud2,#stage.onmenu #locTag{visibility:hidden}   /* menus: no score, power or mph */
-#stage.onmenu #dirt{display:none}
-#hyper.on{background:var(--gold);color:#1b1420}
-#dirtOv{position:absolute;z-index:1;left:0;right:0;top:44%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;pointer-events:none;text-shadow:3px 3px 0 #000;text-align:center}
-#dirtOv[hidden]{display:none}
-#dirtOv .dbox{background:#1b1420b8;padding:8px 12px;color:var(--gold);font-size:13px;line-height:1.6}
-#dirtOv .dbox b{display:block;font-size:34px;color:#fff8ec;font-weight:normal}
-#dirtOv #dgo{display:block;color:#fff8ec;white-space:pre-line;font-size:11px;animation:bl 1s steps(2,start) infinite}
-#dirtOv .dcan{background:#1b1420b8;padding:10px;font-size:13px;line-height:1.6;color:#fff8ec;white-space:pre-line}
-#hint{position:absolute;z-index:1;left:0;right:0;font-size:11px;top:calc(env(safe-area-inset-top) + 166px);color:var(--gold);text-align:center;pointer-events:none;text-shadow:2px 2px 0 #000;white-space:pre-line;line-height:1.8}
 #pop{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:15px;color:var(--gold);text-shadow:2px 2px 0 #000;opacity:0;pointer-events:none}
 #pop.on{animation:pop .8s ease-out}
 @keyframes pop{0%{opacity:1;transform:translateY(0) scale(1.2)}70%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
@@ -124,9 +83,6 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #bEndless small{color:#1b1420b0!important}
 .logo.wr span{font-size:clamp(28px,8.6vw,44px)}
 .logo.wr .l2{font-size:clamp(13px,4vw,20px);line-height:1.3}
-#ovTitle .alts a.link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;color:#fff8ec;text-decoration:none;background:#1b1420cc;border:2px solid #fff8ecaa;padding:12px 9px;margin-top:4px;box-shadow:3px 3px 0 #000a;pointer-events:auto}
-#ovTitle .alts a.link .mb{display:block;font-size:8px;color:#d8c8b8;margin-top:6px}
-#ovTitle .alts button.link.sel{border-color:var(--gold)}
 #ovLang{z-index:3;background:#1b1420f2;gap:16px;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px);overflow-y:auto;justify-content:safe center}
 #ovLang h1{font-size:clamp(24px,8vw,30px)}
 #langList{display:flex;flex-direction:column;gap:10px;width:min(300px,100%)}
@@ -135,10 +91,6 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #langList button.on{background:var(--gold);color:#1b1420}
 #langList button.on small{color:#1b1420b0}
 #langList button:disabled{opacity:.45;box-shadow:none;cursor:default}
-#ovTitle .menu button.link{height:auto;min-width:0;flex-direction:row;background:#1b1420cc;border:2px solid #fff8ecaa;font-size:11px;color:#fff8ec;padding:12px 16px;margin-top:4px}
-#ovTitle .menu button.link .mb{display:block;font-size:8px;color:#d8c8b8;margin-top:6px}
-.alts{display:flex;gap:10px;justify-content:center}
-#ovTitle .alts button.link{flex-direction:column;min-width:0;font-size:10px;padding:12px 9px}
 #boards{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 #scen{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 #scen svg{position:absolute}
@@ -184,7 +136,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #lessonB .vt td:last-child{font-weight:800}
 #lessonB td.irr{color:#ff9a7a}
 #lessonOk{width:auto;height:auto;padding:10px 26px;background:#7fd0ff;color:#1b1420;border-color:#fff8ec;font:800 14px var(--clear)}
-#missed h3{margin:0 0 6px;font:400 10px 'Press Start 2P',monospace;color:#ff7a6a;text-align:center}
+#missed h3{margin:0 0 6px;text-align:center}
 #missed table{width:100%;border-collapse:collapse}
 #missed td{padding:4px 2px;border-top:1px solid #fff8ec22}
 #missed .a{color:#7fe07f;text-align:right;padding-left:10px}
@@ -281,10 +233,160 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #lives{color:#e83b3b;letter-spacing:2px}
 #lives i{font-style:normal;color:#5a4a5a}
 #modeCard.spanish h2{color:#ffd23f;text-shadow:3px 3px 0 #e83b3b,6px 6px 0 #000;transform:rotate(-3deg)}
-#modeCard.math h2{color:#7fd6ff;text-shadow:3px 3px 0 #1b4f96,6px 6px 0 #000;transform:rotate(-3deg)}
 .menu button.alt{min-width:120px;height:44px;font-size:13px}
 .blink{animation:bl 1s steps(2,start) infinite}
 @keyframes bl{50%{opacity:0}}
+/* ---------- Cartoony theme (A02-01): smooth, rounded look. Change colours in :root below. ---------- */
+:root{--ink:#fffdf7;--cream:#fffdf7;--dark:#2b2d42;--muted:#8d8a80;--orange:#ff8a3d;--orangeDark:#c95f1c;--good:#2fbf71;--bad:#ef4b4b;--gold:#ffd23f;--blue:#4f8ff7;
+  --clear:'Fredoka',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--fun:'Fredoka',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+html,body{background:#7cc576}
+body{font:600 15px/1.4 var(--fun);letter-spacing:.02em}
+#stage{background:#f3c47a}
+button{font-family:var(--fun);font-weight:700;color:var(--dark);background:var(--cream);border:0;border-radius:16px;box-shadow:0 4px 0 #0003;letter-spacing:.04em}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+button:focus-visible{outline:3px solid var(--orange)}
+button[aria-pressed=true]{color:var(--muted);border:0}
+#hud,#hud2{text-shadow:none}
+#snd,#pause{width:46px;height:46px;border-radius:50%;padding:0}
+#hud .stat{background:var(--cream);color:var(--muted);border-radius:18px;padding:5px 14px 6px;font:700 11px/1.1 var(--fun);letter-spacing:.12em;box-shadow:0 3px 0 #0003;text-align:center}
+#hud .stat b{color:var(--dark);font:700 22px/1.1 var(--fun);letter-spacing:.02em;margin-top:2px}
+#mathBox{background:var(--cream);color:var(--muted);border-radius:18px;padding:5px 14px 7px;font:700 11px/1.1 var(--fun);letter-spacing:.14em;box-shadow:0 3px 0 #0003;text-align:center}
+#lives{color:var(--bad);font:700 20px/1.1 var(--fun);letter-spacing:.12em;margin-top:3px}
+#lives i{color:#d9d4c7}
+.qbtns{gap:7px}
+.qbtns button{width:56px;height:46px;font:700 12px/1.15 var(--fun);letter-spacing:.06em;border-radius:16px}
+#spd,#dir,#lang{font:700 12px/1.15 var(--fun)}
+#locTag{background:var(--cream);border:0;border-radius:14px;box-shadow:0 3px 0 #0003;opacity:1;padding:5px 10px 5px 7px;bottom:calc(env(safe-area-inset-bottom) + 86px)}
+#locTag svg{border-radius:3px;box-shadow:none}
+#locTag span{font:700 12px/1.15 var(--fun);color:var(--dark);letter-spacing:.06em}
+#locTag small{font:600 10px/1.2 var(--fun);color:var(--muted)}
+#mathQ{background:var(--cream);color:var(--dark);border:3px solid var(--cream);border-radius:22px;box-shadow:0 5px 0 #0002,0 10px 24px #0002;padding:10px 16px 9px}
+#mathQ b{color:var(--dark);font-family:var(--fun);font-weight:700;letter-spacing:.02em}
+#mathQ .pre{font:600 12px var(--fun);color:var(--muted);letter-spacing:.08em;margin-bottom:4px}
+#mathQ small{font:700 11px var(--fun);color:var(--orange);letter-spacing:.08em;margin-top:5px}
+#mathQ #mty{font:700 14px/1.1 var(--fun);letter-spacing:.08em}
+#mathQ .hn{font:600 13px/1.25 var(--fun);color:var(--muted)}
+#mathQ .rg{color:var(--orange)}
+#mathQ.pp{padding-top:28px}
+@keyframes qpop{0%{transform:scale(1.25);color:var(--orange)}100%{transform:scale(1)}}
+#boards div{background:var(--cream);color:var(--dark);border:0;border-radius:16px;box-shadow:0 4px 0 #0003;font-family:var(--fun);font-weight:700}
+#pop{font:700 26px var(--fun);color:#fff;text-shadow:0 3px 0 #0005,0 0 12px #0004;letter-spacing:.03em}
+#stage.es #pop{font-size:26px}
+#modeCard h2{font-family:var(--fun);font-weight:700;letter-spacing:.06em}
+#modeCard.spanish h2{color:var(--cream);text-shadow:0 4px 0 var(--orange),0 8px 16px #0005;transform:none}
+#modeCard p{background:var(--cream);color:var(--dark);text-shadow:none;border-radius:999px;padding:8px 16px;font:700 14px var(--fun)}
+#typeCard{background:var(--cream);color:var(--dark);border:4px solid currentColor;border-radius:24px;box-shadow:0 6px 0 #0003}
+#typeCard p{color:var(--muted);font-family:var(--fun)}
+#typeCard h3{font-family:var(--fun);font-weight:700}
+#typeCard #tcS{color:var(--dark)}
+.ov{background:#2b2d4280;gap:18px}
+h1{font-family:var(--fun);font-weight:700;color:var(--cream);letter-spacing:.06em;line-height:1.12;text-shadow:0 4px 0 #0003,0 6px 18px #0004}
+.ov p{text-shadow:0 2px 6px #0008}
+.big{font:700 44px/1 var(--fun);color:var(--gold);text-shadow:0 3px 0 #0004}
+.dim{color:#f4efe4;line-height:1.5}
+.menu{gap:14px}
+.menu button{border-radius:999px}
+.menu button.alt,.menu button.mnu{background:#e9e4d6;color:var(--dark);box-shadow:0 5px 0 #c9c2ad;border-radius:999px;font-size:15px;min-width:140px;height:48px}
+/* Menu */
+#ovTitle{background:linear-gradient(#2b2d4200,#2b2d4222 45%,#2b2d4266);justify-content:flex-start;gap:24px;padding-top:calc(env(safe-area-inset-top) + 9vh)}
+.logo,.logo.wr{background:var(--cream);border-radius:30px;padding:16px 10px 14px;width:min(360px,90vw);box-shadow:0 6px 0 #0002,0 14px 34px #0004;margin:0}
+.logo::before,.logo::after{display:none}
+.logo span,.logo.wr span{font:700 clamp(38px,12.5vw,52px)/1 var(--fun);color:var(--orange);transform:none;text-shadow:0 3px 0 #c95f1c40;letter-spacing:.04em;text-align:center}
+.logo .l2,.logo.wr .l2{font:700 clamp(14px,4.6vw,18px)/1.2 var(--fun);color:var(--dark);text-shadow:none;text-align:center;padding:0;margin-top:8px;letter-spacing:.12em}
+.tag{background:#2b2d42b8;color:var(--cream);border-radius:999px;padding:7px 16px;font:600 14px var(--fun);letter-spacing:.04em;text-shadow:none!important;margin:2px 0 0!important}
+#ovTitle .menu{gap:16px;margin-top:4px}
+#ovTitle .menu button#bLang{height:auto;min-width:0;padding:0;background:none;box-shadow:none;border-radius:999px}
+#langPick{box-shadow:0 4px 0 #0003;background:var(--cream);display:flex;flex-direction:row;align-items:center;gap:8px;height:auto;min-width:0;width:auto;padding:10px 18px;border-radius:999px;font:700 16px var(--fun);color:var(--dark);pointer-events:auto}
+#langPick small{font:600 11px var(--fun);color:var(--muted);letter-spacing:.1em}
+#langPick #langSub{font-size:13px;letter-spacing:.02em}
+#langPick i{font-style:normal;color:var(--orange)}
+#ovTitle .menu button#bEndless{background:var(--orange);color:#fff;border:0;border-radius:999px;box-shadow:0 6px 0 var(--orangeDark);height:auto!important;min-width:230px!important;padding:10px 0 12px;gap:0;font:700 34px/1 var(--fun)!important;letter-spacing:.08em}
+#ovTitle .menu button#bEndless small{color:#fff!important;font:700 13px/1 var(--fun);letter-spacing:.12em;margin-top:5px;opacity:.9}
+#bGames{display:flex;align-items:center;gap:7px;background:#2b2d42d0;color:var(--cream);text-decoration:none;border-radius:999px;padding:10px 18px;font:600 14px var(--fun);letter-spacing:.02em;box-shadow:0 3px 0 #0003;pointer-events:auto}
+#ovTitle .menu button#bReset{font:600 13px var(--fun);color:var(--cream);text-shadow:0 1px 4px #000a;margin-top:0}
+/* Language picker */
+#ovLang{background:#2b2d42e6}
+#langList button{background:var(--cream);color:var(--dark);border-radius:18px;font:700 17px var(--fun);gap:3px}
+#langList button small{font:600 12px var(--fun);color:var(--muted);letter-spacing:.04em}
+#langList button.on{background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--orangeDark)}
+#langList button.on small{color:#fff}
+/* Setup screen */
+#ovEs{background:#2b2d42e6}
+#ovEs h1{font-size:clamp(28px,9vw,36px)}
+#ovEs .lbl{font:700 12px var(--fun);color:#e9e4d6;letter-spacing:.14em}
+#esDiff button{background:var(--cream);border-radius:16px;font:700 13px var(--fun);gap:3px;padding:9px 2px 8px}
+#esDiff small{font:600 10px var(--fun);color:var(--muted)}
+#esDiff .on{background:var(--orange);color:#fff!important;box-shadow:0 4px 0 var(--orangeDark)}
+#esDiff .on small{color:#fff}
+#esInfo{font:600 14px/1.35 var(--fun);color:var(--cream)}
+#esInfo i{color:#ffc08f}
+#esTypesB{background:var(--cream);color:var(--dark);border:0;border-radius:999px;font:700 14px/1.2 var(--fun);padding:10px 12px}
+#esCats button{background:var(--cream);color:var(--dark);border:0;border-radius:14px;box-shadow:0 3px 0 #0003;font:700 13.5px/1.15 var(--fun)}
+#esCats button .n{color:var(--muted)}
+#esCats button.off{color:var(--muted);opacity:.7}
+#esCats button.all{color:var(--orange)}
+#esCats .bx{border-radius:6px;border:2px solid #cfc8b6}
+#esCats .bx.x{background:var(--good);border-color:var(--good);color:#fff}
+#esGo,#ovEs .menu button#esGo{background:var(--orange);color:#fff;border:0;border-radius:999px;box-shadow:0 6px 0 var(--orangeDark);font:700 22px var(--fun)!important}
+#esTypes .qbox,#qsave .qbox,#rcf .qbox,#lesson .qbox{background:var(--cream);color:var(--dark);border:0;border-radius:24px;box-shadow:0 8px 0 #0002,0 16px 40px #0005;text-shadow:none}
+#esTypes .qq,#qsave .qq,#rcf .qq{font:700 18px var(--fun);color:var(--dark)}
+#esTypes .s,#rcf .s{font:600 13px var(--fun);color:var(--muted)}
+#esTypeL button{background:#f3efe4;color:var(--dark);border:0;border-radius:14px;box-shadow:0 2px 0 #0002;font:700 14px/1.15 var(--fun)}
+#esTypeL button small{color:var(--muted);font:600 12px var(--fun)}
+#esTypeL button.all{color:var(--orange)}
+#esTypeL .bx{border-radius:6px}
+#esTypeL .bx.x::after{color:#fff}
+#esTypesOk,#lessonOk{background:var(--orange);color:#fff;border:0;border-radius:999px;box-shadow:0 5px 0 var(--orangeDark);font:700 16px var(--fun)}
+/* Game over */
+#stage.onover #hud2,#stage.onover #locTag{visibility:hidden}
+#ovOver{gap:14px}
+#ovOver.ms{gap:12px}
+#ovOver h1{font-size:clamp(34px,11vw,46px);letter-spacing:.07em;line-height:1.15}
+#ovOver .dim{font-size:16px;line-height:1.55}
+#newBest{font:700 18px var(--fun);color:var(--gold);letter-spacing:.08em}
+#missed{background:var(--cream);color:var(--dark);border:0;border-radius:22px;box-shadow:0 6px 0 #0002;padding:12px 16px;font:700 16px/1.3 var(--fun)}
+#missed h3{font:700 13px var(--fun);color:var(--bad);letter-spacing:.12em;margin:0 0 8px}
+#missed td{border-top:1px solid #0000000f;padding:6px 2px}
+#missed .a{color:var(--good)}
+#missed .exb{border:2px solid var(--blue);color:var(--blue);font:700 15px/1 var(--fun);background:none;box-shadow:none}
+#missedTip{font:600 12px var(--fun);color:var(--muted);margin-top:8px;text-shadow:none}
+.savebox{background:var(--cream);color:var(--dark);border:0;border-radius:999px;box-shadow:0 3px 0 #0003;font:600 14px var(--fun);padding:8px 14px}
+.savebox .bx{border:2px solid #cfc8b6;border-radius:6px;color:var(--good)}
+#retry{font:700 16px var(--fun);letter-spacing:.1em}
+.ibtn{border:2px solid var(--cream);color:var(--cream);font:700 15px/1 var(--fun)}
+#qsave .ibtn{border-color:var(--muted);color:var(--muted)}
+.iinfo{font:600 13px/1.4 var(--fun);color:var(--dark);background:#f3efe4;border-left:0;border-radius:14px}
+#iSaveT{background:var(--cream);border:0;border-radius:16px;box-shadow:0 6px 18px #0005}
+#lessonB{font:600 15px/1.4 var(--fun);color:var(--dark)}
+#lessonB h3{font:700 19px var(--fun)}
+#lessonB p.why{color:var(--orange)}
+#lessonB p.note{color:var(--muted)}
+#lessonB td{border-top:1px solid #0000000f}
+#lessonB td:first-child{color:var(--blue)}
+#lessonB td.irr{color:var(--bad)}
+/* Pause, save pop-up, reset */
+#pauseTap{font:700 17px var(--fun);letter-spacing:.1em}
+#qsave .qnew{font:700 15px var(--fun);color:var(--orange)}
+#qsave .qsc{font:700 34px var(--fun);color:var(--dark)}
+#qYes,#rcfYes{background:var(--orange)!important;color:#fff;border:0;box-shadow:0 4px 0 var(--orangeDark)}
+#qNo,#rcfNo{background:#e9e4d6;color:var(--dark)}
+#qsave .qb button,#rcf .qb button{border-radius:999px;font:700 14px var(--fun);padding:12px 16px}
+#qX{color:var(--muted);box-shadow:none;background:none}
+#ovReset{background:#2b2d42f2}
+#ovReset h1{font-size:28px;color:var(--cream)}
+#ovReset .sub{font:600 14px var(--fun);color:#e9e4d6}
+#rList .h{font:700 12px var(--fun);color:var(--gold);letter-spacing:.12em}
+#rList .r{background:var(--cream);border:0;border-radius:14px;box-shadow:0 3px 0 #0003;padding:8px 10px}
+#rList .n{font:700 14px var(--fun);color:var(--dark)}
+#rList .v{font:700 15px var(--fun);color:var(--orange)}
+#rList button{background:var(--bad);color:#fff;border:0;border-radius:999px;font:700 12px var(--fun);height:32px;padding:0 12px;box-shadow:0 3px 0 #a33}
+#rcf .w{font:700 14px var(--fun);color:var(--orange)}
+/* Arrival scene */
+#arrive{border:5px solid var(--cream);border-radius:26px;box-shadow:0 8px 0 #0002,0 16px 40px #0005}
+#arrive .aban{background:var(--cream);color:var(--dark);border:0;border-radius:18px;font:700 13px var(--fun);letter-spacing:.12em;box-shadow:0 4px 0 #0003}
+#arrive .aban b{font:700 30px var(--fun);letter-spacing:.04em}
+#arrive .aban small{color:var(--orange);font:700 13px var(--fun)}
+#arrive .acar{background:var(--blue);border:0;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.blink,#pop.on{animation:none}#pop.on{opacity:1}}
 </style>
 </head>
@@ -382,51 +484,29 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
   <div id="hud">
     <div class="left">
       <div class="stat"><span id="lScore">SCORE</span><b id="score">0</b></div>
-      <div class="stat" id="stuntBox" hidden>STUNTS<b id="stunts">0</b></div>
     </div>
     <div class="btns">
       <button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
       <button id="snd" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 11.5a6 6 0 0 1 0 9"/><path d="M24.5 8a11 11 0 0 1 0 16"/></g><g class="mute" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M21 12l7 8M28 12l-7 8"/></g></svg></button>
-      <button id="dirt" aria-label="Freestyle">FREE<br>STYLE</button>
-      <button id="hyper" aria-label="Hyper speed" aria-pressed="false" hidden>HYPER</button>
     </div>
   </div>
   <div id="locTag" hidden><svg viewBox="1 -40 24 16"><use id="locFlag" href="#f-mx" x="-2" y="-41" width="28" height="42"/></svg><span><b id="locName"></b><small id="locSub"></small></span></div>
   <div id="hud2">
-    <div class="stat" id="powLabel">POWER<div id="segs"></div></div>
     <div class="stat" id="mathBox" hidden><span id="lLives">LIVES</span><b id="lives"></b></div>
-    <div class="stat right" id="mphBox">MPH<b id="mph">0</b></div>
     <div class="qbtns" id="qbtns" hidden><button id="spd" aria-label="Game speed" hidden>SPEED<br>1x</button><button id="dir" aria-label="Answer language" hidden>TO<br>ESP</button><button id="lang" aria-label="Game text language" hidden>TEXT<br>EN</button></div>
   </div>
   <div id="boards"></div>
   <div id="pop"></div>
   <div id="typeCard"><p id="tcN">NEXT:</p><h3 id="tcT"></h3><p id="tcS"></p></div>
   <div id="mathQ" hidden><i id="mty"></i><b id="mq"></b><small id="mlv"></small></div>
-  <div id="edgeCount"></div>
-  <div id="offTip" hidden></div>
   <div id="modeCard"><h2 id="mcTitle"></h2><p id="mcSub"></p></div>
-  <div id="hint">DRAG = STEER
-2 QUICK TAPS = FLIP
-SWIPE UP = HYPER
-AIR TAP = SPIN
-STAY ON ROAD = RESUME</div>
-  <div id="dirtOv" hidden>
-    <div class="dbox" id="dirtBox">FREESTYLE IN<b id="dnum">3</b><span id="dgo"></span></div>
-    <div class="dcan" id="dirtCan">TAP &#9654;
-TO CANCEL</div>
-  </div>
-  <div id="resumeOv" hidden>
-    <p class="rtitle">RESUMING</p>
-    <p class="rnum" id="rnum">3</p>
-    <p class="rhint">STAY ON THE ROAD TO RESUME
-DRIVE OFF TO KEEP FREESTYLING</p>
-  </div>
   <div class="ov on" id="ovTitle">
     <div class="logo wr"><span>WORD ROAD</span><span class="l2">LEARN AS YOU DRIVE</span></div>
-    <p class="tag">PICK A LANGUAGE, THEN START</p>
+    <p class="tag">Steer into the right answer</p>
     <div class="menu">
-      <button id="bEndless">START<small><span id="langNow">SPANISH</span> &middot; BEST <span id="esbest1">-</span></small></button>
-      <div class="alts"><button id="bLang" class="link sel"><span id="langBtn">SPANISH</span><span class="mb"><span id="langSub">LATIN AMERICA</span> &#9660;</span></button><a id="bGames" class="link" href="https://mjmpercussion-s.github.io/catch-me-if-you-can/">&#127918; GAMES<span class="mb">CATCH ME IF YOU CAN &#8599;</span></a></div>
+      <button id="bLang"><span id="langPick"><small>LANGUAGE</small><span id="langBtn">Spanish</span><small id="langSub">(Latin America)</small><i>&#9662;</i></span></button>
+      <button id="bEndless">START<small>BEST <span id="esbest1">-</span></small></button>
+      <a id="bGames" href="https://mjmpercussion-s.github.io/catch-me-if-you-can/">&#127918; More games: Catch Me If You Can &#8599;</a>
       <button id="bReset">RESET HIGH SCORES</button>
     </div>
   </div>
@@ -478,12 +558,6 @@ DRIVE OFF TO KEEP FREESTYLING</p>
   <div class="ov" id="ovPause">
     <h1 id="pauseTitle">PAUSED</h1>
     <p class="blink" id="pauseTap">TAP TO RESUME</p>
-    <p class="dim" id="pauseHelp" hidden>FREESTYLE CONTROLS
-DRAG = STEER (HOLD TO KEEP TURNING)
-2 QUICK TAPS = SIDE FLIP
-SWIPE UP / DOWN = HYPER ON / OFF
-TAP IN THE AIR = SPIN
-STAY ON THE ROAD = BACK TO OVERTAKE</p>
     <div class="menu"><button class="alt" id="pMenu">MAIN MENU</button></div>
     <div id="qsave" hidden><div class="qbox">
       <button id="qX" aria-label="Back to pause">&times;</button>
@@ -512,124 +586,20 @@ function setRoad(wide) {
   if (wide) { RL = 8; RR = 88; LANES = [24, 48, 72]; LG = 24; DIVS = [41, 55]; }
   else { RL = 24; RR = 72; LANES = [32, 48, 64]; LG = 16; DIVS = [40, 56]; }
 }
-const TRAFFIC_SPD = 30;                    // traffic speed (player is always faster)
-const V0 = 70, ACC = 3, VMAX = 340;        // player start speed, speed-up per second, cap
-let H = 170, S = 4, WT = 96, OX = 0;     // WT: full canvas width, OX: extra desert on each side (wide screens)                        // canvas height, css px per game pixel
-
-// ---------- Pixel sprites ----------
-const BASE = {k:'#1b1a22', t:'#0d0d10', w:'#9fd3e6', l:'#fff6b0', r:'#ff3b30', s:'#fff8ec', g:'#d9d2c3', h:'#a9a091'};
-const CAR = [
-  '..kkkkk..', '.kbbbbbk.', '.klbbblk.', 'tkbbbbbkt', 'tkwwwwwkt', '.kwwwwwk.', '.kbbbbbk.',
-  '.kbdbdbk.', '.kbbbbbk.', '.kbbbbbk.', 'tkwwwwwkt', 'tkbbbbbkt', '.kbbbbbk.', '.krbbbrk.', '..kkkkk..'];
-// Your car: lit from the left (e = highlight, b = body, d = shade), racing stripe, mirrors, rear spoiler
-const PCAR = [
-  '..kkkkk..', '.klesblk.', '.keesbbk.', 'tkeesbdkt', 'tkvwwwwkt', 'kkwwwwwkk', '.keesbdk.',
-  '.keesbdk.', '.kwwwwwk.', '.keesbdk.', 'tkeesbdkt', 'tkeesbdkt', 'kkkkkkkkk', '.krdsdrk.', '..kkkkk..'];
-const TRUCK = [
-  '..kkkkk..', '.kbbbbbk.', '.klbbblk.', 'tkwwwwwkt', 'tkbbbbbkt', '.kbbbbbk.', '.kkkkkkk.',
-  '.kgggggk.', '.kghghgk.', 'tkgggggkt', 'tkghghgkt', '.kgggggk.', '.kghghgk.', '.kgggggk.',
-  '.kghghgk.', '.kgggggk.', 'tkghghgkt', 'tkgggggkt', '.kghghgk.', '.kgggggk.', '.krgggrk.', '.kkkkkkk.'];
-const CACTUS = ['..g..', 'g.g..', 'g.gg.', 'ggg.g', '..ggg', '..g..', '..g..'];
-const ROCK = ['.rr.', 'rrrr', 'rRRr'];
-const BUSH = ['.b.b.', 'bbbbb', '.bBb.'];
-
-function spr(rows, pal) {
-  const c = document.createElement('canvas');
-  c.width = rows[0].length; c.height = rows.length;
-  const x = c.getContext('2d');
-  rows.forEach((r, y) => [...r].forEach((ch, i) => { if (pal[ch]) { x.fillStyle = pal[ch]; x.fillRect(i, y, 1, 1); } }));
-  return c;
-}
-const NEED = 10, PDUR = 9, SLOW_AT = 3.6, WARN_AT = 2.8, BOOST = 1.6;   // power-up tuning
-const COLS = [['#d64545','#9a2424'], ['#f2c230','#b88c12'], ['#e8e8e8','#a8a8b0'], ['#8a5cc7','#5e3d8f'], ['#2fb5a9','#1f7e76'], ['#f07a2a','#b4541a']];
-const carS = COLS.map(([b, d]) => spr(CAR, {...BASE, b, d}));
-const truckS = COLS.map(([b, d]) => spr(TRUCK, {...BASE, b, d}));
-const ME_PAL = {...BASE, b:'#2f6fe0', e:'#2f6fe0', s:'#2f6fe0', d:'#1d47a0', v:'#9fd3e6'};   // two blues, no stripe
-const meS = spr(PCAR, ME_PAL);
-const RAMP = ['.kkkkkkkkk.','kccccccccck','kccccacccck','kbbbaaabbbk','kbbaabaabbk','kbabbbbbabk','kbbbbabbbbk',
-              'kbbbaaabbbk','kddaadaaddk','kdadddddadk','kdddddddddk','kkkkkkkkkkk'];
-const rampS = spr(RAMP, {k:'#3a2412', c:'#f0c890', b:'#c88a4a', d:'#8a5a2a', a:'#5a3418'});
-const bigRampS = spr(RAMP, {k:'#3a2412', c:'#fff1a8', b:'#ffd23f', d:'#d64545', a:'#8a2a2a'});
-const megaRampS = spr(RAMP, {k:'#151a2a', c:'#c8f0ff', b:'#2f7fd6', d:'#1b4f96', a:'#fff8ec'});
-// Bigger offroad truck with chunky tyres (17 x 18)
-const TRUCK4 = ['....kkkkkkkkk....','...klllkkklllk...','tttkbbbbbbbbbkttt','tttkbbbbbbbbbkttt','thtkbbbbbbbbbktht',
-                'tttkbwwwwwwwbkttt','tttkbwwwwwwwbkttt','...kgggggggggk...','...kbbbbbbbbbk...','...kbkkkkkkkbk...',
-                '...kbkdddddkbk...','...kbkdddddkbk...','tttkbkdddddkbkttt','tttkbkdddddkbkttt','thtkbkdddddkbktht',
-                'tttkbkkkkkkkbkttt','tttkrbbbbbbbrkttt','....kkkkkkkkk....'];
-// Underside, shown halfway through a side flip
-const TRUCK_UNDER = TRUCK4.map((r, i) => i === 4 || i === 14 ? 'thtggggggggggg'.slice(0, 3) + 'ggggggggggg' + 'tht' : r);
-const truckUnder = spr(TRUCK_UNDER, {...BASE, b:'#3a3440', w:'#3a3440', l:'#2a2430', g:'#8a8290', d:'#2a2430', r:'#3a3440', k:'#151218'});
-// Side of the truck (roof edge on the left, wheels on the right), seen mid-flip
-const TRUCK_SIDE = ['.kkkkk.','klbbbk.','kbbbbkt','kbbbbkt','kbbbbkh','kwwwbkt','kwwwbkt','kgggbk.','kbbbbk.',
-                    'kbbbbk.','kdddbk.','kdddbk.','kdddbkt','kdddbkt','kbbbbkh','kbbbbkt','krbbbkt','.kkkkk.'];
-const truckSide = spr(TRUCK_SIDE, {...BASE, b:'#1d47a0', d:'#4a2a12', l:'#ffd23f', g:'#6a6470', h:'#a9a091'});
-const truckMe = spr(TRUCK4, {...BASE, b:'#2f6fe0', d:'#5a3418', l:'#ffd23f', g:'#8a8290'});
-const goldS = spr(PCAR, {...BASE, b:'#ffd23f', e:'#ffd23f', s:'#ffd23f', d:'#e8930c', w:'#fff1a8', v:'#fff1a8'});
-const decoS = [
-  spr(CACTUS, {g:'#3f8f3a'}), spr(CACTUS, {g:'#4fa548'}),
-  spr(ROCK, {r:'#9a7b5c', R:'#6f553d'}), spr(BUSH, {b:'#8a9a3a', B:'#6a7a2a'})];
-
-// Sand texture tile, drawn repeatedly down the screen
-const sand = document.createElement('canvas'); sand.width = W; sand.height = 64;
-{
-  const s = sand.getContext('2d');
-  s.fillStyle = '#e0a458'; s.fillRect(0, 0, W, 64);
-  for (let i = 0; i < 70; i++) {
-    s.fillStyle = Math.random() < .5 ? '#c98a3e' : '#ecb877';
-    s.fillRect(Math.random() * W | 0, Math.random() * 64 | 0, 1, 1);
-  }
-}
-
-// Grass texture tile (Peru stops in Spanish mode)
-const grass = document.createElement('canvas'); grass.width = W; grass.height = 64;
-{
-  const s = grass.getContext('2d');
-  s.fillStyle = '#7d9a4a'; s.fillRect(0, 0, W, 64);
-  for (let i = 0; i < 70; i++) {
-    s.fillStyle = Math.random() < .5 ? '#6a8a3e' : '#93ad5c';
-    s.fillRect(Math.random() * W | 0, Math.random() * 64 | 0, 1, 1);
-  }
-}
+const V0 = 70;                             // starting speed
+let H = 170, S = 4, WT = 96, OX = 0;     // H: canvas height in game units, S: css px per game unit, WT: full width, OX: extra ground each side (wide screens)
 
 // ---------- Game state ----------
-let meter = 0, power = 0, boost = 1;
-let mode = 'endless';                         // 'endless' or 'music'
-// Offroad break
-const CX = 48, ZOFF = .4, TS = 2.25, RES = 2;  // road centre, zoom when offroad, truck size, canvas detail
-const OFF_SPD = 3.1, OFF_MAX = 940;   // (zoomed out further, so faster to feel the same)         // offroad speed: 2.5x road speed, capped
-let offBoost = 1;
-let dirtIn = 0, dirtSide = 0, edgeTap = {d: 0, n: 0, at: 0};   // triple-tap-the-edge countdown
-let off = false, resume = 0, armed = false, zoom = 1, grace = 0, ramps = [], nextRamp = 0, drag = null, keyDir = 0;
-let chainLv = 1, chainPts = 0;   // jump chain: level = jumps in a row without touching the ground
-let airPeak = .6, air = 0, airDur = 0, spin = 0, spinTo = 0, wipe = 0, stunts = 0;
-// Offroad extras: tyre tracks, steering lean, side flip, hyper speed
-const ROLL_DUR = .45, ROLL_DIST = 44, HYPER_X = 2;
-let hyperWas = false;
-let morph = 1, hyperK = 1, padK = 1, padT = 0;   // morph: 0 = offroad truck, 1 = road car (blends during the countdown)
-let hoops = [], pads = [], nextPad = 0;
-// Joystick steering tuning (in game pixels)
-const JOY_MAX = 18, JOY_RATE = 340, JOY_BACK = 2.2;
-const JOY_DEAD = 4, JOY_CURVE = 2.6;
-// MIX steering: finger movement moves the truck directly (more per pixel when you move fast),
-// and the joystick part keeps you turning while you hold your thumb off to one side.
-const MIX_SLOW = .7, MIX_FAST = 3.2, MIX_ACCEL = 1.8, MIX_LEAD = 140;
-
-const RAMP_K = 1.3;   // ramps drawn 30% bigger since the freestyle camera zoomed out further
-let menuMan = null;   // Word Road has no stick man (he belongs to Catch Me If You Can)
-const touches = new Set();
-let tracks = [], trackGap = true, yaw = 0, lastPx = 0, roll = 0, rollDir = 0, rollX0 = 0, lastTap = {d: 0, at: 0}, hyper = false;
-const fieldHalf = () => (CX + OX) / ZOFF;  // half the width of the zoomed-out view, in world pixels
-const zoomed = () => off && !resume && Math.abs(zoom - ZOFF) < .02;
+let mode = 'title';                           // 'title' on the menu, 'math' in a run (the quiz engine's old name)
+let RES = 2;   // canvas pixels per game unit (set in fit: screen size x pixel density, so shapes are smooth)
 let state = 'title', best = 0, muted = false;
-let cars = [], deco = [], parts = [];
-let pl = 1, px = 48, tx = 48, v = V0, t = 0, dist = 0, bonus = 0, passed = 0, closes = 0;
-let scroll = 0, nextRow = 60, nextDeco = 0, shake = 0, flash = 0, canRetry = 0, lastMphStep = 0;
-const py = () => (H - 30) - (1 - morph) * Math.max(0, H * .4 - 30);   // freestyle: car moves up toward the middle
+let deco = [], parts = [];
+let pl = 1, px = 48, tx = 48, v = V0;
+let scroll = 0, nextDeco = 0, shake = 0, flash = 0, canRetry = 0;
+const py = () => H - 30;                         // the car's height on screen
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const rnd = (a, b) => a + Math.random() * (b - a);
-const score = () => mode === 'math' ? mth.score : Math.floor(dist / 8) + bonus + stunts; // stunt points count toward the score (owner, 2026-12-19)
-const mphOf = x => Math.round(x / 2.2 + 30);
-const mph = () => mphOf(v);
+const score = () => mth.score || 0;
 
 function fit() {
   const r = stage.getBoundingClientRect();
@@ -637,27 +607,21 @@ function fit() {
   H = Math.max(120, Math.round(r.height / S));
   WT = Math.max(W, Math.round(r.width / S));       // wider screens just get more desert
   OX = Math.floor((WT - W) / 2);
-  cv.width = WT * RES; cv.height = H * RES;
-  g.imageSmoothingEnabled = false;
+  RES = S * Math.min(3, devicePixelRatio || 1);
+  cv.width = Math.round(WT * RES); cv.height = Math.round(H * RES);
 }
 
 function reset() {
-  cars = []; parts = [];
-  pl = 1; px = tx = LANES[1]; v = V0; t = 0; dist = 0; bonus = 0; passed = 0; closes = 0;
-  nextRow = 40; shake = 0; flash = 0; lastMphStep = Math.floor(mph() / 25);
-  meter = 0; power = 0; boost = 1; lastRow = null; stopMusic(); drawMeter();
-  off = false; resume = 0; armed = false; zoom = 1; offBoost = 1; grace = 0; drag = null; keyDir = 0;
-  dirtIn = 0; edgeTap.n = 0;
-  ramps = []; air = 0; spin = spinTo = 0; wipe = 0; stunts = 0;
-  tracks = []; yaw = 0; roll = 0; hyper = false; morph = 1; hyperK = padK = 1; padT = 0; hoops = []; pads = []; offUI();
+  parts = []; pl = 1; px = tx = LANES[1]; v = V0; shake = 0; flash = 0;
 }
 
 function show(id) {
   for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovEs', 'ovReset', 'ovLang']) $(o).classList.toggle('on', o === id);
   $('pause').hidden = !!id && id !== 'ovPause';
+  stage.classList.toggle('onover', id === 'ovOver');   // game over: the bottom bar would crowd the buttons
   stage.classList.toggle('onmenu', ['ovTitle', 'ovEs', 'ovReset', 'ovLang'].includes(id));   // nothing on the menus that does nothing   // the pause button only shows while playing or paused (it does nothing on the menus)
   $('scen').style.visibility = id === 'ovPause' ? 'hidden' : '';
-  $('boards').style.visibility = id === 'ovPause' || mth.arr > 0 ? 'hidden' : '';   // they would cover the pause screen
+  $('boards').style.visibility = id === 'ovPause' || id === 'ovOver' || mth.arr > 0 ? 'hidden' : '';   // they would cover the pause screen
   $('arrive').style.animationPlayState = id === 'ovPause' ? 'paused' : 'running';
   $('arrive').style.visibility = id === 'ovPause' ? 'hidden' : '';
 }
@@ -666,146 +630,6 @@ function pop(txt) {
   const p = $('pop');
   p.textContent = txt;
   p.classList.remove('on'); void p.offsetWidth; p.classList.add('on');
-}
-
-// ---------- Traffic ----------
-function laneClear(x, y, h, self, gap = 10) {
-  return !cars.some(c => c !== self && Math.abs(c.x - x) < 12 && Math.abs(c.y - y) < (c.h + h) / 2 + gap);
-}
-
-// Fairness rules, so the game never sets up a situation you can't escape
-const SIG = .6, SLIDE = 50, REACT = .2;       // signal time, sideways speed, extra time for the player to move
-// A car may only change lanes if it will be fully in its new lane well before it reaches you
-function laneChangeOk(c, d, sigLeft) {
-  const L = c.lane + d;
-  if (L < 0 || L >= LANES.length) return false;
-  if (!laneClear(LANES[L], c.y, c.h, c, 30)) return false;
-  const tReach = (py() - (c.h + 15) / 2 - c.y) / (v - TRAFFIC_SPD);
-  return tReach > sigLeft + 16 / SLIDE + REACT;
-}
-let lastRow = null;   // {d: distance when spawned, h: tallest vehicle, free: open lanes you can actually reach}
-
-function spawnRow() {
-  let n = 1;
-  if (t > 12) n = Math.random() < .5 ? 2 : 1;
-  if (t > 35) n = Math.random() < .6 ? 2 : 1;
-  const lanes = [0, 1, 2].sort(() => Math.random() - .5).slice(0, n);
-  const picks = lanes.map(L => {
-    const ci = Math.random() * COLS.length | 0, sp = (Math.random() < .2 ? truckS : carS)[ci];
-    return {L, ci, sp, h: sp.height};
-  });
-  const free = [0, 1, 2].filter(L => !lanes.includes(L)), hB = Math.max(...picks.map(q => q.h));
-  // If you'd have to cross lanes between the last row and this one, make sure there's room to do it
-  let reach = free;
-  if (lastRow) {
-    const rel = v - TRAFFIC_SPD, gone = dist - lastRow.d;
-    const need = k => k === 0 ? 0 : v * (.25 + .12 * k + ((lastRow.h + hB + 30) / 2 + 8) / rel);
-    const kTo = b => Math.min(...lastRow.free.map(a => Math.abs(a - b)));
-    reach = free.filter(b => gone >= need(kTo(b)));
-    if (!reach.length) { nextRow = Math.min(...free.map(b => need(kTo(b)))) - gone + 1; return; }
-  }
-  lastRow = {d: dist, h: hB, free: reach};
-  const changeChance = t > 20 ? Math.min(.6, (t - 20) * .02) : 0;
-  for (const {L, ci, sp, h} of picks) {
-    const y = -h / 2 - rnd(2, 8);
-    if (!laneClear(LANES[L], y, h)) continue;
-    const c = {x: LANES[L], y, w: 9, h, sp, lane: L, plan: null, sig: 0, dir: 0, tx: LANES[L], close: false, passed: false, col: COLS[ci][0]};
-    if (Math.random() < changeChance) c.plan = h / 2 + rnd(-2, 14);   // signal as soon as it's on screen
-    cars.push(c);
-  }
-}
-
-// Freestyle traffic: appears above the zoomed-out view, no lane changes, no fairness rules needed
-function spawnOffRow() {
-  const P = py(), top = P - P / zoom;
-  const lanes = [0, 1, 2].sort(() => Math.random() - .5).slice(0, Math.random() < .5 ? 2 : 1);
-  for (const L of lanes) {
-    const ci = Math.random() * COLS.length | 0, sp = (Math.random() < .2 ? truckS : carS)[ci], h = sp.height;
-    const y = top - h / 2 - rnd(4, 30);
-    if (!laneClear(LANES[L], y, h)) continue;
-    cars.push({x: LANES[L], y, w: 9, h, sp, lane: L, plan: null, sig: 0, dir: 0, tx: LANES[L], close: false, passed: true, col: COLS[ci][0]});
-  }
-}
-// The truck squashes any car it drives over (not while it's in the air or flipping). No slow-down.
-function flattenCars() {
-  if (air > 0 || roll > 0) return;
-  const P = py(), base = TS - (TS - 1) * morph, hw = 17 * base * .4, hh = 18 * base * .4;
-  for (const c of cars) {
-    if (c.flat || c.dead) continue;
-    if (wrapDist(c.x, px) < hw + 3 && Math.abs(c.y - P) < hh + c.h / 2 - 2) {
-      c.flat = true; bonus += 10;
-      for (let i = 0; i < 14; i++) {
-        const a = Math.random() * Math.PI * 2, sp = rnd(15, 50);
-        parts.push({x: c.x, y: c.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rnd(.3, .7), col: i % 3 ? c.col : '#d9d2c3'});
-      }
-      pop('CRUNCH! +10'); noise(.12, .2); beep(140, .1, 'square', .06);
-    }
-  }
-}
-function updateCars(dt) {
-  const P = py();
-  for (const c of cars) {
-    if (c.dead) continue;
-    if (c.flat) { c.y += v * dt; continue; }      // squashed cars just sit on the road
-    c.y += (v - TRAFFIC_SPD) * dt;
-    // Lane changing: signal first, then move over
-    if (c.plan !== null && c.y > c.plan) {
-      c.plan = null;
-      const opts = [-1, 1].filter(d => laneChangeOk(c, d, SIG));
-      if (opts.length) { c.dir = opts[Math.random() * opts.length | 0]; c.sig = SIG; }
-    }
-    if (c.sig > 0) {
-      c.sig -= dt;
-      if (c.sig <= 0) {
-        if (laneChangeOk(c, c.dir, 0)) { c.lane += c.dir; c.tx = LANES[c.lane]; }
-        else c.dir = 0;
-      }
-    }
-    if (c.x !== c.tx) {
-      const step = SLIDE * dt;
-      c.x = Math.abs(c.tx - c.x) <= step ? c.tx : c.x + Math.sign(c.tx - c.x) * step;
-      if (c.x === c.tx) c.dir = 0;
-    }
-    // Collision and close calls
-    const dx = Math.abs(c.x - px), dy = Math.abs(c.y - P), reach = (c.h + 15) / 2;
-    const safe = off || grace > 0;
-    if (!safe && dy < reach - 1 && dx < 8) { if (power > 0) { smash(c); continue; } return crash(c); }
-    if (!safe && dy < reach && dx < 13) c.close = true;
-    if (!c.passed && c.y - c.h / 2 > P + 8) {
-      c.passed = true; passed++;
-      if (c.close && power <= 0) {
-        bonus += 50; closes++; meter++;
-        beep(880, .08); beep(1320, .1);
-        if (meter >= NEED) activate(); else pop(`CLOSE CALL! ${meter}/${NEED}`);
-        drawMeter();
-      }
-    }
-  }
-  const bottom = off ? P + (H - P) / zoom : H;
-  cars = cars.filter(c => !c.dead && c.y < bottom + 30);
-}
-
-// ---------- Power-up ----------
-function activate() {
-  meter = 0; power = PDUR;
-  pop('INVINCIBLE!');
-  startMusic();
-}
-function smash(c) {
-  c.dead = true; bonus += 25;
-  for (let i = 0; i < 22; i++) {
-    const a = -Math.PI * rnd(.1, .9), s = rnd(25, 70);
-    parts.push({x: c.x, y: c.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rnd(.3, .8), col: i % 3 ? c.col : '#fff8ec'});
-  }
-  shake = Math.max(shake, .12);
-  pop('SMASH +25');
-  noise(.25, .3);
-}
-function drawMeter() {
-  const segs = $('segs'), on = power > 0 ? Math.ceil(power / PDUR * NEED) : meter;
-  segs.innerHTML = Array.from({length: NEED}, (_, i) => `<i class="${i < on ? 'f' : ''}"></i>`).join('');
-  segs.classList.toggle('pow', power > 0);
-  segs.classList.toggle('warn', power > 0 && power < WARN_AT);
 }
 
 // ---------- Saving a run ----------
@@ -917,334 +741,17 @@ function infoText(isBest) {
     'GUARDAR envía las palabras de esta partida a tu hoja de seguimiento de español. NO GUARDAR no envía nada.');
 }
 
-function crash(c) {
-  state = 'over'; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
-  stopMusic();
-  const x = (c.x + px) / 2, y = (c.y + py()) / 2;
-  const cols = ['#e83b3b', '#ffd23f', '#f07a2a', '#fff8ec', '#1b1a22'];
-  for (let i = 0; i < 40; i++) {
-    const a = Math.random() * Math.PI * 2, s = rnd(10, 60);
-    parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rnd(.4, 1.1), col: cols[i % cols.length]});
-  }
-  shake = .45; flash = .15;
-  crashSnd();
-  try { navigator.vibrate?.(250); } catch (e) {}
-  const sc = score();
-  const isBest = sc > best, prev = best;
-  $('final').textContent = sc;
-  $('best2').textContent = Math.max(sc, prev);
-  offerSave(isBest, () => saveBest(sc), 'best2', prev, sc, 'newBest', 'noSave');
-  $('stats').textContent = `Passed ${passed}\nClose calls ${closes}` + (stunts ? `\nStunts ${stunts}` : '');
-  canRetry = performance.now() + 900;
-  $('retry').style.visibility = 'hidden';
-  setTimeout(() => { $('retry').style.visibility = ''; show('ovOver'); }, 500);
-}
 
-// ---------- Offroad break ----------
-function offUI() {
-  $('dirt').innerHTML = off ? 'OVER<br>TAKE' : 'FREE<br>STYLE';
-  // Controls reminder: fades in after the FREESTYLE title, then fades away (only the first few times)
-  const now = performance.now();
-  $('hint').classList.toggle('show', off && !resume && now >= cardUntil && now < hintUntil);
-  $('resumeOv').hidden = false;
-  if (!(resume > 0)) $('resumeOv').style.opacity = 0;   // fades out (e.g. when you only drive across the road)
-  $('pauseHelp').hidden = !off;
-  $('hyper').hidden = !(off && !resume);
-  $('hyper').classList.toggle('on', hyper);
-  $('hyper').setAttribute('aria-pressed', hyper);
-  const dOv = $('dirtOv');
-  dOv.hidden = !(dirtIn > 0 && state === 'play');
-  if (!dOv.hidden) {
-    // countdown box on the edge you tapped, cancel hint on the other side
-    dOv.style.flexDirection = dirtSide < 0 ? 'row' : 'row-reverse';
-    $('dgo').textContent = (dirtSide < 0 ? '\u25C0 TAP ONCE MORE' : 'TAP ONCE MORE \u25B6') + '\nTO GO NOW';
-    $('dirtCan').textContent = (dirtSide < 0 ? 'TAP \u25B6' : '\u25C0 TAP') + '\nTO CANCEL';
-  }
-  $('dirt').setAttribute('aria-label', off ? 'Back to Overtake' : 'Freestyle');
-  $('stuntBox').hidden = !off && !stunts;
-  $('stunts').textContent = stunts;
-}
-// Freestyle joystick: how far your thumb is from its anchor sets how hard you turn.
-// Curve: gentle for small offsets, full turn for big drags.
-function steerHold(dt) {
-  const o = drag.joy, x = Math.max(0, Math.abs(o) - JOY_DEAD) / (JOY_MAX - JOY_DEAD);
-  const rate = Math.sign(o) * JOY_RATE * Math.min(1, x) ** JOY_CURVE;   // world px per second
-  drag.target = clamp(drag.target + rate * dt, px - MIX_LEAD, px + MIX_LEAD);
-  tx = drag.target;
-}
-// Joystick offset update from one finger movement (screen px)
-function joyMove(mvPx) {
-  let d = mvPx / S, j = drag.joy;
-  if (j && Math.sign(d) !== Math.sign(j)) {
-    // Coming back toward centre (or reversing) counts extra, so direction changes are quick and sharp
-    const back = Math.abs(d) * JOY_BACK;
-    if (back <= Math.abs(j)) j -= Math.sign(j) * back;
-    else j = Math.sign(d) * (back - Math.abs(j)) / JOY_BACK;
-  } else j += d;
-  drag.joy = clamp(j, -JOY_MAX, JOY_MAX);           // past full lock, the anchor follows your thumb
-}
-// Secret: swipe up, swipe down, then a right side flip (within 5 s) = the stick man shows up soon
-function sideFlip(d) {
-  roll = ROLL_DUR; rollDir = d; rollX0 = px; lastTap.at = 0; tx = px;
-  pop('SIDE FLIP!'); beep(440, .06, 'triangle'); beep(660, .1, 'triangle', .08);
-  dust(px, py() + 6, 10, ['#c98a4a', '#ecb877']);
-}
-// Big fun title when a mode starts: name + how to steer
-// Helpful tips in the first minute or so (each one shows up to 3 times ever, then never again)
-const TIPS = [
-  {id: 'off', road: true, at: 8, kind: 'under', html: '<span class="arr">&#9650;</span><br>READY TO<br>GO<br>OFF-ROAD?'},
-  {id: 'reward', road: true, at: 18, kind: 'down', anchor: 'powLabel', html: 'GET 10<br>CLOSE<br>CALLS FOR<br>A REWARD!<br><span class="arr">&#9660;</span>'},
-  {id: 'edge', road: true, at: 32, kind: 'under', html: 'TAP THE<br>ROAD EDGE<br>3 TIMES TO<br>JUMP THE<br>CURB'},
-  {id: 'hyper', road: false, at: 9, kind: 'under', html: '<span class="arr">&#9650;</span><br>SWIPE UP<br>FOR HYPER<br>SPEED'},
-  {id: 'flip', road: false, at: 20, kind: 'under', html: 'DOUBLE TAP<br>TO SIDE<br>FLIP'},
-  {id: 'chain', road: false, at: 31, kind: 'under', html: 'HIT RAMPS<br>IN A ROW<br>FOR A<br>CHAIN<br>COMBO'},
-  {id: 'back', road: false, at: 42, kind: 'under', html: 'STAY ON<br>THE ROAD<br>TO GO BACK'},
-];
-let tipSeen = {};
-try { tipSeen = JSON.parse(localStorage.getItem('overtake-tips')) || {}; } catch (e) {}
-tipSeen.off = Math.max(tipSeen.off || 0, +localStorage.getItem('overtake-offtip') || 0);
-let tipNow = null, tipT = 0, tipDone = new Set(), freeT = 0;
-function showOffTip(tip) {
-  const el = $('offTip');
-  if (!tip) { el.hidden = true; return; }
-  el.innerHTML = tip.html; el.className = tip.kind; el.hidden = false;
-  Object.assign(el.style, {top: '', right: '', left: '', bottom: ''});
-  // Fit inside the desert strip beside the road so it never covers traffic
-  const st = stage.getBoundingClientRect(), z = off ? zoom : 1;
-  const strip = (OX + CX - (CX - RL) * z) * S;              // css px from the screen edge to the road
-  const avail = Math.min(170, strip - 10), fs = Math.max(6, Math.min(10, Math.floor((avail - 10) / 10)));
-  el.style.fontSize = fs + 'px'; el.style.maxWidth = avail + 'px';
-  if (tip.kind === 'under') {                                // right side, just under the buttons
-    const b = ($('hyper').hidden ? $('dirt') : $('hyper')).getBoundingClientRect();
-    el.style.top = (b.bottom - st.top + 10) + 'px'; el.style.right = '5px';
-  } else {                                                  // left side, just above the power bar
-    const b = $(tip.anchor).getBoundingClientRect();
-    el.style.left = '5px'; el.style.bottom = (st.bottom - b.top + 8) + 'px';
-  }
-}
-function tipTick(dt) {
-  if (mode !== 'endless') return;
-  if (off && !resume) freeT += dt;
-  if (tipNow) {
-    tipT -= dt;
-    if (tipT <= 0 || tipNow.road === off || resume > 0) { tipNow = null; showOffTip(null); }
-    return;
-  }
-  if (performance.now() < cardUntil || resume > 0 || dirtIn > 0) return;
-  const clock = off ? freeT : t;
-  for (const tp of TIPS) if (tp.road === !off && !tipDone.has(tp.id) && clock > tp.at) {
-    tipDone.add(tp.id);
-    if ((tipSeen[tp.id] || 0) >= 3) continue;
-    tipSeen[tp.id] = (tipSeen[tp.id] || 0) + 1;
-    try { localStorage.setItem('overtake-tips', JSON.stringify(tipSeen)); } catch (e) {}
-    tipNow = tp; tipT = 4.5; showOffTip(tp);
-    break;
-  }
-}
-let cardUntil = 0, hintUntil = 0;
-let hintSeen = +localStorage.getItem('overtake-hints') || 0;   // the controls reminder shows automatically 3 times
-function showCard(kind) {
-  cardUntil = performance.now() + 2300; setTimeout(offUI, 2350);
-  const c = $('modeCard'), name = kind === 'freestyle' ? 'FREESTYLE' : kind === 'math' ? 'MATH' : kind === 'spanish' ? L('SPANISH', 'ESPAÑOL') : 'OVERTAKE';
+// ---------- Mode title card, lane helper, speed setting ----------
+const laneAt = x => clamp(Math.round((x - LANES[0]) / LG), 0, 2);
+function showCard(kind) {                          // big title when a run starts
+  const c = $('modeCard'), name = L('SPANISH', 'ESPAÑOL');
   $('mcTitle').innerHTML = [...name].map((ch, i) => `<span style="animation-delay:${i * .07}s">${ch}</span>`).join('');
-  $('mcSub').textContent = kind === 'freestyle' ? 'DRAG TO STEER' : kind === 'spanish' ? L('STEER TO THE ANSWER', 'MANEJA HACIA LA RESPUESTA') : kind === 'math' ? 'STEER TO THE ANSWER' : 'TAP TO STEER';
+  $('mcSub').textContent = L('STEER TO THE ANSWER', 'MANEJA HACIA LA RESPUESTA');
   c.className = kind; void c.offsetWidth; c.className = kind + ' on';
 }
-function toggleHyper(on = !hyper) {
-  if (!off || resume > 0 || state !== 'play' || on === hyper) return;
-  hyper = on;
-  if (hyper) { pop('HYPER SPEED!'); noise(.35, .15); beep(220, .3, 'sawtooth', .06); beep(880, .25, 'triangle', .08); shake = .15; }
-  else { pop('NORMAL SPEED'); beep(440, .12, 'triangle'); }
-  offUI();
-}
-function toggleOff() {
-  if (state !== 'play' || resume > 0) return;
-  if (!off) {
-    dirtIn = 0;
-    off = true; armed = false; ramps = []; nextRamp = 10; air = 0; wipe = 0; spin = spinTo = 0;
-    tracks = []; trackGap = true; yaw = 0; roll = 0; hyper = false; lastPx = px;
-    hoops = []; pads = []; nextPad = 300; padT = 0; morph = 1;
-    tx = pl === 0 ? RL - 26 : RR + 26;           // pull off on the nearest side
-    dust(px, py(), 16, ['#c98a4a', '#ecb877', '#fff8ec']);
-    showCard('freestyle');
-    if (hintSeen < 3) {
-      hintSeen++; try { localStorage.setItem('overtake-hints', hintSeen); } catch (e) {}
-      hintUntil = cardUntil + 6000; setTimeout(offUI, 8400);
-    } else hintUntil = 0;
-    beep(330, .12, 'triangle');
-  } else if (!resume) {
-    tx = px < CX ? LANES[0] : LANES[2];        // head for the road
-    armed = true;
-  }
-  offUI();
-}
-// Back to the road: zoom in, count down, traffic frozen until GO
-const laneAt = x => clamp(Math.round((x - LANES[0]) / LG), 0, 2);
-// On the road: start the countdown. You keep offroad control, so you can still drive off to cancel.
-// Countdown progress 0..1, weighted so most of the change happens in the second half
-const resumeEase = () => resume > 0 ? (1 - resume / 2.4) ** 2.2 : 0;
-function startResume() {
-  if (air > 0 || resume > 0) return;
-  hyperWas = hyper; resume = 2.4; spin = 0; wipe = 0; hyper = false; roll = 0;
-  if (drag) { drag.joy = 0; drag.target = px; tx = px; }   // stop any held turn so the truck stays on the road
-  $('resumeOv').style.opacity = 0;                 // no sound; the overlay fades in as the countdown goes on
-  offUI();
-}
-function cancelResume() {
-  resume = 0; armed = false;                       // quietly back to freestyle, overlay fades out
-  if (hyperWas) { hyper = true; hyperWas = false; }  // hyper picks up again
-  offUI();
-}
-// Stayed on the road for the whole countdown: back to the main game
-function endResume() {
-  off = false; resume = 0; grace = 1; lastRow = null; offBoost = 1; nextRow = v * .5; hyperWas = false;
-  drag = null; keyDir = 0;
-  pl = laneAt(px); tx = LANES[pl];
-  const P = py();
-  for (const c of cars) { c.dead = true; if (c.y > P - P / zoom && c.y < H) dust(c.x, c.y, 10, ['#c8c0b0', '#8a8290']); }
-  cars = cars.filter(c => !c.dead);
-  for (const r of ramps) dust(r.x, r.y, 8, ['#c98a4a', '#7a4a22']);
-  ramps = []; tracks = []; yaw = 0; morph = 1; hoops = []; pads = []; padT = 0;
-  showCard('overtake'); beep(880, .15, 'triangle');
-  offUI();
-}
-function dust(x, y, n, cols) {
-  for (let i = 0; i < n; i++) {
-    const a = Math.random() * Math.PI * 2, s = rnd(8, 35);
-    parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rnd(.25, .6), col: cols[i % cols.length]});
-  }
-}
-// Horizontal distance across the wrap-around field
-function wrapDist(a, b) {
-  const ww = 2 * fieldHalf(), d = Math.abs(a - b) % ww;
-  return Math.min(d, ww - d);
-}
-function wrapShift(d) { px += d; tx += d; lastPx += d; rollX0 += d; trackGap = true; if (drag) { drag.tx += d; drag.target += d; } }
-function updateOff(dt) {
-  if (resume > 0) {
-    if (px < RL - 6 || px > RR + 6) return cancelResume();   // drove off: keep offroading
-    const before = Math.ceil(resume / .8);
-    resume -= dt;
-    if (resume <= 0) return endResume();
-    const e = resumeEase();
-    if (Math.ceil(resume / .8) !== before && resume < .8) beep(500, .08, 'square', .05);   // only a tick on the last second
-    $('rnum').textContent = Math.ceil(resume / .8);
-    $('resumeOv').style.opacity = clamp((2.4 - resume - .25) / .45, 0, 1);   // quick crossings stay invisible
-    return;
-  }
-  const P = py(), fh = fieldHalf();
-  nextRamp -= v * dt;
-  if (nextRamp <= 0) {
-    const k = Math.random(), kind = k < .12 ? 'mega' : k < .42 ? 'big' : 'small';
-    const sp = kind === 'mega' ? megaRampS : kind === 'big' ? bigRampS : rampS, left = Math.random() < .5;
-    const nearRoad = kind !== 'mega' && Math.random() < .35;   // ramps right beside the road let you jump over it
-    const x = nearRoad ? (left ? RL - 18 : RR + 18) : left ? rnd(CX - fh + 24, RL - 26) : rnd(RR + 26, CX + fh - 24);
-    const mega = kind === 'mega', h = sp.height * (mega ? 3 : 2) * RAMP_K, y = P - P / ZOFF - h;
-    const dur = mega ? 1.9 : kind === 'big' ? 1.25 : .85;
-    const mk = (yy) => ({x, y: yy, sp, h, wd: (mega ? 34 : 22) * RAMP_K, dur, peak: mega ? .95 : .6, big: kind !== 'small', used: false});
-    ramps.push(mk(y));
-    nextRamp = v * rnd(.4, .85);                // about one ramp every half second to second
-    if (!nearRoad && !mega && Math.random() < .18) {
-      // A line of 3-4 ramps spaced so you land right on the next one: chain them for a combo
-      const n = Math.random() < .4 ? 4 : 3, gap = v * dur * .78;
-      for (let i = 1; i < n; i++) ramps.push(mk(y - i * gap));
-      nextRamp += (n - 1) * gap;
-    } else if (!nearRoad && Math.random() < (mega ? .8 : kind === 'big' ? .45 : .2)) {
-      hoops.push({x, y: y - v * dur * .5, done: false});   // a ring of fire about halfway along the jump
-    }
-  }
-  nextPad -= v * dt;
-  if (nextPad <= 0) {
-    const left = Math.random() < .5;
-    pads.push({x: left ? rnd(CX - fh + 14, RL - 14) : rnd(RR + 14, CX + fh - 14), y: P - P / ZOFF - 30, used: false});
-    nextPad = v * rnd(2.5, 5);
-  }
-  // Side flip: hop sideways about two car widths while rolling over
-  if (roll > 0) {
-    roll = Math.max(0, roll - dt);
-    const k = 1 - roll / ROLL_DUR, e = 1 - (1 - k) * (1 - k);   // quick start, soft landing
-    px = tx = rollX0 + rollDir * ROLL_DIST * e;
-    if (roll === 0) { dust(px, P + 6, 12, ['#c98a4a', '#ecb877']); beep(520, .08, 'triangle'); }
-  }
-  // Lean into the turn: the truck points where it's actually heading
-  const ground = air <= 0 && roll <= 0 && wipe <= 0;
-  if (roll <= 0 && wipe <= 0) {
-    const lat = (px - lastPx) / Math.max(dt, .001);
-    const want = clamp(Math.atan2(lat, v) * 1.3, -.7, .7);
-    yaw += (want - yaw) * Math.min(1, dt * 12);
-    if (Math.abs(yaw) > .35 && Math.random() < .5) dust(px - Math.sin(yaw) * 12, P + 12, 1, ['#c98a4a', '#ecb877']);
-  }
-  lastPx = px;
-  // Tyre tracks (gap while airborne, flipping or after wrapping round)
-  if (ground) { tracks.push({x: px, y: P, a: yaw, gap: trackGap}); trackGap = false; } else trackGap = true;
-  if (hyper && Math.random() < .6) dust(px, P + 18, 1, ['#ffd23f', '#f07a2a', '#fff8ec']);
-  // Driving back onto the road starts the countdown
-  const onRoad = px > RL + 2 && px < RR - 2;
-  if (px < RL - 10 || px > RR + 10) armed = true;
-  if (armed && onRoad && air <= 0 && wipe <= 0 && roll <= 0) return startResume();
-  const onRamp = r => !r.used && wrapDist(r.x, px) < r.wd * .45 && Math.abs(r.y - P) < (r.h + 30) / 2 - 3;
-  // Coming down onto another ramp (second half of a jump) launches you again: jump chain!
-  if (air > 0 && air < airDur * .6) for (const r of ramps) if (onRamp(r)) {
-    const n = Math.floor((Math.abs(spin) + 40) / 360), sg = Math.sign(spin) || 1;
-    chainPts += (50 + 100 * n * n) * chainLv; chainLv++;
-    spin -= sg * n * 360; spinTo -= sg * n * 360;           // bank finished turns, keep any spin still going
-    r.used = true; air = airDur = r.dur; airPeak = r.peak;
-    pop(`CHAIN x${chainLv}!`); beep(520 + chainLv * 130, .12, 'triangle', .12); beep(780 + chainLv * 130, .15, 'triangle', .08);
-    dust(px, P + 6, 10, ['#ffd23f', '#fff8ec']);
-    break;
-  }
-  if (air <= 0 && wipe <= 0 && roll <= 0) {
-    for (const r of ramps) if (onRamp(r)) {
-      r.used = true; air = airDur = r.dur; airPeak = r.peak; spin = spinTo = 0; chainLv = 1; chainPts = 0;
-      beep(260, .25, 'triangle', .15); beep(520, .2, 'triangle', .08);
-      if (r.peak > .6) { pop('MEGA JUMP!'); beep(390, .3, 'triangle', .1); }
-    }
-    for (const b of pads) if (!b.used && wrapDist(b.x, px) < 12 && Math.abs(b.y - P) < 18) {
-      b.used = true; padT = 1.3; pop('BOOST!'); beep(600, .1, 'square', .06); beep(900, .15, 'square', .05);
-    }
-  }
-  if (air > 0) {
-    const st = 1000 * dt;                      // spin speed, degrees per second
-    spin = Math.abs(spinTo - spin) <= st ? spinTo : spin + Math.sign(spinTo - spin) * st;
-    air -= dt;
-    if (air <= 0) land();
-  }
-  // Back on the ground: any leftover spin settles back to straight (no more wipeouts)
-  if (air <= 0 && spin) { const st = 720 * dt; spin = Math.abs(spin) <= st ? 0 : spin - Math.sign(spin) * st; }
-  // Fire hoops: count it if you're in the air when the hoop passes you
-  for (const o of hoops) if (!o.done && o.y >= P) {
-    o.done = true;
-    if (air > 0 && wrapDist(o.x, px) < 15) {
-      stunts += 150; pop('HOOP! +150'); beep(784, .08); beep(1047, .15);
-      dust(px, P, 14, ['#ffd23f', '#f07a2a', '#fff8ec']); offUI();
-    }
-  }
-}
-function land() {
-  air = 0;
-  // Points for every full turn you finished (a little leeway); no crash for a messy landing
-  const n = Math.floor((Math.abs(spin) + 40) / 360), clean = Math.abs(spinTo - spin) <= 40;
-  const pts = 50 + 100 * n * n;
-  if (chainLv > 1) {
-    // End of a chain: every jump in it was worth (its points x its place in the chain)
-    const total = chainPts + pts * chainLv;
-    stunts += total;
-    pop(`${chainLv} JUMP CHAIN! +${total}`);
-    beep(660, .08); beep(880, .1); beep(1320, .2);
-  } else {
-    stunts += pts;
-    pop(n ? `${n * 360}${clean ? '!' : ''} +${pts}` : `NICE AIR +50`);
-    beep(660, .08); beep(990, .12);
-  }
-  chainLv = 1; chainPts = 0;
-  dust(px, py() + 6, airPeak > .6 ? 22 : 10, ['#c98a4a', '#ecb877']);
-  if (airPeak > .6) shake = .15;
-  spin = ((spin % 360) + 540) % 360 - 180;     // leftover angle, settles to straight on the ground
-  spinTo = 0; offUI();
-}
-
-// Speed setting for the alternate modes (saved). Faster = more points per answer/note.
-const SPEEDS = {quiz: [1, 1.5, 2], music: [1, 1.25, 1.5]};
+// Speed setting (saved). Faster = more points per answer.
+const SPEEDS = {quiz: [1, 1.5, 2]};
 let spd = {math: 1, es: 1, music: 1};
 try { Object.assign(spd, JSON.parse(localStorage.getItem('overtake-speed')) || {}); } catch (e) {}
 const saveSpd = () => { try { localStorage.setItem('overtake-speed', JSON.stringify(spd)); } catch (e) {} };
@@ -1252,7 +759,7 @@ const mK = () => spd[pack] || 1;
 function spdBtn() { $('spd').innerHTML = `${L('SPEED', 'VEL.')}<br>${mK()}x`; }
 function cycleSpeed() {
   if (state !== 'play' || mode !== 'math') return;
-  const L = SPEEDS.quiz; spd[pack] = L[(L.indexOf(mK()) + 1) % L.length]; saveSpd(); spdBtn();
+  const list = SPEEDS.quiz; spd[pack] = list[(list.indexOf(mK()) + 1) % list.length]; saveSpd(); spdBtn();   // (was named L, which hid the L() text helper and broke the pop-up below)
   pop(`${L('SPEED', 'VELOCIDAD')} ${mK()}x`); beep(440 + mK() * 220, .08, 'triangle', .08);
 }
 
@@ -2476,12 +1983,6 @@ function showMissed(list) {
     tr.append(c); tb.append(tr);
   }
 }
-// Barrier in the narrow middle lane, just below the answer boards (so it doesn't take board space)
-function drawGate(gt) {
-  const y = Math.round(gt.y + (gt.bhG || 12) / 2 + 2), x0 = 42, n = 4, sw = 3;
-  g.fillStyle = '#1b1a22'; g.fillRect(x0 - 1, y - 1, n * sw + 2, 6);
-  for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? '#fff8ec' : '#e83b3b'; g.fillRect(x0 + i * sw, y, sw, 4); }
-}
 // Position the HTML answer boards over their gates
 const mctx = document.createElement('canvas').getContext('2d');
 // Biggest font size (px) that fits text in a board of width w
@@ -2506,7 +2007,9 @@ function boardLayout(text, w, max1, max2) {
 }
 const BOARD_W = 43, BOARD_H1 = 12, BOARD_H2 = 17;   // board size in game pixels (one line / two lines)
 function placeBoards() {
-  const bw = BOARD_W * S;
+  const bw = BOARD_W * S, qb = $('mathQ');
+  const lt = $('locTag'), bottom = lt.hidden ? 0 : Math.max(0, stage.clientHeight - lt.offsetTop + 4);
+  $('boards').style.clipPath = qb.hidden ? '' : `inset(${Math.round(qb.offsetTop + qb.offsetHeight + 6)}px 0 ${bottom}px 0)`;   // boards come out from under the question box and never cover the place tag
   for (const gt of mth.gates) {
     if (gt._S !== S) {                             // work out text sizes once per gate (and on resize)
       gt._S = S;
@@ -2531,285 +2034,136 @@ function placeBoards() {
 // ---------- Main update ----------
 function update(dt) {
   let vs = 0;
-  if (menuMan) {
-    menuMan.t += dt;
-    const m = menuMan;
-    if (m.st === 'wave') { m.x = (RL - 2) / 2; m.y = H - 27; }
-    else if (m.st === 'startle') {                 // little surprised hop first
-      m.y = m.y0 - 4 * Math.sin(Math.PI * Math.min(1, m.t / .28));
-      if (m.t >= .32) { m.st = 'run'; m.t = 0; m.y = m.y0; dust(m.x, m.y0 + 5, 6, ['#c98a4a', '#ecb877']); }
-    } else {                                       // then speeds up into a bouncy sprint across the road
-      m.sp = Math.min(62, m.sp + 120 * dt);
-      m.x += m.sp * dt; m.y0 -= m.sp * .22 * dt;
-      m.ph += m.sp * dt * .55;                     // stride follows speed, so the legs never look like they're sliding
-      m.y = m.y0 - Math.abs(Math.sin(m.ph)) * 1.6;
-      if ((m.puff -= dt) <= 0) { m.puff = .14; dust(m.x, m.y0 + 5, 2, ['#c98a4a', '#ecb877', '#8a8290']); }
-      if (m.x > W + OX + 16) menuMan = null;
-    }
-  }
   if (state === 'title') vs = 45;
   if (state === 'play' && mode === 'math') { updateMath(dt); vs = mth.v * mK(); }
-  else if (state === 'play') {
-    if (!off) t += dt;                              // offroad: speed, score and power are frozen
-    tipTick(dt);
-    const vb = Math.min(VMAX, V0 + ACC * t);       // normal speed for this moment
-    if (power > 0 && !off) {
-      const before = power;
-      power -= dt;
-      if (before > SLOW_AT && power <= SLOW_AT) { pop('SLOWING DOWN'); beep(520, .15, 'triangle'); }
-      if (power <= 0) { power = 0; pop('POWER DOWN'); stopMusic(); beep(300, .2, 'triangle'); }
-      if (Math.ceil(before / PDUR * NEED) !== Math.ceil(power / PDUR * NEED) || (before >= WARN_AT && power < WARN_AT)) drawMeter();
-    }
-    const target = power > SLOW_AT ? BOOST : 1;      // boost ends before invincibility does
-    boost += (target - boost) * Math.min(1, dt * 5);
-    if (Math.abs(boost - target) < .005) boost = target;
-    v = vb * boost;
-    // Offroad goes faster (no traffic to worry about); eases back to road speed during the countdown
-    // Offroad blend: morph eases toward 0 (truck) while offroad, and toward 1 (car) over the countdown
-    if (off) {
-      if (resume > 0) morph = Math.max(morph, resumeEase());   // follows the countdown exactly, so GO lands at full road speed
-      else morph += (0 - morph) * Math.min(1, dt * 2.5);
-      if (!resume && morph < .005) morph = 0;
-    } else morph = 1;
-    hyperK += ((off && hyper ? HYPER_X : 1) - hyperK) * Math.min(1, dt * 2.5);
-    padT = Math.max(0, padT - dt);
-    padK += ((padT > 0 ? 1.6 : 1) - padK) * Math.min(1, dt * 4);
-    const offFull = Math.min(OFF_SPD, Math.max(1, OFF_MAX / v)) * hyperK * padK;
-    offBoost = off ? offFull + (1 - offFull) * morph : 1;
-    v *= offBoost;
-    vs = v;
-    if (dirtIn > 0 && !off) {
-      const before = Math.ceil(dirtIn / .8);
-      dirtIn -= dt;
-      if (dirtIn <= 0) { dirtIn = 0; toggleOff(); }
-      else {
-        if (Math.ceil(dirtIn / .8) !== before) beep(400, .08, 'square', .06);
-        $('dnum').textContent = Math.ceil(dirtIn / .8);
-      }
-    }
-    if (!off) dist += v * dt;
-    if (off && (wipe > 0 || roll > 0)) tx = px;                  // no steering while tumbling
-    if (off && keyDir && air <= 0) tx += keyDir * 120 * dt;
-    if (off && drag && (roll > 0 || wipe > 0)) drag.target = px;   // pick steering up from wherever the flip lands you
-    if (off && !resume && drag && drag.moved && !drag.swiped && roll <= 0 && wipe <= 0) steerHold(dt);
-    const steer = (off ? 420 + v * .3 : 140 + v * .25) * dt;
-    px += clamp(tx - px, -steer, steer);
-    // Offroad: leave one side of the screen, come back on the other
-    if (zoomed()) { const fh = fieldHalf(); if (px < CX - fh) wrapShift(2 * fh); else if (px >= CX + fh) wrapShift(-2 * fh); }
-    if (!off) {
-      nextRow -= v * dt;
-      if (nextRow <= 0) { spawnRow(); nextRow = 42 + v * .12 + rnd(0, 22); }
-    } else if (!resume) {                          // freestyle: traffic keeps driving on the road (just for squashing)
-      nextRow -= v * dt;
-      if (nextRow <= 0) { spawnOffRow(); nextRow = 70 + v * .15 + rnd(0, 60); }
-    }
-    if (off) flattenCars();
-    if (!resume) updateCars(dt);                  // traffic frozen during the countdown
-    if (grace > 0) {
-      grace -= dt;
-      // never let the merge protection run out while a car is overlapping you
-      if (grace <= 0 && cars.some(c => Math.abs(c.x - px) < 9 && Math.abs(c.y - py()) < (c.h + 15) / 2 + 2)) grace = .05;
-    }
-    if (off) updateOff(dt);
-    const step = Math.floor(mphOf(vb) / 25);
-    if (step > lastMphStep && state === 'play') { lastMphStep = step; pop('SPEED UP!'); beep(660, .1, 'triangle'); }
-  }
-  if (state === 'over' || state === 'play' || state === 'done' || state === 'title') {
-    for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .96; p.vy *= .96; p.life -= dt; }
-    parts = parts.filter(p => p.life > 0);
-    shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt);
-  }
-  if (off) zoom = ZOFF + (1 - ZOFF) * morph;     // zoom follows the truck/car blend
-  else { zoom += (1 - zoom) * Math.min(1, dt * 4); if (Math.abs(zoom - 1) < .005) zoom = 1; }
-  for (const r of ramps) r.y += vs * dt;
-  for (const m of tracks) m.y += vs * dt;
-  for (const o of hoops) o.y += vs * dt;
-  for (const b of pads) b.y += vs * dt;
-  const Pb = py() + (H - py()) / ZOFF;          // bottom of the zoomed-out view
-  ramps = ramps.filter(r => r.y < Pb + 30);
-  if (tracks.length && tracks[0].y > Pb + 30) tracks = tracks.filter(m => m.y < Pb + 30);
-  hoops = hoops.filter(o => o.y < Pb + 30); pads = pads.filter(b => b.y < Pb + 40);
+  for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .96; p.vy *= .96; p.life -= dt; }
+  parts = parts.filter(p => p.life > 0);
+  shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt);
   scroll += vs * dt;
   nextDeco -= vs * dt;
-  if (nextDeco <= 0 && !(mode === 'math' && pack === 'es')) {
-    const left = Math.random() < .5, fh = fieldHalf();
-    deco.push({x: left ? rnd(CX - fh, RL - 7) : rnd(RR + 3, CX + fh), y: py() - py() / ZOFF - 10, s: decoS[Math.random() * decoS.length | 0]});
-    nextDeco = rnd(6, 18);
+  if (nextDeco <= 0 && state === 'title') {         // roadside things on the menu only (a run uses the place's scenery)
+    const left = Math.random() < .5;
+    deco.push({x: left ? rnd(5 - OX, RL - 7) : rnd(RR + 7, W + OX - 5), y: -12, k: ['cactus', 'cactus', 'bush', 'rock'][Math.random() * 4 | 0]});
+    nextDeco = rnd(8, 20);
   }
   for (const d of deco) d.y += vs * dt;
-  deco = deco.filter(d => d.y < Pb + 10);
+  deco = deco.filter(d => d.y < H + 12);
   engine();
-  musicTick();
 }
 
-// ---------- Drawing ----------
-function drawPlayer(x) {
-  const P = py();
-  const X = Math.round(x - 4.5), Y = Math.round(P - 7.5);
-  if (power > 0 && state === 'play' && !off) {
-    // rainbow exhaust trail
-    const tc = ['#e83b3b', '#f07a2a', '#ffd23f', '#4fa548', '#2f7fd6', '#8a5cc7'], k = performance.now() / 60 | 0;
-    for (let i = 0; i < 6; i++) { g.fillStyle = tc[(i + k) % 6]; g.fillRect(X + 2, Y + 15 + i * 2, 1, 2); g.fillRect(X + 6, Y + 15 + i * 2, 1, 2); }
+// ---------- Drawing (smooth cartoon art; the old pixel version is saved on branch pixel-art-v1) ----------
+// Everything is drawn in game units (the road column is 96 wide) on a full-resolution canvas,
+// so all shapes come out smooth. All the colours are in ART, so the look can be changed in one place.
+const ART = {
+  sand: '#f3c47a', sandDark: '#e8b264', sandLite: '#f9d699',
+  grass: '#7cc576', grassDark: '#6cb865', grassLite: '#8fd487',
+  road: '#596072', roadMid: '#666d80', kerbRed: '#f05a5a', kerbWhite: '#fffdf7', edgeYellow: '#ffd23f', line: '#fffdf2',
+  car: '#2f6fe0', carMid: '#4f8ff7', roof: '#3a7cea', glass: '#bfe3ff', glassBack: '#9fcff5', tyre: '#2b2d42',
+};
+function rr(x, y, w, h, r) {                      // rounded box path
+  g.beginPath();
+  if (g.roundRect) return g.roundRect(x, y, w, h, r);
+  r = Math.min(r, w / 2, h / 2);
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function blob(x, y, rx, ry) { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); }
+// Soft patches on the ground: a fixed pattern that repeats every 64 units down the screen
+const PATCH = Array.from({length: 10}, (_, i) => ({x: (i * 41) % 96 + 2, y: (i * 23) % 64, rx: 5 + (i % 3) * 2.5, ry: 2.4 + (i % 2) * 1.4, lite: i % 3 === 0}));
+function drawGround(yt, yb, grassy) {
+  g.fillStyle = grassy ? ART.grass : ART.sand; g.fillRect(-OX - 2, yt, W + 2 * OX + 4, yb - yt);
+  const so = scroll % 64;
+  for (let y0 = Math.floor((yt - so) / 64) * 64 + so - 64; y0 < yb + 64; y0 += 64)
+    for (let x0 = Math.floor(-OX / 96) * 96 - 96; x0 < W + OX + 96; x0 += 96)
+      for (const p of PATCH) {
+        g.fillStyle = p.lite ? (grassy ? ART.grassLite : ART.sandLite) : (grassy ? ART.grassDark : ART.sandDark);
+        blob(x0 + p.x, y0 + p.y, p.rx, p.ry);
+      }
+}
+function drawRoad(yt, yb) {
+  const gr = g.createLinearGradient(RL, 0, RR, 0);
+  gr.addColorStop(0, ART.road); gr.addColorStop(.5, ART.roadMid); gr.addColorStop(1, ART.road);
+  g.fillStyle = gr; g.fillRect(RL, yt, RR - RL, yb - yt);
+  const so = scroll % 8;                          // kerbs: rounded red and white blocks
+  for (let y = Math.floor((yt - so) / 8) * 8 + so - 8; y < yb; y += 8) {
+    for (const kx of [RL - 2.3, RR + .1]) {
+      g.fillStyle = ART.kerbWhite; rr(kx, y + .25, 2.2, 3.5, 1); g.fill();
+      g.fillStyle = ART.kerbRed; rr(kx, y + 4.25, 2.2, 3.5, 1); g.fill();
+    }
   }
-  const blinkFast = (performance.now() / 90 | 0) % 2 === 0;
-  const gold = power > 0 && (power >= WARN_AT || blinkFast);
-  if (grace > 0 && !blinkFast) return;            // blinking while merging back onto the road
-  if (!off && !air && !spin) { g.drawImage(gold ? goldS : meS, X, Y); return; }
-  // Offroad: the truck shrinks and fades into the road car as morph goes 0 -> 1
-  const truckA = off ? clamp((.85 - morph) / .35, 0, 1) : 0, base = off ? TS - (TS - 1) * morph : 1;
-  const rk = off && roll > 0 ? 1 - (1 - (1 - roll / ROLL_DUR)) ** 2 : 0;   // side flip progress (eased)
-  const lift = 1 + .35 * Math.sin(Math.PI * rk);
-  const air1 = (air > 0 ? 1 + airPeak * Math.sin(Math.PI * (1 - air / airDur)) : 1) * lift, sc = air1 * base;
-  const w = truckA > 0 ? truckMe.width : meS.width, h = truckA > 0 ? truckMe.height : meS.height;
-  if (off || air1 > 1) {   // ground shadow: the higher the truck, the smaller, fainter and further offset it gets
-    const hgt = clamp((air1 - 1) / 1, 0, 1), k = 1 - .4 * hgt;
-    const sw = (w / 2 + .5) * base * k, sh = (h / 2 - .5) * base * k;
-    const sx = x + hgt * 9 * base, sy = P + 1.5 * base + hgt * 20 * base;
-    g.fillStyle = `rgba(40,20,10,${(.55 - .25 * hgt).toFixed(3)})`;
-    g.beginPath(); g.ellipse(sx, sy, sw, sh, off ? yaw * (1 - morph) : 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = ART.edgeYellow; g.fillRect(RL + 1, yt, .8, yb - yt);
+  g.fillStyle = ART.line; g.fillRect(RR - 1.8, yt, .8, yb - yt);
+  g.strokeStyle = ART.line; g.lineWidth = 1.1; g.lineCap = 'round';   // dashed lane lines with round ends
+  const sd = scroll % 16;
+  for (const x of DIVS) for (let y = Math.floor((yt - sd) / 16) * 16 + sd - 16; y < yb; y += 16) {
+    g.beginPath(); g.moveTo(x + .5, y + .6); g.lineTo(x + .5, y + 7.4); g.stroke();
   }
-  g.save();
-  g.translate(x, P - (air1 - 1) * 10 * base);
-  g.rotate(spin * Math.PI / 180 + (off ? yaw * (1 - morph) : 0));
-  g.scale(sc, sc);
-  if (off && hyper && air <= 0 && truckA > .5) {   // hyper flames from the back
-    const f = performance.now() / 50 | 0, hh = truckMe.height;
-    g.fillStyle = f % 2 ? '#ffd23f' : '#f07a2a';
-    g.fillRect(-5, hh / 2 - 1, 3, 4 + f % 3); g.fillRect(2, hh / 2 - 1, 3, 4 + (f + 1) % 3);
-    g.fillStyle = '#fff8ec'; g.fillRect(-4, hh / 2 - 1, 1, 2); g.fillRect(3, hh / 2 - 1, 1, 2);
-  }
-  if (rk) drawRoll(-rollDir * rk * 2 * Math.PI, truckMe.width, truckMe.height);
-  else {
-    if (truckA < 1) { g.globalAlpha = 1 - truckA; g.drawImage(meS, -meS.width / 2, -meS.height / 2); }
-    if (truckA > 0) { g.globalAlpha = truckA; g.drawImage(truckMe, -truckMe.width / 2, -truckMe.height / 2); }
-    g.globalAlpha = 1;
+}
+// Roadside things on the menu (in a run, the place's own scenery icons are used instead)
+function drawDeco(d) {
+  g.save(); g.translate(d.x, d.y);
+  g.fillStyle = 'rgba(60,30,10,.18)'; blob(1, 4.2, d.k === 'rock' ? 4 : 3.6, 1.4);      // shadow
+  if (d.k === 'cactus') {
+    g.fillStyle = '#3e9b4f';
+    rr(-1.4, -7, 2.8, 11, 1.4); g.fill();
+    rr(-4.4, -4, 2.2, 4.5, 1.1); g.fill(); rr(-4.4, .1, 3.4, 1.8, .9); g.fill();
+    rr(2.2, -5.5, 2.2, 4, 1.1); g.fill(); rr(1.2, -1.8, 3.2, 1.8, .9); g.fill();
+    g.fillStyle = '#5bb56a'; rr(-.8, -6.3, .9, 9, .45); g.fill();
+  } else if (d.k === 'bush') {
+    g.fillStyle = '#6aa84f';
+    for (const [x, y, r] of [[-2.2, 1, 2.6], [2, 1, 2.6], [0, -1.4, 3]]) blob(x, y, r, r);
+    g.fillStyle = '#ffffff33'; blob(-1, -2.4, 1.1, 1.1);
+  } else {
+    g.fillStyle = '#a08468'; blob(0, 1, 3.6, 2.6);
+    g.fillStyle = '#b89c80'; blob(-.8, .2, 2, 1.3);
   }
   g.restore();
 }
-
-// Fire hoop seen from above at a slant: back half drawn under the truck, front half over it
-function drawHoop(o, back) {
-  const f = performance.now() / 80 | 0, x = o.x, y = o.y;
-  if (back) { g.fillStyle = '#3a2412'; g.fillRect(x - 18, y - 2, 2, 12); g.fillRect(x + 16, y - 2, 2, 12); }   // posts
-  const arc = () => { g.beginPath(); g.ellipse(x, y, 17, 7, 0, back ? Math.PI : 0, back ? 2 * Math.PI : Math.PI); g.stroke(); };
-  g.lineWidth = 6; g.strokeStyle = f % 2 ? '#d64545' : '#f07a2a'; arc();
-  g.lineWidth = 3; g.strokeStyle = f % 2 ? '#ffd23f' : '#fff1a8'; arc();
+// The barrier in the narrow middle lane under each question
+function drawGate(gt) {
+  const y = gt.y + (gt.bhG || 12) / 2 + 1.6, x0 = 42, w = 12, h = 4.4;
+  g.fillStyle = 'rgba(0,0,0,.22)'; rr(x0 + .5, y + .9, w, h, h / 2); g.fill();
+  g.save(); rr(x0, y, w, h, h / 2); g.clip();
+  g.fillStyle = ART.kerbWhite; g.fillRect(x0, y, w, h);
+  g.fillStyle = ART.kerbRed;
+  for (let i = -1; i < 5; i++) { g.beginPath(); g.moveTo(x0 + i * 3, y + h); g.lineTo(x0 + i * 3 + 1.5, y + h); g.lineTo(x0 + i * 3 + 3, y); g.lineTo(x0 + i * 3 + 1.5, y); g.fill(); }
+  g.restore();
 }
-// Boost pad: dark plate with moving gold arrows
-function drawPad(b) {
-  const x = Math.round(b.x - 8), y = Math.round(b.y - 12), k = (performance.now() / 120 | 0) % 3;
-  g.fillStyle = b.used ? '#5a4a3a' : '#2a2430'; g.fillRect(x, y, 16, 24);
-  for (let i = 0; i < 3; i++) {
-    g.fillStyle = i === k ? '#fff8ec' : '#ffd23f';
-    const yy = y + 16 - i * 7;
-    for (let j = 0; j < 4; j++) { g.fillRect(x + 4 + j, yy - j, 1, 2); g.fillRect(x + 11 - j, yy - j, 1, 2); }
-  }
+// The player's car: a rounded cartoon car, 9 wide and 15 long like the old one
+function drawPlayer(x) {
+  const P = py(), tilt = clamp((tx - px) / 60, -.18, .18);
+  g.save(); g.translate(x, P); g.rotate(tilt); g.scale(.1875, .1875);   // drawn at 48 x 84, shrunk to 9 x 15.75
+  g.fillStyle = 'rgba(0,0,0,.22)'; blob(5, 9, 30, 46);                  // shadow
+  g.fillStyle = ART.tyre;
+  for (const [x1, y1] of [[-25, -24], [25, -24], [-25, 22], [25, 22]]) { rr(x1 - 6, y1 - 10, 12, 20, 6); g.fill(); }
+  const body = g.createLinearGradient(-24, 0, 24, 0);
+  body.addColorStop(0, ART.car); body.addColorStop(.5, ART.carMid); body.addColorStop(1, ART.car);
+  g.fillStyle = body; rr(-24, -42, 48, 84, 20); g.fill();
+  g.fillStyle = ART.glass; rr(-17, -24, 34, 18, 8); g.fill();          // windscreen
+  g.fillStyle = ART.glassBack; rr(-16, 16, 32, 12, 6); g.fill();       // back window
+  g.fillStyle = ART.roof; rr(-16, -4, 32, 18, 7); g.fill();            // roof
+  g.fillStyle = 'rgba(255,255,255,.35)'; rr(-12, -2, 9, 14, 4); g.fill();   // shine
+  g.fillStyle = '#fff6b0'; blob(-14, -38, 5, 5); blob(14, -38, 5, 5);  // headlights
+  g.fillStyle = '#ff6b6b'; rr(-19, 36, 9, 5, 2); g.fill(); rr(10, 36, 9, 5, 2); g.fill();   // tail lights
+  g.restore();
 }
-
-function drawRoll(th, w, h) {
-  const a = w / 2, b = truckSide.width / 2, c = Math.cos(th), s = Math.sin(th);
-  const face = (img, cx, wd, mirror, shade) => {
-    if (wd < .5) return;
-    g.save(); g.translate(cx, 0); if (mirror) g.scale(-1, 1);
-    g.drawImage(img, -wd / 2, -h / 2, wd, h);
-    g.restore();
-  };
-  if (c > 0) face(truckMe, -b * s, 2 * a * c, false, 0);
-  if (c < 0) face(truckUnder, b * s, -2 * a * c, false, 0);
-  if (s > 0) face(truckSide, a * c, 2 * b * s, false, .15 + .25 * (1 - s));
-  if (s < 0) face(truckSide, -a * c, -2 * b * s, true, .15 + .25 * (1 + s));
-}
-
 function draw() {
   g.setTransform(RES, 0, 0, RES, 0, 0);
   g.save();
   g.translate(OX, 0);
-  if (shake > 0) g.translate(Math.round(rnd(-2, 2)), Math.round(rnd(-2, 2)));
-  // Zoom around the road centre at the car's height
-  const P = py();
-  g.translate(CX, P); g.scale(zoom, zoom); g.translate(-CX, -P);
-  const hv = (CX + OX) / zoom, xl = CX - hv, xr = CX + hv, yt = P - P / zoom, yb = P + (H - P) / zoom;
-  const so = Math.floor(scroll), ground = mode === 'math' && pack === 'es' && PLACES[mth.place || 0].ground === 'grass' ? grass : sand;
-  const from = step => Math.floor((yt - so % step) / step) * step + so % step;   // first row of a repeating pattern
-  for (let y = from(64); y < yb; y += 64) for (let x = Math.floor(xl / W) * W; x < xr; x += W) g.drawImage(ground, x, y);
-  for (const d of deco) g.drawImage(d.s, Math.round(d.x), Math.round(d.y));
-  for (const b of pads) drawPad(b);
-  for (const r of ramps) g.drawImage(r.sp, Math.round(r.x - r.wd / 2), Math.round(r.y - r.h / 2), r.wd, r.h);
-
-  // Road
-  g.fillStyle = '#3b3946'; g.fillRect(RL, yt, RR - RL, yb - yt);
-  for (let y = from(8); y < yb; y += 8) {
-    g.fillStyle = '#d64545'; g.fillRect(RL - 2, y, 2, 4); g.fillRect(RR, y, 2, 4);
-    g.fillStyle = '#f2efe6'; g.fillRect(RL - 2, y + 4, 2, 4); g.fillRect(RR, y + 4, 2, 4);
-  }
-  g.fillStyle = '#f2c230'; g.fillRect(RL + 1, yt, 1, yb - yt);
-  g.fillStyle = '#f2efe6'; g.fillRect(RR - 2, yt, 1, yb - yt);
-  for (let y = from(16); y < yb; y += 16) for (const x of DIVS) g.fillRect(x, y, 1, 8);
-
-  // Tyre tracks: two lines from the rear tyres
-  if (tracks.length > 1) {
-    g.strokeStyle = 'rgba(110,60,25,.32)'; g.lineWidth = 5; g.beginPath();
-    const k2 = TS / 2;
-    for (const side of [-12 * k2, 12 * k2]) {
-      for (let i = 1; i < tracks.length; i++) {
-        const a = tracks[i - 1], b = tracks[i];
-        if (b.gap) continue;
-        g.moveTo(a.x + Math.cos(a.a) * side - Math.sin(a.a) * 12 * k2, a.y + Math.sin(a.a) * side + Math.cos(a.a) * 12 * k2);
-        g.lineTo(b.x + Math.cos(b.a) * side - Math.sin(b.a) * 12 * k2, b.y + Math.sin(b.a) * side + Math.cos(b.a) * 12 * k2);
-      }
-    }
-    g.stroke();
-  }
-  for (const o of hoops) drawHoop(o, true);        // back half of each hoop, under the truck
-  // Hyper speed: streaks across the whole view
-  if (off && hyper && state === 'play') {
-    g.fillStyle = 'rgba(255,248,236,.6)';
-    for (let i = 0; i < 14; i++) g.fillRect(rnd(xl, xr) | 0, rnd(yt, yb) | 0, 1, rnd(20, 50) | 0);
-  }
-  // Speed streaks on the sand when going fast
-  if (state === 'play' && v > 180 && !off) {
-    g.fillStyle = 'rgba(255,248,236,.55)';
-    const n = Math.floor((v - 180) / 30) + 1;
-    for (let i = 0; i < n; i++) {
-      const x = Math.random() < .5 ? rnd(1 - OX, 21) : rnd(75, 95 + OX);
-      g.fillRect(x | 0, rnd(0, H) | 0, 1, rnd(6, 14) | 0);
-    }
-  }
-
+  if (shake > 0) g.translate(rnd(-1.5, 1.5), rnd(-1.5, 1.5));
+  const yt = -2, yb = H + 2;
+  drawGround(yt, yb, mode === 'math' && state !== 'title' && PLACES[mth.place || 0].ground === 'grass');
+  for (const d of deco) drawDeco(d);
+  drawRoad(yt, yb);
   if (mode === 'math' && state !== 'title') for (const gt of mth.gates) drawGate(gt);
   if (mode === 'math') placeBoards();
-  if (mode === 'math' && pack === 'es') placeIcons();
-  // Traffic
-  const blinkOn = (performance.now() / 150 | 0) % 2 === 0;
-  for (const c of cars) {
-    const x = Math.round(c.x - c.w / 2), y = Math.round(c.y - c.h / 2);
-    if (c.flat) {                                  // squashed: wider, flatter, darker
-      g.globalAlpha = .9; g.drawImage(c.sp, x - 2, y + c.h * .2, c.w + 4, c.h * .6); g.globalAlpha = 1;
-      g.fillStyle = 'rgba(20,16,24,.35)'; g.fillRect(x - 2, Math.round(y + c.h * .2), c.w + 4, Math.round(c.h * .6));
-      continue;
-    }
-    g.drawImage(c.sp, x, y);
-    if (c.dir && blinkOn) {
-      g.fillStyle = '#ffb21a';
-      const bx = c.dir < 0 ? x : x + c.w - 1;
-      g.fillRect(bx, y + 1, 1, 2); g.fillRect(bx, y + c.h - 3, 1, 2);
-    }
-  }
-
-  // Player (hidden after crash so the explosion takes over)
-  if (state !== 'over' || parts.length === 0 || parts.length > 25) {
-    drawPlayer(px);
-    // Doodle-Jump style: near an edge, the part that's off-screen shows on the other side
-    if (zoomed()) { const fh = fieldHalf(); if (px > CX + fh - 16) drawPlayer(px - 2 * fh); if (px < CX - fh + 16) drawPlayer(px + 2 * fh); }
-  }
-  for (const o of hoops) drawHoop(o, false);       // front half of each hoop goes over the truck
-  for (const p of parts) { g.fillStyle = p.col; g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
+  if (mode === 'math') placeIcons();
+  drawPlayer(px);
+  for (const p of parts) { g.globalAlpha = clamp(p.life * 2, 0, 1); g.fillStyle = p.col; blob(p.x, p.y, .8, .8); }
+  g.globalAlpha = 1;
   g.restore();
-  if (flash > 0) { g.fillStyle = 'rgba(255,248,236,.7)'; g.fillRect(0, 0, WT, H); }
-
+  if (flash > 0) { g.fillStyle = 'rgba(255,253,247,.7)'; g.fillRect(0, 0, WT, H); }
   $('score').textContent = score();
-  if (off) $('stunts').textContent = stunts;
-  $('mph').textContent = state === 'title' ? 0 : mph();
 }
 
 // ---------- Sound (made in code, no files) ----------
@@ -2829,7 +2183,7 @@ function engine() {
   if (!ac) return;
   const now = ac.currentTime;
   eng.frequency.setTargetAtTime(45 + v * .3, now, .1);
-  engG.gain.setTargetAtTime(state === 'play' && mode !== 'music' ? (mus ? .025 : .06) : 0, now, .08);
+  engG.gain.setTargetAtTime(state === 'play' ? .06 : 0, now, .08);
 }
 function beep(f, d, type = 'square', vol = .12) {
   if (!ac) return;
@@ -2844,32 +2198,6 @@ function noise(d, vol) {
   for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
   const s = ac.createBufferSource(), gn = ac.createGain();
   gn.gain.value = vol; s.buffer = buf; s.connect(gn); gn.connect(master); s.start();
-}
-// Invincibility song: an original 2-bar chiptune loop (MIDI note numbers)
-const MEL = [72,76,79,84, 81,79,76,79, 77,81,84,89, 88,84,79,76,
-             74,77,81,86, 84,81,77,81, 79,83,86,91, 89,86,83,79];
-const BAS = [48,48,55,55, 53,53,55,55, 50,50,57,57, 55,55,59,59];
-let mus = null;
-const mtof = m => 440 * 2 ** ((m - 69) / 12);
-function note(f, at, d, type, vol) {
-  const o = ac.createOscillator(), gn = ac.createGain();
-  o.type = type; o.frequency.value = f;
-  gn.gain.setValueAtTime(vol, at); gn.gain.exponentialRampToValueAtTime(.001, at + d);
-  o.connect(gn); gn.connect(master); o.start(at); o.stop(at + d + .02);
-}
-function startMusic() { if (ac) mus = {next: ac.currentTime + .05, step: 0}; }
-function stopMusic() { mus = null; }
-function musicTick() {
-  if (!ac || !mus) return;
-  if (state !== 'play' || off) { mus.next = ac.currentTime + .05; return; }
-  const sixteenth = 60 / (power < WARN_AT ? 200 : 168) / 4;   // speeds up as it runs out
-  while (mus.next < ac.currentTime + .12) {
-    const i = mus.step % 32;
-    note(mtof(MEL[i]), mus.next, sixteenth * .9, 'square', .05);
-    if (i % 2 === 0) note(mtof(BAS[i / 2]), mus.next, sixteenth * 1.8, 'triangle', .14);
-    if (i % 4 === 2) note(4000, mus.next, .03, 'square', .015);
-    mus.next += sixteenth; mus.step++;
-  }
 }
 let noiseBuf = null;
 function noiseSrc() {
@@ -2891,14 +2219,6 @@ function hit(at, {freq = 0, to = 0, type = 'sine', vol = .3, dur = .15, hp = 0})
   node.connect(gn); gn.connect(master); src.start(at); src.stop(at + dur + .02);
 }
 function wrongNote() { if (ac) hit(ac.currentTime, {freq: 92, type: 'sawtooth', vol: .12, dur: .25}); }
-function crashSnd() {
-  if (!ac) return;
-  const len = ac.sampleRate * .7, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
-  const s = ac.createBufferSource(), gn = ac.createGain();
-  gn.gain.value = .5; s.buffer = buf; s.connect(gn); gn.connect(master); s.start();
-  beep(120, .5, 'square', .15);
-}
 function setMuted(m) {
   muted = m;
   $('snd').setAttribute('aria-pressed', m);
@@ -2909,133 +2229,43 @@ function setMuted(m) {
 
 // ---------- Controls ----------
 function startMode(m, pk = pack) {
-  mode = m; pack = pk; audio(); setRoad(m === 'math'); $('locTag').hidden = true;
-  $('dirt').hidden = $('powLabel').hidden = m !== 'endless';
-  $('mathBox').hidden = $('mathQ').hidden = $('spd').hidden = m !== 'math';
-  $('mphBox').hidden = m === 'math'; $('qbtns').hidden = m !== 'math';   // speed number isn't useful in Math/Spanish (its corner holds the quiz buttons)
-  $('dir').hidden = $('lang').hidden = !(m === 'math' && pk === 'es');
-  applyLang();
-  if (m === 'math') spdBtn();
-  if (m === 'math' && pk === 'es') dirBtn();
+  mode = m; pack = pk; audio(); setRoad(true); $('locTag').hidden = true;
+  $('mathBox').hidden = $('mathQ').hidden = $('spd').hidden = $('qbtns').hidden = $('dir').hidden = $('lang').hidden = false;
+  applyLang(); spdBtn(); dirBtn();
   $('overTitle').textContent = 'WRECKED'; $('missed').hidden = true; $('ovOver').classList.remove('ms');
-  reset(); state = 'play'; show(null);
-  tipNow = null; tipDone = new Set(); freeT = 0; showOffTip(null);
-  if (m === 'math') { setupMath(); showCard(pack === 'es' ? 'spanish' : 'math'); }
-  if (m === 'endless') showCard('overtake');
+  reset(); deco = []; state = 'play'; show(null);   // menu cacti don't follow you into a run
+  setupMath(); showCard('spanish');
 }
 function toMenu() {
   commitSave(); $('qsave').hidden = true;
   $('locTag').hidden = true;
-  stopMusic(); state = 'title'; cars = []; parts = []; $('mathQ').hidden = true; mth.gates = []; $('boards').innerHTML = ''; clearIcons(); endArrive(); off = false; resume = 0; zoom = 1; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
-  menuMan = null; setRoad(false); $('mphBox').hidden = false; $('qbtns').hidden = true; mode = 'endless'; applyLang();
+  state = 'title'; parts = []; $('mathQ').hidden = true; mth.gates = []; $('boards').innerHTML = ''; clearIcons(); endArrive();
+  setRoad(false); $('qbtns').hidden = true; $('mathBox').hidden = true; mode = 'title'; applyLang();
   show('ovTitle');
 }
 function startOrResume() {
-  if (state === 'title') return true;              // pick a mode with the buttons
-  if ((state === 'over' || state === 'done') && performance.now() > canRetry) { commitSave(); startMode(mode); return true; }
+  if (state === 'title') return true;              // pick with the menu buttons
+  if (state === 'over' && performance.now() > canRetry) { commitSave(); startMode(mode); return true; }
   if (state === 'pause') { resumeGame(); return true; }
   return state !== 'play';
 }
 // Tap left half = one lane left, right half = one lane right
 function shift(d) {
-  if (state !== 'play') return;
-  if (mode === 'math') {
-    if (mth.lock > 0) return;
-    mth.glide = false;                           // a tap during the glide back takes over straight away
-    const n = clamp(pl + d, 0, LANES.length - 1);
-    if (n !== pl) { pl = n; tx = LANES[pl]; beep(440, .04, 'square', .04); }
-    return;
-  }
-  if (off) {
-    if (resume > 0) {                            // countdown: a quick tap hops one lane
-      const n = clamp(laneAt(tx) + d, 0, LANES.length - 1);
-      pl = n; tx = LANES[pl]; beep(440, .04, 'square', .05);
-      return;
-    }
-    if (air > 0) { spinTo += d * 360; beep(700 + Math.abs(spinTo) / 2, .05, 'square', .06); return; }   // spin in the air
-    lastTap = {d, at: performance.now()};     // a second quick tap on this side = side flip (see pointerdown)
-    return;
-  }
-  // Edge countdown running: tapping the other way cancels it (and moves you over as usual)
-  if (dirtIn > 0) {
-    if (d === dirtSide) { dirtIn = 0; toggleOff(); return; }   // 4th tap: skip the countdown
-    dirtIn = 0; pop('STAYING ON ROAD'); offUI();
-  }
+  if (state !== 'play' || mth.lock > 0) return;
+  mth.glide = false;                             // a tap during the glide back takes over straight away
   const n = clamp(pl + d, 0, LANES.length - 1);
-  if (n === pl) {
-    // Tapping against the edge of the road: 3 quick taps starts the offroad countdown
-    const now = performance.now();
-    if (edgeTap.d === d && now - edgeTap.at < 450) edgeTap.n++; else edgeTap.n = 1;
-    edgeTap.d = d; edgeTap.at = now;
-    beep(220 + edgeTap.n * 110, .05, 'square', .05);
-    const ec = $('edgeCount');                         // 1/3, 2/3, 3/3 by the edge you're tapping
-    ec.textContent = `${Math.min(3, edgeTap.n)}/3`;
-    ec.className = (d < 0 ? 'l' : 'r') + (edgeTap.n >= 3 ? ' three' : ''); void ec.offsetWidth; ec.classList.add('on');
-    if (edgeTap.n >= 3) {
-      edgeTap.n = 0; dirtIn = 2.4; dirtSide = d;
-      $('dnum').textContent = 3; offUI();
-    }
-    return;
-  }
-  edgeTap.n = 0;
-  // Leaving a lane just before hitting the car ahead counts as a close call
-  const P = py();
-  for (const c of cars) {
-    const gap = P - c.y - (c.h + 15) / 2;
-    if (Math.abs(c.x - LANES[pl]) < 4 && gap > -2 && gap < 20) c.close = true;
-  }
-  pl = n; tx = LANES[pl];
-  beep(440, .04, 'square', .05);
+  if (n !== pl) { pl = n; tx = LANES[pl]; beep(440, .04, 'square', .04); }
 }
 stage.addEventListener('pointerdown', e => {
-  if (e.target.closest('button, #qsave, #rcf, .iinfo, #lesson')) return;   // buttons, and the save pop-up, never count as a game tap
+  if (e.target.closest('button, a, #qsave, #rcf, .iinfo, #lesson')) return;   // buttons, links and pop-ups never count as a game tap
   audio();
   if (startOrResume()) return;
-  const r = stage.getBoundingClientRect(), side = e.clientX < r.left + r.width / 2 ? -1 : 1;
-  if (off) {
-    // Offroad (and countdown): drag to steer; a quick tap (no drag) spins when you're in the air
-    const now = performance.now();
-    touches.add(e.pointerId);
-    drag = {x: e.clientX, y: e.clientY, tx, t0: now, moved: false, swiped: false, side, lastX: e.clientX, joy: 0, target: px, prevX: e.clientX, prevT: now};
-    // Double tap: flip on the second touch itself (not when the finger lifts), so it feels instant
-    if (touches.size > 1) drag.flipped = true;     // second finger: never a tap or a flip
-    else if (!resume && air <= 0 && roll <= 0 && wipe <= 0 && lastTap.d === side && now - lastTap.at < 350) { sideFlip(side); drag.flipped = true; }
-    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
-    return;
-  }
-  shift(side);
-});
-stage.addEventListener('pointermove', e => {
-  if (!drag || !off || state !== 'play') return;
-  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-  // Quick swipe up = hyper speed on, swipe down = off
-  if (!drag.swiped && Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.5 && performance.now() - drag.t0 < 450) {
-    drag.swiped = drag.moved = true; drag.joy = 0; tx = px; toggleHyper(dy < 0); return;
-  }
-  if (drag.swiped) return;
-  // Flipping or tumbling: no steering, and pick the drag up from wherever you end up
-  if (roll > 0 || wipe > 0) { drag.lastX = e.clientX; return; }
-  if (Math.abs(dy) > 20) drag.moved = true;
-  if (Math.abs(dx) > 6) drag.moved = true;
-  const mv = e.clientX - drag.lastX;
-  if (Math.abs(mv) >= 3) { joyMove(mv); drag.lastX = e.clientX; }   // ignore the tiny wobble of a finger held still
-  // MIX: move the truck by the finger's movement, scaled up for fast swipes
-  const now = performance.now(), raw = e.clientX - drag.prevX, spd = Math.abs(raw) / Math.max(4, now - drag.prevT);
-  drag.target += raw / S * clamp(MIX_SLOW + MIX_ACCEL * spd, MIX_SLOW, MIX_FAST);
-  drag.prevX = e.clientX; drag.prevT = now;
-});
-stage.addEventListener('pointerup', e => {
-  touches.delete(e.pointerId);
-  if (drag && off && !drag.moved && !drag.flipped && performance.now() - drag.t0 < 300) shift(drag.side);
-  drag = null;
-});
-stage.addEventListener('pointercancel', e => { touches.delete(e.pointerId); drag = null; });
-addEventListener('keyup', e => {
-  if (['ArrowLeft', 'a', 'ArrowRight', 'd'].includes(e.key)) keyDir = 0;
+  const r = stage.getBoundingClientRect();
+  shift(e.clientX < r.left + r.width / 2 ? -1 : 1);
 });
 addEventListener('keydown', e => {
   const d = (e.key === 'ArrowLeft' || e.key === 'a') ? -1 : (e.key === 'ArrowRight' || e.key === 'd') ? 1 : 0;
-  if (d) { if (off && air <= 0) keyDir = d; else if (!e.repeat) shift(d); }
+  if (d) { if (!e.repeat) shift(d); }
   else if ((e.key === ' ' || e.key === 'Enter') && !$('lesson').hidden) $('lesson').hidden = true;   // close a lesson first
   else if (e.key === ' ' || e.key === 'Enter') { if (state === 'title') $('ovEs').classList.contains('on') ? esStart() : $('ovTitle').classList.contains('on') ? openEsSetup() : 0; else { audio(); startOrResume(); } }
   else if (e.key === 'p' || e.key === 'Escape') togglePause();
@@ -3045,12 +2275,10 @@ addEventListener('keydown', e => {
 
 function resumeGame() {
   $('qsave').hidden = true;
-  state = 'play'; show(null); offUI();
+  state = 'play'; show(null);
 }
 function togglePause() {
-  if (state === 'play') {
-    state = 'pause'; show('ovPause'); $('resumeOv').hidden = true; $('dirtOv').hidden = true;
-  }
+  if (state === 'play') { state = 'pause'; show('ovPause'); }
   else if (state === 'pause') resumeGame();
 }
 $('bEndless').addEventListener('click', openEsSetup);   // START opens the chosen language's setup screen
@@ -3061,7 +2289,7 @@ const RESETS = [
   ...['easy', 'medium', 'hard', 'climb'].map((d, i) => ({h: i ? null : 'SPANISH', name: d.toUpperCase(), label: 'SPANISH · ' + d.toUpperCase(),
     get: () => esBestOf(d), clear() { setEsBest(d, 0); if (d === 'climb') try { localStorage.removeItem('overtake-esbest'); } catch (e) {} }}))];
 let rPick = null;
-function openReset() { menuMan = null; drawReset(); $('rcf').hidden = true; show('ovReset'); }
+function openReset() { drawReset(); $('rcf').hidden = true; show('ovReset'); }
 function drawReset() {
   $('rList').replaceChildren(...RESETS.flatMap((it, i) => {
     const out = [];
@@ -3102,7 +2330,8 @@ const curLang = () => LANGS.find(l => l.id === langId);
 const langLabel = () => curLang().name + ' (' + curLang().sub + ')';
 function langUI() {
   const l = curLang();
-  $('langNow').textContent = l.name; $('langBtn').textContent = l.flag + ' ' + l.name; $('langSub').textContent = l.sub;
+  const nice = t => t.charAt(0) + t.slice(1).toLowerCase().replace(/ (\w)/g, (m, c) => ' ' + c.toUpperCase());   // SPANISH -> Spanish
+  $('langBtn').textContent = l.flag + ' ' + nice(l.name); $('langSub').textContent = '(' + nice(l.sub) + ')';
 }
 function openLang() {
   $('langList').replaceChildren(...LANGS.map(l => {
@@ -3120,7 +2349,7 @@ $('langList').addEventListener('click', e => {
 });
 langUI();
 // The SPANISH setup screen (opened from START)
-function openEsSetup() { menuMan = null; drawEsSetup(); show('ovEs'); }
+function openEsSetup() { drawEsSetup(); show('ovEs'); }
 function drawEsSetup() {
   const dcol = {easy: '#7fe07f', medium: '#ffd23f', hard: '#ff7a6a', climb: '#7fd0ff'};
   $('esDiff').replaceChildren(...ES_DIFFS.map(d => {
@@ -3219,8 +2448,6 @@ $('lesson').addEventListener('click', e => { if (e.target.id === 'lesson') $('le
 $('iSave').addEventListener('click', () => { $('iSaveT').hidden = !$('iSaveT').hidden; });
 $('iSaveT').addEventListener('click', () => { $('iSaveT').hidden = true; });   // tap the note to close it
 $('pMenu').addEventListener('click', quitToMenu);
-$('dirt').addEventListener('click', toggleOff);
-$('hyper').addEventListener('click', () => toggleHyper());
 $('spd').addEventListener('click', cycleSpeed);
 $('dir').addEventListener('click', cycleDir);
 $('lang').addEventListener('click', cycleLang);
@@ -3251,7 +2478,6 @@ function start(data) {
   try { esBest = +localStorage.getItem('overtake-esbest') || 0; } catch (e) {}
   $('esbest1').textContent = Math.max(esBest, ...Object.values(esBests)) || '-';
   fit();
-  drawMeter();
   requestAnimationFrame(frame);
 }
 window.claude?.hot?.snapshot?.(() => ({best, muted}));
