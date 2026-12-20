@@ -14,7 +14,7 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 - All drawing is smooth vector art on a full-resolution canvas (`RES` = game unit × screen pixel density). Drawing code: section "Drawing (smooth cartoon art…)" — `ART` colour list, `drawGround` (sand or grass per place), `drawRoad`, `drawDeco` (menu cacti/bushes/rocks), `drawGate` (barrier), `drawPlayer` (car), `draw`.
 - Look of every screen: the "Cartoony theme" CSS block near the end of `<style>` (colours in `:root`: --cream, --dark, --orange, --good, --bad…; font Fredoka from Google Fonts).
 - Menu layout (owner's mockup-2 feedback): title on a white card, "Steer into the right answer" pill, LANGUAGE picker pill (`#bLang`/`#langPick`) above START, START shows BEST, "🎮 More games: Catch Me If You Can ↗" link (`#bGames`), reset link.
-- Answer signs are clipped so they slide out from under the question box and never cover the place tag; the bottom bar hides on game over.
+- Answer signs start at the very top of the screen and run BEHIND the question box (owner, 2026-12-20); they are clipped only at the bottom so they never cover the place tag; the bottom bar hides on game over.
 - The old Overtake/Freestyle/traffic/power-up/pixel-sprite code is REMOVED (file 216 KB → ~178 KB). The pixel version is on branch `pixel-art-v1`.
 - Fixed an old bug: tapping SPEED threw an error (a variable named `L` hid the `L()` text helper). The same bug is still in Catch Me If You Can's Math mode (noted in its CHANGE_LIST).
 

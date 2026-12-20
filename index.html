@@ -2009,7 +2009,7 @@ const BOARD_W = 43, BOARD_H1 = 12, BOARD_H2 = 17;   // board size in game pixels
 function placeBoards() {
   const bw = BOARD_W * S, qb = $('mathQ');
   const lt = $('locTag'), bottom = lt.hidden ? 0 : Math.max(0, stage.clientHeight - lt.offsetTop + 4);
-  $('boards').style.clipPath = qb.hidden ? '' : `inset(${Math.round(qb.offsetTop + qb.offsetHeight + 6)}px 0 ${bottom}px 0)`;   // boards come out from under the question box and never cover the place tag
+  $('boards').style.clipPath = qb.hidden ? '' : `inset(0 0 ${bottom}px 0)`;   // boards start at the very top and run behind the question box (owner, 2026-12-20); they never cover the place tag
   for (const gt of mth.gates) {
     if (gt._S !== S) {                             // work out text sizes once per gate (and on resize)
       gt._S = S;
