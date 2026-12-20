@@ -6,7 +6,7 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 
 ## Status (2026-12-20, A02-01)
 - **LIVE on `main` (owner said "merge", 2026-12-20).** Future work: use a test branch first (owner's process), merge on "merge".
-- Play link once merged to `main` and GitHub Pages is on (Settings → Pages → Deploy from branch `main`, folder `/`): https://mjmpercussion-s.github.io/word-road/
+- Play link (GitHub Pages ON since 2026-12-20, from branch `main`, folder `/`): https://mjmpercussion-s.github.io/word-road/
 - Repo is Public (needed for free GitHub Pages).
 - Catch Me If You Can's matching changes were merged to its `main` at the same time.
 
@@ -23,10 +23,10 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 ## Tested (A02-01, headless phone-size browser, both apps served from one local address)
 - Menu, language picker (coming-soon ones can't be picked), setup screen, a Spanish run with an autopilot (right answers, then wrong ones), game over + missed words, Spanish-only reset list, no page errors.
 - Tracking: a `#track=` link links the phone; quitting with SAVE sent a run to a fake sheet, with `language: "SPANISH (LATIN AMERICA)"`.
-- NOT yet tested: real phones; the live links (bests carrying over between the two live apps).
+- Live links checked (2026-12-20): WORD ROAD button → Word Road, GAMES → Catch Me If You Can, and an old Spanish best saved by Catch Me If You Can showed up in Word Road (same github.io address). NOT yet tested on a real phone by the owner.
 
 ## Next
-- After merge: turn on GitHub Pages; update the friends' guide play link to Word Road; owner re-pastes `Code.gs` (new Language column) when they deploy the sheet.
+- Update the friends' guide play link to Word Road; owner re-pastes `Code.gs` (new Language column) when they deploy the sheet.
 - **Owner likes the smooth/cartoony art (2026-12-20)**: Word Road MAY switch to that look later, not yet. Test page `smooth.html` (owner request, A02-01): BUILT on `split`. Link: https://mjmpercussion-s.github.io/word-road/smooth.html . Simplified on purpose (Spanish, English→Spanish, 3 lives, missed words). Owner decides whether the real game should switch to this style.
 - Then French, German, Swedish, Korean (words only), then Spanish (Spain).
 
