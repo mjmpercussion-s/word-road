@@ -18,6 +18,14 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 - The old Overtake/Freestyle/traffic/power-up/pixel-sprite code is REMOVED (file 216 KB → ~178 KB). The pixel version is on branch `pixel-art-v1`.
 - Fixed an old bug: tapping SPEED threw an error (a variable named `L` hid the `L()` text helper). The same bug is still in Catch Me If You Can's Math mode (noted in its CHANGE_LIST).
 
+## Horizon road (LIVE since 2026-12-21, A02-01; owner chose test option 5 "HORIZON B+C" and asked for it live right away)
+- During a run the road narrows to a horizon just under the question box (mountain sky), so answers never hide behind the box. The menu keeps the flat road.
+- Game logic is unchanged (gates still move in flat world units, same timing). Only drawing maps world -> screen with real camera perspective: `HZ`, `sy`, `sx`, `sk`, `tripP` in the "Horizon road" section. Settings: `HZ.narrow` (.36), `HZ.sky`, `HZ.minScale` (.55: the game's boards are ~2x the test page's, so this matches the test's look).
+- Kerbs, dashes, ground patches and scenery icons all move toward the car with the same speed (the test page once had them moving backwards: sign error, fixed).
+- Answer signs are painted once into a picture and stretched (smooth growth, no text-size jumps). The HTML #boards divs are gone. #boards' visibility is still used as the hide flag (pause/arrive).
+- The car leans with its lane. Gaps "___" show as one plain line (question box, missed list, pop text).
+- Test page with all 5 options: proto.html on branch `question-tests`.
+
 ## What's in the app
 - `index.html`: the whole game (copied from A01 `main` at commit d7ece3e, incl. the location tag).
   - Menu (approved mockup): WORD ROAD logo, START (opens the Spanish setup screen), language button (`#bLang` → `#ovLang` picker), GAMES link back to Catch Me If You Can, RESET HIGH SCORES (Spanish only).

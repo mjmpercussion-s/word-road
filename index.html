@@ -208,6 +208,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #mathQ.long{width:62%}
 #mathQ.long b{white-space:normal;font-size:clamp(17px,5.6vw,23px);line-height:1.2}
 #mathQ.dim{opacity:.3}
+.blank{display:inline-block;width:2.1em;border-bottom:3px solid currentColor;margin:0 .1em;transform:translateY(-.12em)}   /* one plain line for a gap: doesn't hint how many letters (owner) */
 #typeCard{position:absolute;z-index:3;left:8%;right:8%;top:45%;text-align:center;pointer-events:none;opacity:0;background:#1b1420e8;border:3px solid currentColor;box-shadow:4px 4px 0 #000;padding:12px 10px 14px}
 #typeCard.on{animation:tcard 1.6s ease-out forwards}
 #typeCard p{margin:0;font:800 12px var(--clear);color:#d8c8b8;letter-spacing:1px}
@@ -609,6 +610,7 @@ function fit() {
   OX = Math.floor((WT - W) / 2);
   RES = S * Math.min(3, devicePixelRatio || 1);
   cv.width = Math.round(WT * RES); cv.height = Math.round(H * RES);
+  if (hzOn()) measureHorizon();
 }
 
 function reset() {
@@ -628,7 +630,7 @@ function show(id) {
 
 function pop(txt) {
   const p = $('pop');
-  p.textContent = txt;
+  p.replaceChildren(...blankNodes(txt));
   p.classList.remove('on'); void p.offsetWidth; p.classList.add('on');
 }
 
@@ -1793,10 +1795,14 @@ function spawnIcon(dt) {
   const x = left ? rnd(-OX + w / 2, RL - 2 - w / 2) : rnd(RR + 2 + w / 2, W + OX - w / 2);
   const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
   u.setAttribute('href', '#' + id); el.appendChild(u); $('scen').appendChild(el);
-  icons.push({el, x, y: -2, w, h});
+  icons.push({el, x, y: hzOn() ? Y0 : -2, w, h});
 }
 function placeIcons() {
-  for (const ic of icons) Object.assign(ic.el.style, {left: (OX + ic.x - ic.w / 2) * S + 'px', top: (ic.y - ic.h) * S + 'px', width: ic.w * S + 'px', height: ic.h * S + 'px'});
+  for (const ic of icons) {
+    const k = sk(ic.y), x = sx(ic.x, ic.y), y = sy(ic.y);      // smaller and closer to the road far away
+    Object.assign(ic.el.style, {left: (OX + x - ic.w * k / 2) * S + 'px', top: (y - ic.h * k) * S + 'px', width: ic.w * k * S + 'px', height: ic.h * k * S + 'px',
+      opacity: hzOn() ? clamp(tripP(ic.y) / .1, 0, 1) : 1});
+  }
 }
 // Each run visits every stop once, in a new random order; after the last one, a fresh order (never the same stop twice in a row)
 function newRoute(last) {
@@ -1845,10 +1851,7 @@ function mathGate() {
     + (q.long ? 1.2 : q.type === 'cj' || q.type === 'ts' ? .6 : 0) + (q.extra || 0);      // sentences and verb forms take longer to read
   mth.v = (py() + 24) / mth.T;
   const gt = {y: -24, q, side, vals: side === 0 ? [q.ans, null, q.wrong] : [q.wrong, null, q.ans], done: false, broke: -1};
-  gt.els = [0, 2].map(L => {                    // answer boards are sharp HTML text on top of the canvas
-    const d = document.createElement('div'); d.textContent = gt.vals[L]; $('boards').appendChild(d); return d;
-  });
-  gt.els = [gt.els[0], null, gt.els[1]];
+  gt.els = [null, null, null];                  // (answer boards are now painted on the canvas: see drawBoards)
   mth.gates.push(gt); mth.cur = gt;
   qLabel();
   const box = $('mathQ'); box.classList.remove('new'); void box.offsetWidth; box.classList.add('new');
@@ -1860,11 +1863,11 @@ function qLabel() {
   box.style.borderColor = ty ? ty.col : ''; box.classList.toggle('long', !!q.long); box.classList.toggle('pp', pack === 'es');
   if (q.word) {
     $('mq').innerHTML = `<span class="pre"></span>`;
-    $('mq').firstChild.textContent = q.pre ? L(...q.pre) : q.dir === 'en' ? L('IN ENGLISH:', 'EN INGLÉS:') : L('IN SPANISH:', 'EN ESPAÑOL:'); $('mq').append(q.text);
+    $('mq').firstChild.textContent = q.pre ? L(...q.pre) : q.dir === 'en' ? L('IN ENGLISH:', 'EN INGLÉS:') : L('IN SPANISH:', 'EN ESPAÑOL:'); $('mq').append(...blankNodes(q.text));
     if (q.tag) { const t = document.createElement('span'); t.className = 'rg'; t.textContent = `[${q.tag}]`; $('mq').append(t); }   // word used in one country
     if (q.hint) { const h = document.createElement('span'); h.className = 'hn'; h.textContent = q.hint; $('mq').append(h); }   // English meaning
   }
-  else $('mq').textContent = q.text;
+  else $('mq').replaceChildren(...blankNodes(q.text));
   fitQ();
   $('mlv').textContent = `${L('LEVEL', 'NIVEL')} ${mLevel()}` + (mth.streak >= 3 ? `  ${L('STREAK', 'RACHA')} x${mMult()}` : '');
 }
@@ -1887,6 +1890,7 @@ function setupMath() {
   mathLives(); mathGate(); showLoc();
 }
 function burst(x, y, cols, n = 18) {
+  if (hzOn()) { x = sx(x, y); y = sy(y); }      // world spot -> where it is on screen
   for (let i = 0; i < n; i++) {
     const a = Math.random() * Math.PI * 2, sp = rnd(15, 55);
     parts.push({x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 10, life: rnd(.3, .7), col: cols[i % cols.length]});
@@ -1975,7 +1979,7 @@ function showMissed(list) {
   const tb = $('missedL'); tb.replaceChildren();
   for (const q of list) {
     const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
-    a.className = 'q'; a.textContent = q.miss || q.text;
+    a.className = 'q'; a.replaceChildren(...blankNodes(q.miss || q.text));
     if (q.tag) { const t = document.createElement('span'); t.className = 'rg'; t.textContent = ` [${q.tag}]`; a.append(t); }
     b.className = 'a'; b.textContent = q.ans; tr.append(a, b);
     const c = document.createElement('td'); c.className = 'x';
@@ -1983,7 +1987,7 @@ function showMissed(list) {
     tr.append(c); tb.append(tr);
   }
 }
-// Position the HTML answer boards over their gates
+// Answer board text layout (the boards themselves are painted in drawBoards)
 const mctx = document.createElement('canvas').getContext('2d');
 // Biggest font size (px) that fits text in a board of width w
 const textW = t => {   // width of text at 100px in the board font
@@ -2005,30 +2009,149 @@ function boardLayout(text, w, max1, max2) {
   }
   return best.fs > one.fs ? best : one;
 }
-const BOARD_W = 43, BOARD_H1 = 12, BOARD_H2 = 17;   // board size in game pixels (one line / two lines)
-function placeBoards() {
-  const bw = BOARD_W * S, qb = $('mathQ');
-  const lt = $('locTag'), bottom = lt.hidden ? 0 : Math.max(0, stage.clientHeight - lt.offsetTop + 4);
-  $('boards').style.clipPath = qb.hidden ? '' : `inset(0 0 ${bottom}px 0)`;   // boards start at the very top and run behind the question box (owner, 2026-12-20); they never cover the place tag
-  for (const gt of mth.gates) {
-    if (gt._S !== S) {                             // work out text sizes once per gate (and on resize)
-      gt._S = S;
-      const lay = [0, 2].map(L => boardLayout(gt.vals[L], bw, Math.round(BOARD_H1 * S * .6), Math.round(BOARD_H2 * S * .36)));
-      gt.bhG = lay.some(l => l.lines.length > 1) ? BOARD_H2 : BOARD_H1;
-      [0, 2].forEach((L, i) => {
-        const e = gt.els[L]; if (!e) return;
-        e.replaceChildren(...lay[i].lines.flatMap((ln, j) => j ? [document.createElement('br'), ln] : [ln]));
-        e.style.fontSize = lay[i].fs + 'px';
-      });
-    }
-    const bh = gt.bhG * S;
-    for (const L of [0, 2]) {
-      const e = gt.els[L]; if (!e) continue;
-      if (gt.broke === L || state === 'title') { e.style.display = 'none'; continue; }
-      Object.assign(e.style, {display: '', left: (OX + LANES[L]) * S - bw / 2 + 'px', top: (gt.y - gt.bhG / 2) * S + 'px',
-        width: bw + 'px', height: bh + 'px'});
-    }
+// ---------- Horizon road (owner chose test option 5 "HORIZON B+C", 2026-12-21) ----------
+// During a run the road narrows toward a horizon just under the question box, so the answers never hide behind it.
+// The game itself is unchanged: gates still move down in flat "world" units (y from -24 to the car) at the same speed.
+// Only the drawing changes: world spots are shown through a real camera view, so far things are small and slow
+// and near things big and fast, and the road lines, scenery and signs all move together.
+const HZ = {narrow: .36, sky: 5, minScale: .55};  // road width at the horizon (1 = no narrowing); sky (game units) between the question box and the horizon; sign size when it first appears
+const Y0 = -24;                                   // where gates start (world y) = the horizon
+let hzY = 60;                                     // the horizon line on screen, in game units (set by measureHorizon)
+const hzOn = () => mode === 'math' && state !== 'title';
+const zAt = p => 1 / HZ.narrow + (1 - 1 / HZ.narrow) * p;               // distance from the camera (1 at the car)
+const hzF = p => (1 / Math.max(.05, zAt(Math.max(0, p))) - HZ.narrow) / (1 - HZ.narrow);   // 0 = horizon line .. 1 = the car's row
+const hzP = f => (1 / (HZ.narrow + (1 - HZ.narrow) * f) - 1 / HZ.narrow) / (1 - 1 / HZ.narrow);   // the reverse of hzF
+const tripP = y => (y - Y0) / (py() - Y0);                             // world y -> 0 (horizon) .. 1 (the car)
+const sy = y => hzOn() ? hzY + (py() - hzY) * hzF(tripP(y)) : y;       // world y -> screen y
+const sk = y => hzOn() ? HZ.narrow + (1 - HZ.narrow) * hzF(tripP(y)) : 1;   // how big things are there (1 at the car)
+const sx = (x, y) => W / 2 + (x - W / 2) * sk(y);                      // world x -> screen x
+const yBottom = () => Y0 + hzP((H + 4 - hzY) / (py() - hzY)) * (py() - Y0);   // world y at the bottom of the screen
+// Signs start bigger than real distance would make them, then grow slowly and evenly (owner). The game's boards are
+// about twice as wide as the test page's, so .55 here starts them at about the same size on screen as the test's 75%.
+const signK = y => clamp(HZ.minScale + (1 - HZ.minScale) * tripP(y), HZ.minScale, 1);
+const signA = y => clamp(tripP(y) / .08, 0, 1);                        // quick fade-in at the horizon
+
+// The horizon sits just under the TALLEST question box (a two-line sentence with its hint), so it never moves mid-run
+function measureHorizon() {
+  const q = $('mathQ'); if (q.hidden) return;
+  const keep = [q.className, $('mty').textContent, $('mq').innerHTML, $('mlv').textContent];
+  q.classList.add('long'); q.classList.toggle('pp', pack === 'es'); q.classList.remove('new');
+  $('mty').textContent = 'FILL THE GAP';
+  $('mq').innerHTML = '<span class="pre">FILL THE GAP:</span>Mi madre <span class="blank"></span> en la cocina.<span class="hn">My mother is in the kitchen.</span>';
+  $('mlv').textContent = 'LEVEL 8  STREAK x5';
+  const bottom = (q.offsetTop + q.offsetHeight) / S;
+  [q.className, $('mty').textContent, $('mq').innerHTML, $('mlv').textContent] = keep;
+  hzY = Math.min(py() - 70, bottom + 3 + HZ.sky);
+}
+
+const PEAKS = [[0, 5], [.12, 12.5], [.24, 6.5], [.38, 15.5], [.52, 7.5], [.66, 14], [.8, 6], [.92, 11], [1, 5.5]];   // x (0-1 across), height
+function drawSky() {
+  const x0 = -OX - 2, w = W + 2 * OX + 4, sk2 = g.createLinearGradient(0, 0, 0, hzY);
+  sk2.addColorStop(0, '#8fd0ff'); sk2.addColorStop(1, '#dff3ff');
+  g.fillStyle = sk2; g.fillRect(x0, -2, w, hzY + 2.5);
+  const pt = ([x, h]) => [x0 + x * w, hzY - h];
+  g.fillStyle = '#9aa7d6'; g.beginPath(); g.moveTo(x0, hzY);
+  for (const pk of PEAKS) g.lineTo(...pt(pk));
+  g.lineTo(x0 + w, hzY); g.closePath(); g.fill();
+  g.fillStyle = '#fffdf7';                        // snow caps on the tall peaks, following each slope
+  for (let i = 1; i < PEAKS.length - 1; i++) {
+    if (PEAKS[i][1] < 10) continue;
+    const [px2, py2] = pt(PEAKS[i]), [lx, ly] = pt(PEAKS[i - 1]), [rx, ry] = pt(PEAKS[i + 1]), t = 3.4 / PEAKS[i][1];
+    g.beginPath(); g.moveTo(px2, py2); g.lineTo(px2 + (rx - px2) * t, py2 + (ry - py2) * t); g.lineTo(px2 + (lx - px2) * t, py2 + (ly - py2) * t); g.closePath(); g.fill();
   }
+}
+function drawGroundH(grassy) {
+  g.fillStyle = grassy ? ART.grass : ART.sand; g.fillRect(-OX - 2, hzY, W + 2 * OX + 4, H + 4 - hzY);
+  const so = scroll % 64, yb = yBottom(), half = (W / 2 + OX) / HZ.narrow + 96;
+  for (let y0 = Math.floor((Y0 - so) / 64) * 64 + so - 64; y0 < yb + 64; y0 += 64)
+    for (let x0 = Math.floor((W / 2 - half) / 96) * 96; x0 < W / 2 + half; x0 += 96)
+      for (const p of PATCH) {
+        const y = y0 + p.y; if (y < Y0 || y > yb + 8) continue;
+        const k = sk(y), x = sx(x0 + p.x, y); if (x < -OX - 14 || x > W + OX + 14) continue;
+        g.fillStyle = p.lite ? (grassy ? ART.grassLite : ART.sandLite) : (grassy ? ART.grassDark : ART.sandDark);
+        blob(x, sy(y), p.rx * k, p.ry * k);
+      }
+}
+function quadW(ya, yb, xa, xb) {                  // a strip of road between world rows ya..yb and world columns xa..xb
+  ya = Math.max(ya, Y0); if (yb <= ya) return;
+  const A = sy(ya), B = sy(yb), ka = sk(ya), kb = sk(yb), m = W / 2;
+  g.beginPath(); g.moveTo(m + (xa - m) * ka, A); g.lineTo(m + (xb - m) * ka, A); g.lineTo(m + (xb - m) * kb, B); g.lineTo(m + (xa - m) * kb, B); g.closePath(); g.fill();
+}
+function drawRoadH() {
+  const yb = yBottom() + 2, KERBS = [[RL - 2.3, RL - .1], [RR + .1, RR + 2.3]];
+  g.fillStyle = ART.road; quadW(Y0, yb, RL, RR);
+  // kerbs: red and white blocks painted on the road, so they move with it (toward the car). Far away they blend into one soft colour (no flicker).
+  g.fillStyle = '#f7a9a0'; for (const [a, b] of KERBS) quadW(Y0, yb, a, b);
+  const so = scroll % 8;
+  for (let y = Math.floor((Y0 - so) / 8) * 8 + so - 8; y < yb; y += 8) {
+    g.globalAlpha = clamp(hzF(tripP(y)) * 4, 0, 1);
+    for (const [a, b] of KERBS) { g.fillStyle = ART.kerbWhite; quadW(y, y + 4, a, b); g.fillStyle = ART.kerbRed; quadW(y + 4, y + 8, a, b); }
+  }
+  g.globalAlpha = 1;
+  g.fillStyle = ART.edgeYellow; quadW(Y0, yb, RL + 1, RL + 1.8);
+  g.fillStyle = ART.line; quadW(Y0, yb, RR - 1.8, RR - 1);
+  const sd = scroll % 16;                         // dashed lane lines, also painted on the road
+  for (let y = Math.floor((Y0 - sd) / 16) * 16 + sd - 16; y < yb; y += 16) {
+    g.globalAlpha = clamp(hzF(tripP(y)) * 5, 0, 1); g.fillStyle = ART.line;
+    for (const x of DIVS) quadW(y + .6, y + 7.4, x - .05, x + 1.05);
+  }
+  g.globalAlpha = 1;
+}
+function drawGateH(gt) {                          // the barrier between the two signs
+  const k = signK(gt.y), kk = sk(gt.y), y = sy(gt.y) + ((gt.bhG || BOARD_H1) / 2 + 1.6) * k;
+  g.save(); g.globalAlpha = signA(gt.y); g.translate(W / 2 - 6 * kk, y); g.scale(kk, k); drawBarrier(0, 0); g.restore();
+}
+
+// Answer signs: each one is painted ONCE at full size into its own picture, then that picture is drawn bigger or smaller
+// every frame. That way the words grow smoothly (drawing text at changing sizes snaps to whole sizes = little jumps).
+const BOARD_W = 43, BOARD_H1 = 12, BOARD_H2 = 17, PADB = 2;   // board size in game units (one line / two lines), room for the shadow
+const cssVar = (n, d) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d;
+function paintBoard(lay, bhG) {
+  const R = RES * 1.5, c = document.createElement('canvas'), w = BOARD_W * S, h = bhG * S, pad = PADB * S;
+  c.width = Math.ceil((BOARD_W + PADB * 2) * R); c.height = Math.ceil((bhG + PADB * 2) * R);
+  const x = c.getContext('2d'); x.scale(R / S, R / S); x.translate(pad, pad);   // draw in screen pixels of a full-size board
+  const box = dy => { x.beginPath(); if (x.roundRect) x.roundRect(0, dy, w, h, 16); else x.rect(0, dy, w, h); };
+  x.fillStyle = '#0003'; box(4); x.fill();
+  x.fillStyle = cssVar('--cream', '#fffdf7'); box(0); x.fill();
+  const font = cssVar('--fun', 'system-ui, sans-serif');
+  let fs = lay.fs; x.font = `700 ${fs}px ${font}`;
+  while (lay.lines.some(t => x.measureText(t).width > w - 12) && fs > 10) x.font = `700 ${--fs}px ${font}`;
+  x.fillStyle = cssVar('--dark', '#2b2d42'); x.textAlign = 'center'; x.textBaseline = 'middle';
+  const lh = fs * 1.08, n = lay.lines.length;
+  lay.lines.forEach((t, i) => x.fillText(t, w / 2, h / 2 + (i - (n - 1) / 2) * lh + 1));
+  return c;
+}
+function boardPic(gt, L) {
+  if (gt.picS !== S) {                            // work out text sizes once per gate (and again after a resize)
+    gt.picS = S; gt.pics = [];
+    const bw = BOARD_W * S;
+    gt.lay = [0, 2].map(i => boardLayout(gt.vals[i], bw, Math.round(BOARD_H1 * S * .6), Math.round(BOARD_H2 * S * .36)));
+    gt.bhG = gt.lay.some(l => l.lines.length > 1) ? BOARD_H2 : BOARD_H1;
+  }
+  return gt.pics[L] || (gt.pics[L] = paintBoard(gt.lay[L ? 1 : 0], gt.bhG));
+}
+if (document.fonts) document.fonts.ready.then(() => { for (const gt of mth.gates) gt.picS = 0; });   // repaint once the rounded font has loaded
+function drawBoards() {
+  if (state === 'over' || $('boards').style.visibility === 'hidden') return;   // hidden on pause, game over and arrivals, like before
+  const lt = $('locTag'), cut = lt.hidden ? H + 4 : (lt.offsetTop - 4) / S;   // signs that pass the car stop at the place tag (they never peek out under it)
+  g.save(); g.beginPath(); g.rect(-OX - 2, -2, W + 2 * OX + 4, cut + 2); g.clip();
+  for (const gt of mth.gates) for (const L of [0, 2]) {
+    if (gt.broke === L) continue;
+    const pic = boardPic(gt, L), k = signK(gt.y), ys = sy(gt.y), bh = gt.bhG;
+    const off = Math.max(Math.abs(sx(LANES[L], gt.y) - W / 2), BOARD_W * k / 2 + .8);   // in its lane, but never overlapping the other sign far away
+    const cx = W / 2 + (L - 1) * off;
+    g.globalAlpha = signA(gt.y);
+    g.drawImage(pic, cx - (BOARD_W / 2 + PADB) * k, ys - (bh / 2 + PADB) * k, (BOARD_W + PADB * 2) * k, (bh + PADB * 2) * k);
+  }
+  g.globalAlpha = 1; g.restore();
+}
+
+// "___" in a question becomes one plain line, so it doesn't hint how many letters the answer has (owner)
+function blankNodes(t) {
+  return String(t).split(/_{2,}/).flatMap((part, i) => {
+    if (!i) return [part];
+    const b = document.createElement('span'); b.className = 'blank'; return [b, part];
+  });
 }
 
 // ---------- Main update ----------
@@ -2119,8 +2242,8 @@ function drawDeco(d) {
   g.restore();
 }
 // The barrier in the narrow middle lane under each question
-function drawGate(gt) {
-  const y = gt.y + (gt.bhG || 12) / 2 + 1.6, x0 = 42, w = 12, h = 4.4;
+function drawBarrier(x0, y) {
+  const w = 12, h = 4.4;
   g.fillStyle = 'rgba(0,0,0,.22)'; rr(x0 + .5, y + .9, w, h, h / 2); g.fill();
   g.save(); rr(x0, y, w, h, h / 2); g.clip();
   g.fillStyle = ART.kerbWhite; g.fillRect(x0, y, w, h);
@@ -2131,7 +2254,9 @@ function drawGate(gt) {
 // The player's car: a rounded cartoon car, 9 wide and 15 long like the old one
 function drawPlayer(x) {
   const P = py(), tilt = clamp((tx - px) / 60, -.18, .18);
-  g.save(); g.translate(x, P); g.rotate(tilt); g.scale(.1875, .1875);   // drawn at 48 x 84, shrunk to 9 x 15.75
+  g.save(); g.translate(x, P); g.rotate(tilt);
+  if (hzOn()) g.transform(1, 0, (x - W / 2) * (1 - HZ.narrow) / (P - hzY), 1, 0, 0);   // lean like the lane lines, pointing at the horizon (owner)
+  g.scale(.1875, .1875);   // drawn at 48 x 84, shrunk to 9 x 15.75
   g.fillStyle = 'rgba(0,0,0,.22)'; blob(5, 9, 30, 46);                  // shadow
   g.fillStyle = ART.tyre;
   for (const [x1, y1] of [[-25, -24], [25, -24], [-25, 22], [25, 22]]) { rr(x1 - 6, y1 - 10, 12, 20, 6); g.fill(); }
@@ -2152,11 +2277,15 @@ function draw() {
   g.translate(OX, 0);
   if (shake > 0) g.translate(rnd(-1.5, 1.5), rnd(-1.5, 1.5));
   const yt = -2, yb = H + 2;
-  drawGround(yt, yb, mode === 'math' && state !== 'title' && PLACES[mth.place || 0].ground === 'grass');
-  for (const d of deco) drawDeco(d);
-  drawRoad(yt, yb);
-  if (mode === 'math' && state !== 'title') for (const gt of mth.gates) drawGate(gt);
-  if (mode === 'math') placeBoards();
+  if (hzOn()) {                                   // a run: the horizon road (signs come from far away under the question box)
+    drawSky(); drawGroundH(PLACES[mth.place || 0].ground === 'grass'); drawRoadH();
+    for (const gt of mth.gates) drawGateH(gt);
+    drawBoards();
+  } else {                                        // the menu: the flat road
+    drawGround(yt, yb, false);
+    for (const d of deco) drawDeco(d);
+    drawRoad(yt, yb);
+  }
   if (mode === 'math') placeIcons();
   drawPlayer(px);
   for (const p of parts) { g.globalAlpha = clamp(p.life * 2, 0, 1); g.fillStyle = p.col; blob(p.x, p.y, .8, .8); }
@@ -2234,7 +2363,7 @@ function startMode(m, pk = pack) {
   applyLang(); spdBtn(); dirBtn();
   $('overTitle').textContent = 'WRECKED'; $('missed').hidden = true; $('ovOver').classList.remove('ms');
   reset(); deco = []; state = 'play'; show(null);   // menu cacti don't follow you into a run
-  setupMath(); showCard('spanish');
+  setupMath(); showCard('spanish'); measureHorizon();
 }
 function toMenu() {
   commitSave(); $('qsave').hidden = true;
