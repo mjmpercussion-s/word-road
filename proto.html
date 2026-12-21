@@ -157,7 +157,7 @@ function newGate() {
 function start(st) {
   style = st; S0 = STYLES[st]; state = 'play'; lane = 1; lives = 3; score = 0; streak = 0; correct = 0; asked = 0; missed = []; parts = []; deco = [];
   nextIn = .5; gate = null; hud(); carX = laneX(1, carY());
-  $('tag').textContent = 'Test: ' + S0.name; $('tag').hidden = false;
+  $('tag').textContent = 'Test v5: ' + S0.name; $('tag').hidden = false;
   $('ovStart').classList.remove('on'); $('ovOver').classList.remove('on');
 }
 function hud() { $('score').textContent = score; $('hearts').innerHTML = '♥'.repeat(lives) + `<i>${'♥'.repeat(3 - lives)}</i>`; }
@@ -251,7 +251,7 @@ function drawWorld() {
   // kerbs: red and white blocks that move with the road. Near the horizon they blend into one soft colour (no flicker).
   const KP = .07, ph = roadPos % KP;
   g.fillStyle = '#f7a9a0'; quad(p0, pm, -1.07, -1); quad(p0, pm, 1, 1.07);
-  for (let p = p0 - KP + (KP - ph); p < pm; p += KP) {
+  for (let p = p0 - KP + ph; p < pm; p += KP) {
     const fade = horizon() ? clamp(persp(p) * 4, 0, 1) : 1;
     g.globalAlpha = fade; g.fillStyle = '#f05a5a'; quad(p, p + KP / 2, -1.07, -1); quad(p, p + KP / 2, 1, 1.07);
     g.fillStyle = '#fffdf7'; quad(p + KP / 2, p + KP, -1.07, -1); quad(p + KP / 2, p + KP, 1, 1.07);
@@ -259,7 +259,7 @@ function drawWorld() {
   g.globalAlpha = 1;
   // lane dashes, also moving with the road and fading out toward the horizon
   const DP = .11, dh = roadPos % DP;
-  for (let p = p0 - DP + (DP - dh); p < pm; p += DP) {
+  for (let p = p0 - DP + dh; p < pm; p += DP) {
     g.globalAlpha = horizon() ? clamp(persp(p) * 5, 0, .95) : .95; g.fillStyle = '#fffdf2';
     for (const c of [-1 / 3, 1 / 3]) quad(p, p + DP * .45, c - .018, c + .018);
   }
@@ -287,16 +287,30 @@ function drawGate() {
   for (const i of [0, 2]) {
     const word = gate.words[i === 0 ? 0 : 1], w2 = (roadW() / 3 - 14) * k, off = Math.max(Math.abs(laneX(i, y) - W / 2), w2 / 2 + 5 * k), x = W / 2 + (i - 1) * off - w2 / 2;   // never overlap in the middle   // signs start at MIN_SCALE size, bigger than true distance would make them
     const hit = gate.hit === i, right = gate.side === i;
-    g.fillStyle = '#00000026'; rr(x + 3, y - bh / 2 + 5, w2, bh, 16 * k); g.fill();
-    g.fillStyle = hit ? (right ? '#2fbf71' : '#ef4b4b') : '#fffdf7'; rr(x, y - bh / 2, w2, bh, 16 * k); g.fill();
-    g.fillStyle = hit ? '#fff' : '#2b2d42'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    // text grows smoothly: pick the size once at full scale, then scale the drawing (no jumps between whole font sizes)
-    let fs = 26; g.font = `700 ${fs}px Fredoka, system-ui, sans-serif`;
-    const fullW = w2 / k;
-    while (g.measureText(word).width > fullW - 12 && fs > 10) { fs--; g.font = `700 ${fs}px Fredoka, system-ui, sans-serif`; }
-    g.save(); g.translate(x + w2 / 2, y + 1); g.scale(k, k); g.fillText(word, 0, 0); g.restore();
+    const col = hit ? (right ? 'good' : 'bad') : 'plain';
+    // each sign is painted ONCE at full size into its own picture, then that picture is stretched smoothly every frame
+    // (drawing text at changing sizes made some phones snap the letters to whole sizes = little jumps)
+    const key = word + '|' + col + '|' + Math.round(roadW());
+    let pic = signCache.get(key);
+    if (!pic) { pic = makeSign(word, col, roadW() / 3 - 14); signCache.set(key, pic); }
+    g.drawImage(pic, x - PADS * k, y - bh / 2 - PADS * k, (w2 / k + PADS * 2) * k, (56 + PADS * 2) * k);
   }
   g.restore();
+}
+const signCache = new Map(), PADS = 8;
+if (document.fonts) document.fonts.ready.then(() => signCache.clear());   // repaint signs once the rounded font has loaded
+function makeSign(word, col, w) {
+  const R = Math.min(3, devicePixelRatio || 1) * 1.5, c = document.createElement('canvas'), h = 56;
+  c.width = Math.ceil((w + PADS * 2) * R); c.height = Math.ceil((h + PADS * 2) * R);
+  const x = c.getContext('2d'); x.scale(R, R); x.translate(PADS, PADS);
+  const box = (dx, dy) => { x.beginPath(); if (x.roundRect) x.roundRect(dx, dy, w, h, 16); else x.rect(dx, dy, w, h); };
+  x.fillStyle = '#00000026'; box(3, 5); x.fill();
+  x.fillStyle = col === 'good' ? '#2fbf71' : col === 'bad' ? '#ef4b4b' : '#fffdf7'; box(0, 0); x.fill();
+  x.fillStyle = col === 'plain' ? '#2b2d42' : '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  let fs = 26; x.font = `700 ${fs}px Fredoka, system-ui, sans-serif`;
+  while (x.measureText(word).width > w - 12 && fs > 10) { fs--; x.font = `700 ${fs}px Fredoka, system-ui, sans-serif`; }
+  x.fillText(word, w / 2, h / 2 + 1);
+  return c;
 }
 function drawCar() {
   const x = carX, y = carY(), tilt = (laneX(lane, y) - carX) / 300;
