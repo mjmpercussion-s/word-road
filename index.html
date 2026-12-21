@@ -2066,7 +2066,8 @@ function spawnStreet() {
     const side = Math.random() < .5 ? -1 : 1, w = 9;   // street width (world units along the road)
     streets.push({y: Y0, side, w});
     // stop sign on the corner of the side street, on the right-hand side of a car coming out of it
-    addIcon(pl2.stop, side > 0 ? RR + 5 : RL - 5, side > 0 ? Y0 - .5 : Y0 + w + 2);
+    addIcon(pl2.stop, side > 0 ? RR + 5 : RL - 5, (side > 0 ? Y0 - .5 : Y0 + w + 2) - SLANT * 5);
+    icons[icons.length - 1].turn = side;   // turned to face the side street (the cars that have to stop)
   }
   if (nextLake <= 0) {
     nextLake = rnd(70, 150);
@@ -2096,7 +2097,10 @@ function drawIcons() {
     const pic = iconPic(ic.id); if (!pic) continue;
     const k = sk(ic.y) * (hzOn() ? 1.3 : 1), x = sx(ic.x, ic.y), y = sy(ic.y);   // smaller and closer to the road far away
     g.globalAlpha = hzOn() ? clamp(tripP(ic.y) / .1, 0, 1) : 1;
-    g.drawImage(pic, x - ic.w * k / 2, y - ic.h * k, ic.w * k, ic.h * k);
+    if (ic.turn) {                                // a stop sign at a side street: turned most of the way toward that street
+      g.save(); g.translate(x, y); g.transform(.5, ic.turn * .22, 0, 1, 0, 0);
+      g.drawImage(pic, -ic.w * k / 2, -ic.h * k, ic.w * k, ic.h * k); g.restore();
+    } else g.drawImage(pic, x - ic.w * k / 2, y - ic.h * k, ic.w * k, ic.h * k);
   }
   g.globalAlpha = 1;
 }
@@ -2425,17 +2429,28 @@ function drawLakes() {                            // small lakes beside the road
   }
   g.globalAlpha = 1;
 }
+const SLANT = .35;                                // side streets head off at a slight angle, away from you (owner)
+function polyW(pts) {                             // a shape on the ground, given as world points
+  g.beginPath(); pts.forEach(([x, y], i) => { const X = sx(x, y), Y = sy(y); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); g.fill();
+}
 function drawStreets() {                          // side streets: T-junctions, the main road keeps going (it has right of way)
   for (const st of streets) {
     if (st.y + st.w < Y0) continue;
     g.globalAlpha = clamp(hzF(tripP(st.y + st.w)) * 6, 0, 1);
-    const near = st.side > 0 ? RR + .1 : RL - .1, far = st.side > 0 ? W + OX + 400 : -OX - 400, a = Math.min(near, far), b = Math.max(near, far);
-    g.fillStyle = ART.road; quadW(st.y, st.y + st.w, a, b);
+    const near = st.side > 0 ? RR + .1 : RL - .1, X = d => near + st.side * d, Yo = d => -SLANT * d;   // d = distance along the side street
+    g.fillStyle = ART.road;
+    for (let d = 0; d < 150; d += 10) {           // in short pieces, so the part past the horizon is simply left out
+      if (st.y + st.w + Yo(d + 10) < Y0) break;
+      polyW([[X(d), st.y + Yo(d)], [X(d + 10), st.y + Yo(d + 10)], [X(d + 10), st.y + st.w + Yo(d + 10)], [X(d), st.y + st.w + Yo(d)]]);
+    }
     g.fillStyle = ART.line;                         // dashed centre line
-    for (let x = near + st.side * 6; Math.abs(x - near) < 120; x += st.side * 7) quadW(st.y + st.w / 2 - .3, st.y + st.w / 2 + .3, Math.min(x, x + st.side * 3.5), Math.max(x, x + st.side * 3.5));
+    for (let d = 6; d < 110; d += 7) {
+      const yc = st.y + st.w / 2; if (yc + Yo(d + 3.5) < Y0) break;
+      polyW([[X(d), yc - .3 + Yo(d)], [X(d + 3.5), yc - .3 + Yo(d + 3.5)], [X(d + 3.5), yc + .3 + Yo(d + 3.5)], [X(d), yc + .3 + Yo(d)]]);
+    }
     // the stop line is on the side street, across the half that drives toward the main road
-    const ya = st.side > 0 ? st.y : st.y + st.w / 2, sl = st.side > 0 ? RR + 3 : RL - 3;
-    g.fillStyle = '#fffdf7'; quadW(ya, ya + st.w / 2, Math.min(sl, sl + st.side * 1.1), Math.max(sl, sl + st.side * 1.1));
+    const ya = st.side > 0 ? st.y : st.y + st.w / 2;
+    g.fillStyle = '#fffdf7'; polyW([[X(3), ya + Yo(3)], [X(4.1), ya + Yo(4.1)], [X(4.1), ya + st.w / 2 + Yo(4.1)], [X(3), ya + st.w / 2 + Yo(3)]]);
   }
   g.globalAlpha = 1;
 }
