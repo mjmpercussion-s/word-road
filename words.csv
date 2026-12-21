@@ -379,3 +379,153 @@ condor,cóndor,Animals,Medium,,Machu Picchu
 temple,templo,Places & travel,Easy,,Machu Picchu
 peak,cumbre,Nature & weather,Hard,,Machu Picchu
 path,camino,Places & travel,Easy,,Machu Picchu
+ant,hormiga,Animals,Easy,,
+parrot,loro,Animals,Easy,,
+zebra,cebra,Animals,Easy,,
+owl,búho,Animals,Medium,,
+deer,venado,Animals,Medium,,
+rooster,gallo,Animals,Medium,,
+fly,mosca,Animals,Medium,,
+hippopotamus,hipopótamo,Animals,Hard,,
+snail,caracol,Animals,Hard,,
+kangaroo,canguro,Animals,Hard,,
+twenty-one,veintiuno,Numbers,Easy,,
+twenty-two,veintidós,Numbers,Easy,,
+twenty-five,veinticinco,Numbers,Easy,,
+two hundred,doscientos,Numbers,Medium,,
+three hundred,trescientos,Numbers,Medium,,
+four hundred,cuatrocientos,Numbers,Medium,,
+sixth,sexto,Numbers,Medium,,
+seven hundred,setecientos,Numbers,Hard,,
+nine hundred,novecientos,Numbers,Hard,,
+one million,un millón,Numbers,Hard,,
+minute,minuto,Calendar & time,Easy,,
+always,siempre,Calendar & time,Easy,,
+never,nunca,Calendar & time,Easy,,
+noon,mediodía,Calendar & time,Medium,,
+weekend,fin de semana,Calendar & time,Medium,,
+early,temprano,Calendar & time,Medium,,
+vacation,vacaciones,Calendar & time,Medium,,
+midnight,medianoche,Calendar & time,Hard,,
+century,siglo,Calendar & time,Hard,,
+date,fecha,Calendar & time,Hard,,
+poor,pobre,Colours & describing,Easy,,
+sweet,dulce,Colours & describing,Easy,,
+full,lleno,Colours & describing,Easy,,
+empty,vacío,Colours & describing,Medium,,
+dry,seco,Colours & describing,Medium,,
+dark,oscuro,Colours & describing,Medium,,
+soft,suave,Colours & describing,Medium,,
+wet,mojado,Colours & describing,Hard,,
+heavy,pesado,Colours & describing,Hard,,
+golden,dorado,Colours & describing,Hard,,
+beer,cerveza,Food & drink,Easy,,
+honey,miel,Food & drink,Easy,,
+oil,aceite,Food & drink,Easy,,
+pineapple,piña,Food & drink,Medium,,
+lunch,almuerzo,Food & drink,Medium,,
+dessert,postre,Food & drink,Medium,,
+soda,refresco,Food & drink,Medium,,
+watermelon,sandía,Food & drink,Hard,,
+lettuce,lechuga,Food & drink,Hard,,
+cucumber,pepino,Food & drink,Hard,,
+face,cara,People & body,Easy,,
+family,familia,People & body,Easy,,
+people,gente,People & body,Easy,,
+hair,pelo,People & body,Medium,,
+neck,cuello,People & body,Medium,,
+cousin,primo,People & body,Medium,,
+good afternoon,buenas tardes,People & body,Medium,,
+shoulder,hombro,People & body,Hard,,
+knee,rodilla,People & body,Hard,,
+stomach,estómago,People & body,Hard,,
+boot,bota,Home & clothes,Easy,,
+lamp,lámpara,Home & clothes,Easy,,
+phone,teléfono,Home & clothes,Easy,,
+clock,reloj,Home & clothes,Medium,,
+roof,techo,Home & clothes,Medium,,
+soap,jabón,Home & clothes,Medium,,
+bottle,botella,Home & clothes,Medium,,
+belt,cinturón,Home & clothes,Hard,,
+scarf,bufanda,Home & clothes,Hard,,
+curtain,cortina,Home & clothes,Hard,,
+tower,torre,Places & travel,Easy,,
+north,norte,Places & travel,Easy,,
+south,sur,Places & travel,Easy,,
+east,este,Places & travel,Medium,,
+west,oeste,Places & travel,Medium,,
+corner,esquina,Places & travel,Medium,,
+tourist,turista,Places & travel,Medium,,
+border,frontera,Places & travel,Hard,,
+university,universidad,Places & travel,Hard,,
+embassy,embajada,Places & travel,Hard,,
+rock,roca,Nature & weather,Easy,,
+light,luz,Nature & weather,Easy,,
+ocean,océano,Nature & weather,Easy,,
+dust,polvo,Nature & weather,Medium,,
+coast,costa,Nature & weather,Medium,,
+branch,rama,Nature & weather,Medium,,
+shadow,sombra,Nature & weather,Medium,,
+fog,niebla,Nature & weather,Hard,,
+lightning,relámpago,Nature & weather,Hard,,
+sunset,atardecer,Nature & weather,Hard,,
+to come,venir,Actions (verbs),Easy,,
+to say,decir,Actions (verbs),Easy,,
+to do,hacer,Actions (verbs),Easy,,
+to wait,esperar,Actions (verbs),Medium,,
+to arrive,llegar,Actions (verbs),Medium,,
+to pay,pagar,Actions (verbs),Medium,,
+to jump,saltar,Actions (verbs),Medium,,
+to think,pensar,Actions (verbs),Hard,,
+to begin,empezar,Actions (verbs),Hard,,
+to cry,llorar,Actions (verbs),Hard,,
+ham,jamón,Food & drink,Easy,,Sevilla
+guitar,guitarra,Home & clothes,Easy,,Sevilla
+potato,patata,Food & drink,Easy,SPAIN,Sevilla
+orange tree,naranjo,Nature & weather,Medium,,Sevilla
+fan,abanico,Home & clothes,Medium,,Sevilla
+olive,aceituna,Food & drink,Medium,,Sevilla
+palace,palacio,Places & travel,Medium,,Sevilla
+tile,azulejo,Home & clothes,Hard,,Sevilla
+cathedral,catedral,Places & travel,Hard,,Sevilla
+to clap,aplaudir,Actions (verbs),Hard,,Sevilla
+coconut,coco,Food & drink,Easy,,San Juan
+rum,ron,Food & drink,Easy,,San Juan
+shell,concha,Nature & weather,Easy,,San Juan
+hurricane,huracán,Nature & weather,Medium,,San Juan
+palm tree,palmera,Nature & weather,Medium,,San Juan
+banana,guineo,Food & drink,Medium,PUERTO RICO,San Juan
+bus,guagua,Places & travel,Medium,PUERTO RICO,San Juan
+coqui frog,coquí,Animals,Hard,PUERTO RICO,San Juan
+fortress,fortaleza,Places & travel,Hard,,San Juan
+crab,cangrejo,Animals,Hard,,San Juan
+light blue,celeste,Colours & describing,Easy,,Buenos Aires
+port,puerto,Places & travel,Easy,,Buenos Aires
+theater,teatro,Places & travel,Easy,,Buenos Aires
+bus,colectivo,Places & travel,Medium,ARGENTINA,Buenos Aires
+barbecue,asado,Food & drink,Medium,,Buenos Aires
+avenue,avenida,Places & travel,Medium,,Buenos Aires
+jacket,campera,Home & clothes,Medium,ARGENTINA,Buenos Aires
+steak,bife,Food & drink,Hard,ARGENTINA,Buenos Aires
+obelisk,obelisco,Places & travel,Hard,,Buenos Aires
+subway,subte,Places & travel,Hard,ARGENTINA,Buenos Aires
+hill,cerro,Nature & weather,Easy,,Santiago
+flag,bandera,Places & travel,Easy,,Santiago
+bus,micro,Places & travel,Medium,CHILE,Santiago
+avocado,palta,Food & drink,Medium,CHILE,Santiago
+vineyard,viña,Places & travel,Medium,,Santiago
+seafood,mariscos,Food & drink,Medium,,Santiago
+earthquake,terremoto,Nature & weather,Medium,,Santiago
+mountain range,cordillera,Nature & weather,Hard,,Santiago
+cable car,teleférico,Places & travel,Hard,,Santiago
+bread roll,marraqueta,Food & drink,Hard,CHILE,Santiago
+farm,finca,Places & travel,Easy,,Salento
+mule,mula,Animals,Easy,,Salento
+balcony,balcón,Home & clothes,Easy,,Salento
+black coffee,tinto,Food & drink,Medium,COLOMBIA,Salento
+trout,trucha,Food & drink,Medium,,Salento
+colorful,colorido,Colours & describing,Medium,,Salento
+basket,canasta,Home & clothes,Medium,,Salento
+wax palm,palma de cera,Nature & weather,Hard,,Salento
+hummingbird,colibrí,Animals,Hard,,Salento
+to harvest,cosechar,Actions (verbs),Hard,,Salento
