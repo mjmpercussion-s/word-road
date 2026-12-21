@@ -97,7 +97,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #arrive{position:absolute;z-index:1;top:calc(env(safe-area-inset-top) + 64px);left:14px;right:14px;bottom:30%;pointer-events:none;overflow:hidden;opacity:0;
   border:4px solid var(--gold);box-shadow:0 0 0 4px #1b1420,6px 6px 0 6px #0008}
 #arrive[hidden]{display:none}
-#arrive.on{animation:arr 3.2s ease-in-out forwards}
+#arrive.on{animation:arr 2.2s ease-in-out forwards}   /* was 3.2 s: felt long and in the way (owner, 2026-12-21) */
 @keyframes arr{0%{opacity:0;transform:scale(.9)}14%{opacity:1;transform:scale(1)}86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
 #arrive .ascene{position:absolute;inset:0;width:100%;height:100%}
 #arrive .aroad{position:absolute;top:0;bottom:0;left:50%;background:#3b3946;border-left:3px solid #f2c230;border-right:3px solid #f2efe6}
@@ -476,6 +476,82 @@ h1{font-family:var(--fun);font-weight:700;color:var(--cream);letter-spacing:.06e
       <g transform="translate(262 150)"><g fill="#9bb86a" stroke="#6f8f45"><rect x="0" y="40" width="150" height="10"/><rect x="8" y="52" width="142" height="10"/><rect x="16" y="64" width="134" height="10"/></g>
         <g fill="#b9b2a2" stroke="#7c766a"><rect x="20" y="16" width="24" height="22"/><rect x="50" y="10" width="18" height="28"/><rect x="74" y="20" width="30" height="18"/><rect x="110" y="14" width="22" height="24"/></g></g>
       <use href="#i-alp" x="40" y="380" width="44" height="55"/><use href="#i-alp" x="96" y="410" width="44" height="55"/><use href="#i-alp" x="300" y="360" width="44" height="55"/><use href="#i-pon" x="350" y="350" width="30" height="50"/><use href="#f-pe" x="290" y="470" width="40" height="60"/>
+    </symbol>
+    <!-- Scenery batch (owner, 2026-12-21): more things per place, each one fitting where you are -->
+    <!-- México -->
+    <symbol id="i-nopal" viewBox="-14 -33 28 34"><g fill="#4f9a4a"><ellipse cx="0" cy="-9" rx="6" ry="9"/><ellipse cx="-7" cy="-19" rx="5" ry="7.5" transform="rotate(-25 -7 -19)"/><ellipse cx="7" cy="-20" rx="5" ry="7.5" transform="rotate(25 7 -20)"/><ellipse cx="1" cy="-25" rx="4" ry="5.5"/></g><g fill="#78bb6a"><ellipse cx="-1.5" cy="-10" rx="2" ry="5"/><ellipse cx="-7.5" cy="-20" rx="1.6" ry="3.6" transform="rotate(-25 -7.5 -20)"/></g><g fill="#e0457b"><ellipse cx="-10" cy="-26" rx="1.8" ry="2.4"/><ellipse cx="10" cy="-27" rx="1.8" ry="2.4"/><ellipse cx="1" cy="-30.4" rx="1.8" ry="2.2"/></g></symbol>
+    <symbol id="i-barrel" viewBox="-9 -21 18 22"><ellipse cx="0" cy="-9" rx="7" ry="9" fill="#3f8a45"/><path d="M-4-16v13M0-18v16M4-16v13" stroke="#2f6e36" stroke-width="1" fill="none"/><g fill="#f2c230"><circle cx="-2.5" cy="-17.5" r="1.8"/><circle cx="0" cy="-18.8" r="1.8"/><circle cx="2.5" cy="-17.5" r="1.8"/></g><circle cx="0" cy="-17.6" r="1" fill="#e0457b"/></symbol>
+    <symbol id="b-adobe" viewBox="-16 -20 32 21"><rect x="-14" y="-16" width="28" height="16" rx="1.5" fill="#d9a273"/><rect x="-15" y="-19" width="30" height="4" rx="1" fill="#c48a5a"/><g fill="#6b4a2a"><rect x="-12" y="-15" width="2.5" height="1.6"/><rect x="-4" y="-15" width="2.5" height="1.6"/><rect x="4" y="-15" width="2.5" height="1.6"/></g><rect x="-3" y="-9" width="6" height="9" rx="3" fill="#6b4a2a"/><rect x="-11" y="-11" width="5" height="5" fill="#3fa7c8"/><rect x="6" y="-11" width="5" height="5" fill="#3fa7c8"/><path d="M12.6-14v9" stroke="#d63b2e" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1.5 .6"/></symbol>
+    <symbol id="i-papel" viewBox="-20 -24 40 25"><path d="M-18 0v-22M18 0v-22" stroke="#8a6a4a" stroke-width="1.6"/><path d="M-18-21Q0-14 18-21" stroke="#555" stroke-width=".6" fill="none"/><path d="M-15.5-19.6h3.6v4.4l-.9-.8-.9.8-.9-.8-.9.8z" fill="#e83b8a"/><path d="M-9.5-18.6h3.6v4.4l-.9-.8-.9.8-.9-.8-.9.8z" fill="#ff9f1a"/><path d="M-3.5-18h3.6v4.4l-.9-.8-.9.8-.9-.8-.9.8z" fill="#4fbf5a"/><path d="M2.5-18h3.6v4.4l-.9-.8-.9.8-.9-.8-.9.8z" fill="#2f8fe0"/><path d="M8.5-18.8h3.6v4.4l-.9-.8-.9.8-.9-.8-.9.8z" fill="#ffd23f"/></symbol>
+    <!-- Cusco -->
+    <symbol id="i-incawall" viewBox="-16 -14 32 15"><g fill="#a8a08e" stroke="#6f685c" stroke-width=".8"><path d="M-15 0v-6h9v6z"/><path d="M-6 0v-6h8v6z"/><path d="M2 0v-6h13v6z"/><path d="M-14-6v-7h11v7z"/><path d="M-3-6v-7h7v7z"/><path d="M4-6v-6h10v6z"/></g><path d="M-1.5-6v-5.5h3l.7 5.5z" fill="#4e4940"/></symbol>
+    <symbol id="i-eucal" viewBox="-10 -45 20 46"><path d="M0 0v-30M0-18l-5-7M0-24l5-6" stroke="#d6c8aa" stroke-width="2.4" fill="none"/><g fill="#6f9c86"><ellipse cx="0" cy="-36" rx="7" ry="8"/><ellipse cx="-5" cy="-27" rx="4.5" ry="5"/><ellipse cx="5" cy="-31" rx="4.5" ry="5"/></g><ellipse cx="-2" cy="-38" rx="3" ry="3.5" fill="#86b39b"/></symbol>
+    <symbol id="i-stall" viewBox="-15 -24 30 25"><path d="M-13 0v-20M13 0v-20" stroke="#6b4a2a" stroke-width="1.6"/><path d="M-15-20h30l-2-4h-26z" fill="#e8b23a"/><rect x="-11" y="-17" width="7" height="12" fill="#d6312c"/><rect x="-11" y="-14" width="7" height="1.6" fill="#f2c230"/><rect x="-11" y="-10" width="7" height="1.6" fill="#2f8fbf"/><rect x="-3.5" y="-17" width="7" height="12" fill="#2f8f5a"/><rect x="-3.5" y="-14" width="7" height="1.6" fill="#e83b8a"/><rect x="-3.5" y="-10" width="7" height="1.6" fill="#f2c230"/><rect x="4" y="-17" width="7" height="12" fill="#e87a2a"/><rect x="4" y="-14" width="7" height="1.6" fill="#7a2f9a"/><rect x="4" y="-10" width="7" height="1.6" fill="#fff"/><rect x="-14" y="-4" width="28" height="4" fill="#8a6a4a"/></symbol>
+    <symbol id="i-cuy" viewBox="-9 -9 18 10"><ellipse cx="0" cy="-4" rx="7.5" ry="4" fill="#c48a52"/><ellipse cx="-2" cy="-4.5" rx="3.5" ry="3" fill="#f5ead6"/><circle cx="5.5" cy="-5" r="2.8" fill="#c48a52"/><circle cx="6.8" cy="-5.6" r=".7" fill="#222"/><ellipse cx="4.6" cy="-7.4" rx="1.2" ry=".9" fill="#e0a8a0"/><path d="M-4 0v-1M3 0v-1" stroke="#7a5230" stroke-width="1.4"/></symbol>
+    <!-- Aguas Calientes (cloud forest, hot springs) -->
+    <symbol id="i-fern" viewBox="-14 -31 28 32"><path d="M0 0v-20" stroke="#6b4a2a" stroke-width="2.6"/><g stroke="#3f8f45" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M0-20q-8-6-13-2"/><path d="M0-20q8-6 13-2"/><path d="M0-20q-5-8-9-9"/><path d="M0-20q5-8 9-9"/><path d="M0-20q0-6 0-9"/></g><g stroke="#5fae5a" stroke-width="1" fill="none"><path d="M-3-23l-1-2M-7-23l-1-2M3-23l1-2M7-23l1-2"/></g></symbol>
+    <symbol id="i-spring" viewBox="-15 -18 30 19"><ellipse cx="0" cy="-3" rx="14" ry="4" fill="#9a958a"/><ellipse cx="0" cy="-3.3" rx="11" ry="2.8" fill="#6fc3d8"/><g stroke="#ffffffcc" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M-5-7q-2-3 0-5t0-5"/><path d="M1-7q-2-3 0-5t0-5"/><path d="M7-7q-2-3 0-4"/></g></symbol>
+    <symbol id="i-orchid" viewBox="-8 -17 16 18"><path d="M0 0q-6-2-7-6q4 1 7 5zM0 0q6-2 7-6q-4 1-7 5z" fill="#3f8f45"/><path d="M0-1q1-8-2-13" stroke="#5a7a3a" stroke-width=".9" fill="none"/><g fill="#c86ad6"><circle cx="-2" cy="-14" r="2.2"/><circle cx="1" cy="-10" r="2.2"/></g><g fill="#f6d84a"><circle cx="-2" cy="-14" r=".7"/><circle cx="1" cy="-10" r=".7"/></g></symbol>
+    <symbol id="i-rock" viewBox="-12 -11 24 12"><path d="M-11 0q-1-7 5-10q7-2 11 2q5 4 6 8z" fill="#8f8a82"/><path d="M-9-6q4-6 10-5q5 1 7 5q-4-2-8-1q-5-1-9 1z" fill="#5f9a4a"/></symbol>
+    <!-- Machu Picchu -->
+    <symbol id="i-terrace" viewBox="-16 -14 32 15"><g fill="#8fb862"><rect x="-15" y="-4" width="30" height="4"/><rect x="-11" y="-8.5" width="24" height="4"/><rect x="-7" y="-13" width="18" height="4"/></g><g fill="#9b958a"><rect x="-15" y="-1.4" width="30" height="1.4"/><rect x="-11" y="-5.9" width="24" height="1.4"/><rect x="-7" y="-10.4" width="18" height="1.4"/></g></symbol>
+    <symbol id="i-ruin" viewBox="-14 -20 28 21"><path d="M-13 0v-12l13-7 13 7v12z" fill="#b9b2a2" stroke="#7c766a" stroke-width=".8"/><g fill="#5c5750"><path d="M-8-4v-6h4l.6 6z"/><path d="M3-4v-6h4l.6 6z"/><path d="M-1.6 0v-9h3.2l.6 9z"/></g><path d="M-13-6h26M-13-12h26" stroke="#7c766a" stroke-width=".5"/></symbol>
+    <!-- Sevilla -->
+    <symbol id="i-fountain" viewBox="-12 -16 24 17"><path d="M-11-6h22l-2 6h-18z" fill="#fbf8f0" stroke="#c9c2b2" stroke-width=".7"/><g fill="#2f6fae"><rect x="-8" y="-4.5" width="2.4" height="2.4"/><rect x="-3.5" y="-4.5" width="2.4" height="2.4"/><rect x="1" y="-4.5" width="2.4" height="2.4"/><rect x="5.5" y="-4.5" width="2.4" height="2.4"/></g><rect x="-1.2" y="-12" width="2.4" height="6" fill="#fbf8f0" stroke="#c9c2b2" stroke-width=".6"/><path d="M0-12q-5-3-8 5M0-12q5-3 8 5" stroke="#7fc8ea" stroke-width="1.2" fill="none"/><circle cx="0" cy="-13" r="1.6" fill="#7fc8ea"/></symbol>
+    <symbol id="i-pots" viewBox="-15 -16 30 17"><rect x="-14" y="-14" width="28" height="14" fill="#fbf8f0" stroke="#d9d2c2" stroke-width=".7"/><rect x="-14" y="-15.5" width="28" height="2" fill="#c2603a"/><g fill="#2f6fae"><path d="M-11-10h4l-.6 3h-2.8z"/><path d="M-2-10h4l-.6 3h-2.8z"/><path d="M7-10h4l-.6 3h-2.8z"/></g><g fill="#e0353a"><circle cx="-9" cy="-11" r="1.6"/><circle cx="0" cy="-11" r="1.6"/><circle cx="9" cy="-11" r="1.6"/></g><g fill="#3f8a45"><circle cx="-10.4" cy="-10.6" r=".9"/><circle cx="1.4" cy="-10.6" r=".9"/><circle cx="7.6" cy="-10.6" r=".9"/></g><rect x="-3" y="-6" width="6" height="6" rx="3" fill="#8a5a3a"/></symbol>
+    <symbol id="i-cypress" viewBox="-5 -36 10 37"><path d="M0-35q5 10 4 26q-1 7-4 9q-3-2-4-9q-1-16 4-26z" fill="#2f6e3a"/><path d="M0-30q2 8 1.5 20" stroke="#3f8a45" stroke-width="1.2" fill="none"/></symbol>
+    <!-- San Juan, Puerto Rico -->
+    <symbol id="i-coqui" viewBox="-8 -9 16 10"><path d="M-7 0q7-6 14 0q-7 3-14 0z" fill="#3f9a4a"/><ellipse cx="0" cy="-4" rx="3.6" ry="2.6" fill="#9a7a4a"/><circle cx="2.6" cy="-5.6" r="1.8" fill="#9a7a4a"/><circle cx="3.4" cy="-6.4" r=".7" fill="#222"/><path d="M-3-2.5l-2 2M2-2.5l1.6 2" stroke="#9a7a4a" stroke-width="1.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-garita" viewBox="-9 -26 18 27"><rect x="-9" y="-5" width="18" height="5" fill="#c9b48a"/><rect x="-6" y="-19" width="12" height="14" fill="#e6d5b0" stroke="#9b8a6a" stroke-width=".7"/><path d="M-7-19a7 7 0 0 1 14 0z" fill="#e6d5b0" stroke="#9b8a6a" stroke-width=".7"/><rect x="-1.4" y="-15" width="2.8" height="6" rx="1.4" fill="#5a4a3a"/></symbol>
+    <symbol id="i-house" viewBox="-12 -19 24 20"><rect x="-11" y="-15" width="22" height="15" fill="#7fd1c4" stroke="#1b1a22" stroke-width=".6"/><rect x="-12" y="-18" width="24" height="3.5" fill="#f48fb1" stroke="#1b1a22" stroke-width=".6"/><rect x="-3" y="-9" width="6" height="9" fill="#6b4a2a"/><g fill="#fff8ec"><rect x="-9" y="-12" width="4" height="5"/><rect x="5" y="-12" width="4" height="5"/></g><path d="M-10-7h6M4-7h6" stroke="#1b1a22" stroke-width=".7"/></symbol>
+    <symbol id="i-umbrella" viewBox="-10 -16 20 17"><path d="M0 0v-12" stroke="#ccc" stroke-width="1.2"/><path d="M-9-11q9-9 18 0z" fill="#ef5350"/><path d="M-3-11q3-7.6 6 0z" fill="#fff8ec"/><path d="M-9 0h7l-1-2h-5z" fill="#4dd0c4"/></symbol>
+    <!-- Buenos Aires, Argentina -->
+    <symbol id="i-jacaranda" viewBox="-15 -31 30 32"><path d="M0 0v-14M0-10l-5-5M0-12l4-5" stroke="#6b4a2a" stroke-width="2.4" fill="none"/><g fill="#9b7fd6"><circle cx="0" cy="-21" r="9"/><circle cx="-8" cy="-17" r="6"/><circle cx="8" cy="-18" r="6"/></g><g fill="#b9a2ea"><circle cx="-3" cy="-24" r="4"/><circle cx="5" cy="-21" r="3"/></g></symbol>
+    <symbol id="i-boca" viewBox="-13 -23 26 24"><rect x="-12" y="-16" width="12" height="16" fill="#e8402a"/><rect x="0" y="-16" width="12" height="16" fill="#2f8fd6"/><path d="M-12-16l12-6 12 6z" fill="#f2c230"/><path d="M-10-16v16M-8-16v16M-6-16v16M-4-16v16M-2-16v16M2-16v16M4-16v16M6-16v16M8-16v16M10-16v16" stroke="#00000022" stroke-width=".6"/><rect x="-8" y="-11" width="4" height="5" fill="#3fbf6a"/><rect x="4" y="-9" width="4" height="9" fill="#f2c230"/></symbol>
+    <symbol id="i-cow" viewBox="-12 -13 24 14"><rect x="-9" y="-10" width="15" height="7" rx="3" fill="#fff"/><g fill="#2b2d42"><circle cx="-5" cy="-8" r="2"/><circle cx="2" cy="-6" r="1.8"/></g><rect x="5" y="-12" width="6" height="5" rx="2" fill="#fff"/><rect x="9" y="-10" width="2.4" height="2.4" rx="1" fill="#f2a0a0"/><circle cx="7.6" cy="-10.6" r=".6" fill="#222"/><path d="M-7-3v3M-4-3v3M2-3v3M5-3v3" stroke="#e8e2d2" stroke-width="1.5"/></symbol>
+    <symbol id="i-obelisco" viewBox="-5 -40 10 41"><path d="M-3 0l1.2-36L0-39l1.8 3L3 0z" fill="#f4f1ea" stroke="#bdb6a6" stroke-width=".6"/><rect x="-.6" y="-30" width="1.2" height="1.6" fill="#7a7468"/></symbol>
+    <!-- Santiago, Chile -->
+    <symbol id="i-araucaria" viewBox="-14 -40 28 41"><path d="M0 0v-36" stroke="#7a5a3a" stroke-width="2.4"/><g fill="#2f6e3a"><path d="M-12-26q12-6 24 0q-12 2-24 0z"/><path d="M-10-31q10-5 20 0q-10 2-20 0z"/><path d="M-7-36q7-4 14 0q-7 1.6-14 0z"/></g><path d="M-12-26q0 3 1 4M12-26q0 3-1 4M-10-31q0 2.6 1 3.6M10-31q0 2.6-1 3.6" stroke="#2f6e3a" stroke-width="1.4" fill="none"/></symbol>
+    <symbol id="i-vine" viewBox="-15 -14 30 15"><path d="M-14 0v-12M0 0v-12M14 0v-12" stroke="#8a6a4a" stroke-width="1.4"/><path d="M-14-10h28" stroke="#888" stroke-width=".5"/><g fill="#5f9a3a"><ellipse cx="-9" cy="-9" rx="5" ry="3"/><ellipse cx="-2" cy="-9.5" rx="5" ry="3"/><ellipse cx="6" cy="-9" rx="5" ry="3"/><ellipse cx="11" cy="-9.5" rx="3.6" ry="3"/></g><g fill="#6a2f7a"><circle cx="-7" cy="-6" r="1.4"/><circle cx="0" cy="-6.5" r="1.4"/><circle cx="7" cy="-6" r="1.4"/></g></symbol>
+    <symbol id="i-copihue" viewBox="-8 -16 16 17"><path d="M0 0v-15" stroke="#8a6a4a" stroke-width="1.2"/><path d="M0-14q-5 3-2 7q4 2 2 6" stroke="#3f8a45" stroke-width="1.2" fill="none"/><g fill="#3f8a45"><ellipse cx="-3" cy="-10" rx="2" ry="1.2"/><ellipse cx="3" cy="-6" rx="2" ry="1.2"/></g><g fill="#d6232e"><path d="M-5-8l1.6 5h-3.2z"/><path d="M4-11l1.6 5h-3.2z"/><path d="M2-5l1.6 4.6h-3.2z"/></g></symbol>
+    <!-- Salento, Colombia (coffee region) -->
+    <symbol id="i-waxpalm" viewBox="-10 -60 20 61"><path d="M0 0q-1-30 0-52" stroke="#d8d2c2" stroke-width="2.2" fill="none"/><g fill="#3f8a45"><path d="M0-52q-8-1-10 4q5-4 10-2z"/><path d="M0-52q8-1 10 4q-5-4-10-2z"/><path d="M0-52q-5-5-9-4q5 0 9 5z"/><path d="M0-52q5-5 9-4q-5 0-9 5z"/><path d="M0-52q0-6 1-8q0 4-1 8z"/></g><path d="M-1.6-20h3.2M-1.6-32h3.2" stroke="#b8b2a2" stroke-width=".6"/></symbol>
+    <symbol id="i-coffee" viewBox="-10 -16 20 17"><ellipse cx="0" cy="-8" rx="9" ry="7.5" fill="#2f7a3a"/><g fill="#3f9a4a"><ellipse cx="-3" cy="-10" rx="4" ry="3"/><ellipse cx="4" cy="-7" rx="3.5" ry="2.6"/></g><g fill="#d6232e"><circle cx="-5" cy="-5" r="1.2"/><circle cx="-3.6" cy="-4" r="1.2"/><circle cx="3" cy="-11" r="1.2"/><circle cx="5" cy="-4" r="1.2"/><circle cx="1" cy="-13" r="1.2"/></g></symbol>
+    <symbol id="i-jeep" viewBox="-14 -14 28 15"><rect x="-12" y="-9" width="24" height="6" rx="1.5" fill="#2f8fd6"/><path d="M-3-9v-4h8l2 4z" fill="#bfe3ff" stroke="#2f8fd6" stroke-width="1.2"/><rect x="-11" y="-11.4" width="7" height="2.6" rx=".8" fill="#f2c230"/><g fill="#2b2d42"><circle cx="-7" cy="-2.6" r="2.6"/><circle cx="7" cy="-2.6" r="2.6"/></g><g fill="#999"><circle cx="-7" cy="-2.6" r="1"/><circle cx="7" cy="-2.6" r="1"/></g></symbol>
+    <symbol id="i-balcony" viewBox="-12 -24 24 25"><rect x="-11" y="-20" width="22" height="20" fill="#fbf8f0" stroke="#d9d2c2" stroke-width=".6"/><path d="M-12-20h24l-2-3h-20z" fill="#b8573a"/><rect x="-3" y="-8" width="6" height="8" fill="#e8402a"/><rect x="-10" y="-14" width="20" height="2" fill="#2f8f5a"/><path d="M-9-12v-1M-5-12v-1M-1-12v-1M3-12v-1M7-12v-1" stroke="#2f8f5a"/><g fill="#2f8fd6"><rect x="-8" y="-19" width="5" height="5"/><rect x="3" y="-19" width="5" height="5"/></g><g fill="#e83b8a"><circle cx="-6" cy="-14.5" r="1.1"/><circle cx="5" cy="-14.5" r="1.1"/><circle cx="0" cy="-14.5" r="1.1"/></g></symbol>
+    <!-- Buildings you'd see in each place -->
+    <symbol id="b-mission" viewBox="-16 -30 32 31"><rect x="-14" y="-14" width="20" height="14" fill="#f2d27a" stroke="#c9a24a" stroke-width=".6"/><path d="M-15-14q11-8 22 0z" fill="#f2d27a" stroke="#c9a24a" stroke-width=".6"/><rect x="6" y="-24" width="8" height="24" fill="#f2d27a" stroke="#c9a24a" stroke-width=".6"/><path d="M5-24l5-5 5 5z" fill="#e0b85a"/><rect x="8.5" y="-21" width="3" height="4" rx="1.5" fill="#6b4a2a"/><circle cx="10" cy="-19.6" r=".9" fill="#d4a520"/><rect x="-7" y="-8" width="6" height="8" rx="3" fill="#6b4a2a"/><path d="M-4-22v-6M-6-26h4" stroke="#8a6a4a" stroke-width=".9"/></symbol>
+    <symbol id="b-church" viewBox="-17 -32 34 33"><rect x="-10" y="-16" width="20" height="16" fill="#c9b48a" stroke="#8f7a52" stroke-width=".6"/><rect x="-16" y="-26" width="7" height="26" fill="#c9b48a" stroke="#8f7a52" stroke-width=".6"/><rect x="9" y="-26" width="7" height="26" fill="#c9b48a" stroke="#8f7a52" stroke-width=".6"/><path d="M-16.5-26a4 4 0 0 1 8 0zM8.5-26a4 4 0 0 1 8 0z" fill="#a8946a"/><path d="M-12.5-31v-1.6M12.5-31v-1.6" stroke="#8f7a52"/><g fill="#5a4a3a"><rect x="-14" y="-22" width="3" height="4" rx="1.5"/><rect x="11" y="-22" width="3" height="4" rx="1.5"/><rect x="-3" y="-9" width="6" height="9" rx="3"/></g><path d="M-10-16l10-5 10 5" fill="#b85a3a"/></symbol>
+    <symbol id="b-hostel" viewBox="-12 -27 24 28"><rect x="-10" y="-24" width="20" height="24" fill="#f2a65a" stroke="#1b1a22" stroke-width=".5"/><path d="M-12-24h24l-3-3h-18z" fill="#8a9aa8"/><g fill="#bfe3ff"><rect x="-7" y="-20" width="4" height="4"/><rect x="3" y="-20" width="4" height="4"/><rect x="-7" y="-12" width="4" height="4"/><rect x="3" y="-12" width="4" height="4"/></g><rect x="-2" y="-6" width="4" height="6" fill="#6b4a2a"/><path d="M-10-14h20" stroke="#e8402a" stroke-width="1.4"/></symbol>
+    <symbol id="b-hut" viewBox="-12 -21 24 22"><rect x="-9" y="-9" width="18" height="9" fill="#b9b2a2" stroke="#7c766a" stroke-width=".6"/><path d="M-11-8l11-12 11 12z" fill="#c9a24a"/><path d="M-8-9l8-8M-4-9l6-6M0-9l4-4" stroke="#a8832f" stroke-width=".6"/><path d="M-2 0v-5h4l.5 5z" fill="#5c5750"/></symbol>
+    <symbol id="b-andalus" viewBox="-14 -23 28 24"><rect x="-12" y="-18" width="24" height="18" fill="#fbf8f0" stroke="#d9d2c2" stroke-width=".6"/><path d="M-13-18h26l-3-4h-20z" fill="#d9774a"/><path d="M-13-18h26" stroke="#b8573a"/><rect x="-9" y="-15" width="5" height="6" fill="#2f6fae"/><path d="M-10-9h7" stroke="#1b1a22" stroke-width=".8"/><path d="M-10-9v-1.6M-8-9v-1.6M-6-9v-1.6M-4-9v-1.6" stroke="#1b1a22" stroke-width=".5"/><rect x="3" y="-9" width="6" height="9" rx="3" fill="#8a5a3a"/><rect x="-11" y="-3" width="6" height="3" fill="#f2c230"/><g fill="#e0353a"><circle cx="-6" cy="-10.4" r="1"/><circle cx="7" cy="-16" r="1"/></g></symbol>
+    <symbol id="b-cafe" viewBox="-13 -25 26 26"><rect x="-12" y="-24" width="24" height="24" fill="#d8c8a8" stroke="#9b8a6a" stroke-width=".6"/><rect x="-12" y="-25" width="24" height="2" fill="#b9a68a"/><g fill="#5a4a3a"><rect x="-9" y="-20" width="4" height="6"/><rect x="-2" y="-20" width="4" height="6"/><rect x="5" y="-20" width="4" height="6"/></g><path d="M-13-10h26l-2 3h-22z" fill="#2f8f5a"/><path d="M-11-7h22" stroke="#fff" stroke-width=".6" stroke-dasharray="2 2"/><rect x="-10" y="-6" width="20" height="6" fill="#3a3040"/><g fill="#f2c230"><circle cx="-6" cy="-1" r="1.6"/><circle cx="6" cy="-1" r="1.6"/></g></symbol>
+    <symbol id="b-chile" viewBox="-15 -15 30 16"><rect x="-14" y="-10" width="28" height="10" fill="#efe2c2" stroke="#9b8a6a" stroke-width=".6"/><path d="M-15-10h30l-3-4h-24z" fill="#c25a3a"/><path d="M-12-10v10M-4-10v10M4-10v10M12-10v10" stroke="#7a5a3a" stroke-width=".9"/><g fill="#5a3a1a"><rect x="-9" y="-7" width="3" height="7"/><rect x="0" y="-7" width="3" height="7"/></g><rect x="6" y="-7" width="4" height="3" fill="#2f6fae"/></symbol>
+    <symbol id="b-finca" viewBox="-14 -20 28 21"><rect x="-12" y="-13" width="24" height="13" fill="#fbf8f0" stroke="#d9d2c2" stroke-width=".6"/><path d="M-14-13h28l-4-6h-20z" fill="#b8573a"/><rect x="-12" y="-6" width="24" height="1.4" fill="#e8402a"/><g fill="#2f8f5a"><rect x="-9" y="-11" width="4" height="4"/><rect x="5" y="-11" width="4" height="4"/></g><rect x="-2" y="-8" width="4" height="8" fill="#2f8fd6"/><path d="M-12-4h24" stroke="#2f8f5a" stroke-width=".8"/></symbol>
+    <!-- Arrival scenes for the 3 new places -->
+    <symbol id="s-AR" viewBox="0 0 412 640">
+      <use href="#i-obelisco" x="50" y="40" width="50" height="200"/>
+      <g transform="translate(6 250)"><use href="#i-boca" x="0" y="0" width="56" height="52"/><use href="#i-boca" x="52" y="-8" width="56" height="60"/><use href="#i-boca" x="104" y="4" width="50" height="48"/></g>
+      <use href="#i-jacaranda" x="6" y="360" width="76" height="80"/><use href="#i-jacaranda" x="84" y="400" width="76" height="80"/><use href="#i-jacaranda" x="30" y="490" width="66" height="70"/>
+      <rect x="250" y="160" width="162" height="220" fill="#a8cf6a" opacity=".5"/>
+      <use href="#i-cow" x="262" y="200" width="66" height="38"/><use href="#i-cow" x="330" y="240" width="66" height="38"/><use href="#i-cow" x="280" y="290" width="66" height="38"/>
+      <use href="#i-jacaranda" x="320" y="320" width="70" height="74"/><use href="#i-pare" x="252" y="420" width="34" height="62"/><use href="#f-ar" x="320" y="440" width="40" height="60"/>
+    </symbol>
+    <symbol id="s-CL" viewBox="0 0 412 640">
+      <path d="M0 200L40 90L70 140L110 60L150 200Z" fill="#8f9cc8"/><path d="M40 90L52 122L40 114L30 118ZM110 60L124 96L110 88L98 92Z" fill="#fffdf7"/>
+      <path d="M262 200L300 110L330 150L370 70L412 200Z" fill="#8f9cc8"/><path d="M300 110L312 138L300 132L290 136ZM370 70L384 104L370 96L358 100Z" fill="#fffdf7"/>
+      <g transform="translate(70 150)"><path d="M0 70l6-70 6 0 6 70z" fill="#6f86a8"/><path d="M6 0l3-8 3 8z" fill="#6f86a8"/></g>
+      <use href="#i-araucaria" x="10" y="240" width="64" height="94"/><use href="#i-araucaria" x="86" y="280" width="64" height="94"/><use href="#i-copihue" x="40" y="400" width="40" height="42"/><use href="#i-copihue" x="100" y="420" width="40" height="42"/>
+      <g><use href="#i-vine" x="262" y="240" width="140" height="70"/><use href="#i-vine" x="262" y="300" width="140" height="70"/><use href="#i-vine" x="262" y="360" width="140" height="70"/></g>
+      <use href="#i-pare" x="252" y="450" width="34" height="62"/><use href="#f-cl" x="320" y="460" width="40" height="60"/>
+    </symbol>
+    <symbol id="s-CO" viewBox="0 0 412 640">
+      <path d="M0 260Q40 200 90 240T150 230V640H0Z" fill="#6fa86a" opacity=".6"/>
+      <use href="#i-waxpalm" x="10" y="40" width="50" height="220"/><use href="#i-waxpalm" x="60" y="90" width="44" height="190"/><use href="#i-waxpalm" x="104" y="60" width="44" height="200"/>
+      <use href="#i-coffee" x="10" y="330" width="56" height="48"/><use href="#i-coffee" x="70" y="350" width="56" height="48"/><use href="#i-coffee" x="30" y="400" width="56" height="48"/><use href="#i-coffee" x="92" y="420" width="56" height="48"/>
+      <g transform="translate(262 170)"><use href="#i-balcony" x="0" y="0" width="70" height="72"/><use href="#i-balcony" x="74" y="-6" width="70" height="78"/></g>
+      <use href="#i-jeep" x="270" y="290" width="110" height="60"/><use href="#i-waxpalm" x="350" y="300" width="40" height="160"/>
+      <use href="#i-orchid" x="270" y="380" width="40" height="44"/><use href="#i-pare" x="252" y="440" width="34" height="62"/><use href="#f-co" x="320" y="460" width="40" height="60"/>
     </symbol>
   </defs></svg>
 <div id="stage" class="onmenu">
@@ -1150,6 +1226,156 @@ condor,cóndor,Animals,Medium,,Machu Picchu
 temple,templo,Places & travel,Easy,,Machu Picchu
 peak,cumbre,Nature & weather,Hard,,Machu Picchu
 path,camino,Places & travel,Easy,,Machu Picchu
+ant,hormiga,Animals,Easy,,
+parrot,loro,Animals,Easy,,
+zebra,cebra,Animals,Easy,,
+owl,búho,Animals,Medium,,
+deer,venado,Animals,Medium,,
+rooster,gallo,Animals,Medium,,
+fly,mosca,Animals,Medium,,
+hippopotamus,hipopótamo,Animals,Hard,,
+snail,caracol,Animals,Hard,,
+kangaroo,canguro,Animals,Hard,,
+twenty-one,veintiuno,Numbers,Easy,,
+twenty-two,veintidós,Numbers,Easy,,
+twenty-five,veinticinco,Numbers,Easy,,
+two hundred,doscientos,Numbers,Medium,,
+three hundred,trescientos,Numbers,Medium,,
+four hundred,cuatrocientos,Numbers,Medium,,
+sixth,sexto,Numbers,Medium,,
+seven hundred,setecientos,Numbers,Hard,,
+nine hundred,novecientos,Numbers,Hard,,
+one million,un millón,Numbers,Hard,,
+minute,minuto,Calendar & time,Easy,,
+always,siempre,Calendar & time,Easy,,
+never,nunca,Calendar & time,Easy,,
+noon,mediodía,Calendar & time,Medium,,
+weekend,fin de semana,Calendar & time,Medium,,
+early,temprano,Calendar & time,Medium,,
+vacation,vacaciones,Calendar & time,Medium,,
+midnight,medianoche,Calendar & time,Hard,,
+century,siglo,Calendar & time,Hard,,
+date,fecha,Calendar & time,Hard,,
+poor,pobre,Colours & describing,Easy,,
+sweet,dulce,Colours & describing,Easy,,
+full,lleno,Colours & describing,Easy,,
+empty,vacío,Colours & describing,Medium,,
+dry,seco,Colours & describing,Medium,,
+dark,oscuro,Colours & describing,Medium,,
+soft,suave,Colours & describing,Medium,,
+wet,mojado,Colours & describing,Hard,,
+heavy,pesado,Colours & describing,Hard,,
+golden,dorado,Colours & describing,Hard,,
+beer,cerveza,Food & drink,Easy,,
+honey,miel,Food & drink,Easy,,
+oil,aceite,Food & drink,Easy,,
+pineapple,piña,Food & drink,Medium,,
+lunch,almuerzo,Food & drink,Medium,,
+dessert,postre,Food & drink,Medium,,
+soda,refresco,Food & drink,Medium,,
+watermelon,sandía,Food & drink,Hard,,
+lettuce,lechuga,Food & drink,Hard,,
+cucumber,pepino,Food & drink,Hard,,
+face,cara,People & body,Easy,,
+family,familia,People & body,Easy,,
+people,gente,People & body,Easy,,
+hair,pelo,People & body,Medium,,
+neck,cuello,People & body,Medium,,
+cousin,primo,People & body,Medium,,
+good afternoon,buenas tardes,People & body,Medium,,
+shoulder,hombro,People & body,Hard,,
+knee,rodilla,People & body,Hard,,
+stomach,estómago,People & body,Hard,,
+boot,bota,Home & clothes,Easy,,
+lamp,lámpara,Home & clothes,Easy,,
+phone,teléfono,Home & clothes,Easy,,
+clock,reloj,Home & clothes,Medium,,
+roof,techo,Home & clothes,Medium,,
+soap,jabón,Home & clothes,Medium,,
+bottle,botella,Home & clothes,Medium,,
+belt,cinturón,Home & clothes,Hard,,
+scarf,bufanda,Home & clothes,Hard,,
+curtain,cortina,Home & clothes,Hard,,
+tower,torre,Places & travel,Easy,,
+north,norte,Places & travel,Easy,,
+south,sur,Places & travel,Easy,,
+east,este,Places & travel,Medium,,
+west,oeste,Places & travel,Medium,,
+corner,esquina,Places & travel,Medium,,
+tourist,turista,Places & travel,Medium,,
+border,frontera,Places & travel,Hard,,
+university,universidad,Places & travel,Hard,,
+embassy,embajada,Places & travel,Hard,,
+rock,roca,Nature & weather,Easy,,
+light,luz,Nature & weather,Easy,,
+ocean,océano,Nature & weather,Easy,,
+dust,polvo,Nature & weather,Medium,,
+coast,costa,Nature & weather,Medium,,
+branch,rama,Nature & weather,Medium,,
+shadow,sombra,Nature & weather,Medium,,
+fog,niebla,Nature & weather,Hard,,
+lightning,relámpago,Nature & weather,Hard,,
+sunset,atardecer,Nature & weather,Hard,,
+to come,venir,Actions (verbs),Easy,,
+to say,decir,Actions (verbs),Easy,,
+to do,hacer,Actions (verbs),Easy,,
+to wait,esperar,Actions (verbs),Medium,,
+to arrive,llegar,Actions (verbs),Medium,,
+to pay,pagar,Actions (verbs),Medium,,
+to jump,saltar,Actions (verbs),Medium,,
+to think,pensar,Actions (verbs),Hard,,
+to begin,empezar,Actions (verbs),Hard,,
+to cry,llorar,Actions (verbs),Hard,,
+ham,jamón,Food & drink,Easy,,Sevilla
+guitar,guitarra,Home & clothes,Easy,,Sevilla
+potato,patata,Food & drink,Easy,SPAIN,Sevilla
+orange tree,naranjo,Nature & weather,Medium,,Sevilla
+fan,abanico,Home & clothes,Medium,,Sevilla
+olive,aceituna,Food & drink,Medium,,Sevilla
+palace,palacio,Places & travel,Medium,,Sevilla
+tile,azulejo,Home & clothes,Hard,,Sevilla
+cathedral,catedral,Places & travel,Hard,,Sevilla
+to clap,aplaudir,Actions (verbs),Hard,,Sevilla
+coconut,coco,Food & drink,Easy,,San Juan
+rum,ron,Food & drink,Easy,,San Juan
+shell,concha,Nature & weather,Easy,,San Juan
+hurricane,huracán,Nature & weather,Medium,,San Juan
+palm tree,palmera,Nature & weather,Medium,,San Juan
+banana,guineo,Food & drink,Medium,PUERTO RICO,San Juan
+bus,guagua,Places & travel,Medium,PUERTO RICO,San Juan
+coqui frog,coquí,Animals,Hard,PUERTO RICO,San Juan
+fortress,fortaleza,Places & travel,Hard,,San Juan
+crab,cangrejo,Animals,Hard,,San Juan
+light blue,celeste,Colours & describing,Easy,,Buenos Aires
+port,puerto,Places & travel,Easy,,Buenos Aires
+theater,teatro,Places & travel,Easy,,Buenos Aires
+bus,colectivo,Places & travel,Medium,ARGENTINA,Buenos Aires
+barbecue,asado,Food & drink,Medium,,Buenos Aires
+avenue,avenida,Places & travel,Medium,,Buenos Aires
+jacket,campera,Home & clothes,Medium,ARGENTINA,Buenos Aires
+steak,bife,Food & drink,Hard,ARGENTINA,Buenos Aires
+obelisk,obelisco,Places & travel,Hard,,Buenos Aires
+subway,subte,Places & travel,Hard,ARGENTINA,Buenos Aires
+hill,cerro,Nature & weather,Easy,,Santiago
+flag,bandera,Places & travel,Easy,,Santiago
+bus,micro,Places & travel,Medium,CHILE,Santiago
+avocado,palta,Food & drink,Medium,CHILE,Santiago
+vineyard,viña,Places & travel,Medium,,Santiago
+seafood,mariscos,Food & drink,Medium,,Santiago
+earthquake,terremoto,Nature & weather,Medium,,Santiago
+mountain range,cordillera,Nature & weather,Hard,,Santiago
+cable car,teleférico,Places & travel,Hard,,Santiago
+bread roll,marraqueta,Food & drink,Hard,CHILE,Santiago
+farm,finca,Places & travel,Easy,,Salento
+mule,mula,Animals,Easy,,Salento
+balcony,balcón,Home & clothes,Easy,,Salento
+black coffee,tinto,Food & drink,Medium,COLOMBIA,Salento
+trout,trucha,Food & drink,Medium,,Salento
+colorful,colorido,Colours & describing,Medium,,Salento
+basket,canasta,Home & clothes,Medium,,Salento
+wax palm,palma de cera,Nature & weather,Hard,,Salento
+hummingbird,colibrí,Animals,Hard,,Salento
+to harvest,cosechar,Actions (verbs),Hard,,Salento
 `;
 const VERBS_BACKUP = `spanish,english,english_he,english_past,difficulty,pres_yo,pres_tu,pres_el,pres_nos,pres_ellos,pret_yo,pret_tu,pret_el,pret_nos,pret_ellos,imp_yo,imp_tu,imp_el,imp_nos,imp_ellos,fut_yo,fut_tu,fut_el,fut_nos,fut_ellos
 hablar,speak,speaks,spoke,Easy,hablo,hablas,habla,hablamos,hablan,hablé,hablaste,habló,hablamos,hablaron,hablaba,hablabas,hablaba,hablábamos,hablaban,hablaré,hablarás,hablará,hablaremos,hablarán
@@ -1368,27 +1594,31 @@ function catOf(s) {
 // false = any word from the same category. (Owner may change this after testing.)
 const PAIR_BY_GROUP = true;
 const PAIR_GROUPS = {
-  colours: 'red|blue|green|black|white|yellow|orange|pink|purple|brown|gray',
+  colours: 'red|blue|green|black|white|yellow|orange|pink|purple|brown|gray|light blue',
   days: 'monday|tuesday|wednesday|thursday|friday|saturday|sunday',
   months: 'january|february|march|april|may|june|july|august|september|october|november|december',
   seasons: 'spring|summer|autumn|winter',
   holidays: "christmas|christmas eve|easter|new year's day|day of the dead|birthday",
-  ordinals: 'first|second|third|fourth|fifth',
-  greetings: 'hello|goodbye|yes|please|thank you|good morning|good night',
-  family: 'mother|father|boy|girl|man|woman|brother|sister|son|daughter|grandmother|grandfather|uncle|aunt|baby|friend',
-  body: 'hand|foot|head|eye|mouth|nose|heart|arm|leg|ear|tooth|finger',
-  clothes: 'shirt|shoe|hat|dress|pants|skirt|jacket|sock|glove',
+  ordinals: 'first|second|third|fourth|fifth|sixth',
+  greetings: 'hello|goodbye|yes|please|thank you|good morning|good night|good afternoon',
+  family: 'mother|father|boy|girl|man|woman|brother|sister|son|daughter|grandmother|grandfather|uncle|aunt|baby|friend|cousin',
+  body: 'hand|foot|head|eye|mouth|nose|heart|arm|leg|ear|tooth|finger|face|hair|neck|shoulder|knee|stomach',
+  clothes: 'shirt|shoe|hat|dress|pants|skirt|jacket|sock|glove|boot|belt|scarf',
   kitchenware: 'cup|glass|plate|spoon|fork|knife',
   rooms: 'kitchen|bathroom|bedroom|garden',
-  drinks: 'water|milk|coffee|tea|juice|wine',
-  fruitveg: 'apple|lemon|grape|pear|strawberry|potato|tomato|carrot|onion|corn|garlic|avocado|bean|chili pepper',
-  weather: 'rain|snow|wind|cloud|storm|thunder',
-  transport: 'train|car|plane|boat|bus|bicycle|motorcycle'};
+  drinks: 'water|milk|coffee|tea|juice|wine|beer|soda|rum|black coffee',
+  fruitveg: 'apple|lemon|grape|pear|strawberry|potato|tomato|carrot|onion|corn|garlic|avocado|bean|chili pepper|pineapple|watermelon|lettuce|cucumber|coconut|banana|olive',
+  weather: 'rain|snow|wind|cloud|storm|thunder|fog|lightning|hurricane',
+  transport: 'train|car|plane|boat|bus|bicycle|motorcycle|cable car|subway',
+  directions: 'north|south|east|west',
+  bignumbers: 'one hundred|two hundred|three hundred|four hundred|five hundred|seven hundred|nine hundred|one thousand|one million',
+  birds: 'owl|parrot|rooster|hummingbird|chicken|eagle|duck|bird',
+  bugs: 'ant|fly|snail|bee|butterfly|spider'};
 const GROUP_OF = {};
 for (const [gname, list] of Object.entries(PAIR_GROUPS)) for (const w of list.split('|')) GROUP_OF[w] = gname;
 const DIFFS = ['easy', 'medium', 'hard'];
 // Place column: the trip stop's name (Mexico, Cusco, Aguas Calientes, Machu Picchu); accents and capitals don't matter
-const PLACE_KEYS = {mexico: 'MX', cusco: 'CU', 'aguas calientes': 'AC', 'machu picchu': 'MP', sevilla: 'SE', 'san juan': 'PR'};
+const PLACE_KEYS = {mexico: 'MX', cusco: 'CU', 'aguas calientes': 'AC', 'machu picchu': 'MP', sevilla: 'SE', 'san juan': 'PR', 'buenos aires': 'AR', santiago: 'CL', salento: 'CO'};
 const placeOf = s => PLACE_KEYS[String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')] || '';
 const PLACE_SHARE = 1 / 3;   // while at a place, about 1 question in 3 uses that place's words (if any fit your difficulty and categories)
 function parseCSV(txt) {
@@ -1775,34 +2005,100 @@ function showLesson(q) {
 
 // ---------- Spanish-mode places ----------
 // The run starts in Mexico; every 10 correct answers you arrive somewhere new (zoomed-out scene + welcome banner)
+// Places on the trip. icons: roadside things (repeat one to make it more common). stop: what the stop sign says there.
+// ground: the colour of the land. Stop signs now only stand at side streets (the main road has right of way, owner 2026-12-21).
 const PLACES = [
-  {id: 'MX', name: 'MÉXICO', sub: '', ground: 'sand', icons: ['i-cact', 'i-cact', 'i-agave', 'i-agave', 'i-snake', 'i-igu', 'f-mx', 'i-alto', 'i-tope', 'i-curva']},
-  {id: 'CU', name: 'CUSCO', sub: 'PERÚ', ground: 'grass', icons: ['i-alp', 'i-alp', 'i-pon', 'f-pe', 'i-pare', 'i-curva']},
-  {id: 'AC', name: 'AGUAS CALIENTES', sub: 'PERÚ', ground: 'grass', icons: ['i-alp', 'i-pon', 'f-pe', 'i-pare', 'i-curva']},
-  {id: 'MP', name: 'MACHU PICCHU', sub: 'PERÚ', ground: 'grass', icons: ['i-alp', 'i-alp', 'i-pon', 'f-pe', 'i-curva']},
+  {id: 'MX', name: 'MÉXICO', sub: '', ground: 'sand', stop: 'i-alto', lakes: 0,
+    icons: ['i-cact', 'i-cact', 'i-cact', 'i-agave', 'i-agave', 'i-nopal', 'i-nopal', 'i-barrel', 'i-barrel', 'b-adobe', 'b-adobe', 'b-mission', 'i-papel', 'i-snake', 'i-igu', 'f-mx', 'i-tope', 'i-curva']},
+  {id: 'CU', name: 'CUSCO', sub: 'PERÚ', ground: 'grass', stop: 'i-pare', lakes: .35,
+    icons: ['i-alp', 'i-alp', 'i-alp', 'i-eucal', 'i-eucal', 'i-eucal', 'i-incawall', 'i-incawall', 'b-church', 'b-church', 'i-stall', 'i-stall', 'i-cuy', 'i-pon', 'i-rock', 'f-pe', 'i-curva']},
+  {id: 'AC', name: 'AGUAS CALIENTES', sub: 'PERÚ', ground: 'lush', stop: 'i-pare', lakes: .5,
+    icons: ['i-fern', 'i-fern', 'i-fern', 'i-orchid', 'i-orchid', 'i-rock', 'i-rock', 'i-spring', 'i-spring', 'b-hostel', 'b-hostel', 'i-eucal', 'i-alp', 'i-pon', 'f-pe', 'i-curva']},
+  {id: 'MP', name: 'MACHU PICCHU', sub: 'PERÚ', ground: 'grass', stop: 'i-pare', lakes: .2,
+    icons: ['i-alp', 'i-alp', 'i-alp', 'i-terrace', 'i-terrace', 'i-ruin', 'i-ruin', 'b-hut', 'b-hut', 'i-incawall', 'i-orchid', 'i-rock', 'i-pon', 'f-pe', 'i-curva']},
   // Batch 8c: Spain and the Caribbean (road signs say STOP in Spain, PARE in Peru and Puerto Rico, ALTO in Mexico)
-  {id: 'SE', name: 'SEVILLA', sub: 'ESPAÑA', ground: 'sand', icons: ['i-orange', 'i-orange', 'i-olive', 'i-olive', 'f-es', 'i-stop', 'i-curva']},
-  {id: 'PR', name: 'SAN JUAN', sub: 'PUERTO RICO', ground: 'sand', icons: ['i-palm', 'i-palm', 'i-palm', 'f-pr', 'i-pare', 'i-curva']}];
-const OTHER_FLAGS = ['f-ar', 'f-cl', 'f-co'];      // countries without scenery yet: roadside flags only
-const ICON_SIZE = {'i-orange': [8, 9], 'i-olive': [8, 8], 'i-palm': [7, 10], 'i-alto': [5, 9.5], 'i-pare': [5, 9.5], 'i-stop': [5, 9.5], 'i-curva': [5.5, 10], 'i-tope': [5.5, 10], 'i-cact': [6, 10], 'i-agave': [8, 5.5], 'i-snake': [8, 3], 'i-igu': [8, 3], 'i-alp': [7, 9], 'i-pon': [5, 8], f: [6, 9]};
+  {id: 'SE', name: 'SEVILLA', sub: 'ESPAÑA', ground: 'dry', stop: 'i-stop', lakes: .15,
+    icons: ['i-orange', 'i-orange', 'i-orange', 'i-olive', 'i-olive', 'i-olive', 'i-cypress', 'i-cypress', 'b-andalus', 'b-andalus', 'b-andalus', 'i-pots', 'i-fountain', 'f-es', 'i-curva']},
+  {id: 'PR', name: 'SAN JUAN', sub: 'PUERTO RICO', ground: 'beach', stop: 'i-pare', lakes: .45,
+    icons: ['i-palm', 'i-palm', 'i-palm', 'i-palm', 'i-house', 'i-house', 'i-house', 'i-garita', 'i-umbrella', 'i-umbrella', 'i-coqui', 'i-coqui', 'f-pr', 'i-curva']},
+  // Scenery batch (owner, 2026-12-21): the three countries that only had roadside flags get full places
+  {id: 'AR', name: 'BUENOS AIRES', sub: 'ARGENTINA', ground: 'pampa', stop: 'i-pare', lakes: .5,
+    icons: ['i-jacaranda', 'i-jacaranda', 'i-jacaranda', 'i-cow', 'i-cow', 'i-cow', 'i-boca', 'i-boca', 'b-cafe', 'b-cafe', 'i-obelisco', 'f-ar', 'i-curva']},
+  {id: 'CL', name: 'SANTIAGO', sub: 'CHILE', ground: 'dry', stop: 'i-pare', lakes: .4,
+    icons: ['i-araucaria', 'i-araucaria', 'i-araucaria', 'i-vine', 'i-vine', 'i-vine', 'i-copihue', 'i-copihue', 'b-chile', 'b-chile', 'i-rock', 'f-cl', 'i-curva']},
+  {id: 'CO', name: 'SALENTO', sub: 'COLOMBIA', ground: 'lush', stop: 'i-pare', lakes: .45,
+    icons: ['i-waxpalm', 'i-waxpalm', 'i-waxpalm', 'i-coffee', 'i-coffee', 'i-coffee', 'i-balcony', 'i-balcony', 'b-finca', 'b-finca', 'i-jeep', 'i-orchid', 'f-co', 'i-curva']}];
+// Ground colours: base, darker patches, lighter patches
+const GROUND = {sand: ['#f3c47a', '#e8b264', '#f9d699'], grass: ['#7cc576', '#6cb865', '#8fd487'], lush: ['#5fae5a', '#52a050', '#72c06a'],
+  dry: ['#e6cf92', '#d9bf7c', '#efdcaa'], beach: ['#f6e0a8', '#ecd18e', '#fbebc0'], pampa: ['#a9cf6c', '#9ac15e', '#badc80']};
+const ICON_SIZE = {'i-orange': [8, 9], 'i-olive': [8, 8], 'i-palm': [7, 10], 'i-alto': [5, 9.5], 'i-pare': [5, 9.5], 'i-stop': [5, 9.5], 'i-curva': [5.5, 10], 'i-tope': [5.5, 10], 'i-cact': [6, 10], 'i-agave': [8, 5.5], 'i-snake': [8, 3], 'i-igu': [8, 3], 'i-alp': [7, 9], 'i-pon': [5, 8], f: [6, 9],
+  'i-nopal': [7, 8.5], 'i-barrel': [4.5, 5.5], 'b-adobe': [9, 6], 'i-papel': [8, 5], 'i-incawall': [8, 3.6], 'i-eucal': [5, 11.5], 'i-stall': [8, 6.5], 'i-cuy': [4, 2.2],
+  'i-fern': [7, 8], 'i-spring': [8, 5], 'i-orchid': [3.5, 4], 'i-rock': [6, 3], 'i-terrace': [9, 4.2], 'i-ruin': [7, 5.2], 'i-fountain': [6, 4.2], 'i-pots': [8, 4.5], 'i-cypress': [2.7, 9.6],
+  'i-coqui': [3.4, 2.2], 'i-garita': [4.5, 6.8], 'i-house': [7, 6], 'i-umbrella': [5, 4.2], 'i-jacaranda': [8, 8.5], 'i-boca': [7, 6.4], 'i-cow': [6, 3.5], 'i-obelisco': [2.6, 10.5],
+  'i-araucaria': [7, 10.2], 'i-vine': [8, 4], 'i-copihue': [3.5, 3.8], 'i-waxpalm': [4.5, 14], 'i-coffee': [5, 4.2], 'i-jeep': [7, 3.8], 'i-balcony': [7, 7.4],
+  'b-mission': [9, 8.7], 'b-church': [9.5, 9.2], 'b-hostel': [6.5, 7.6], 'b-hut': [7, 6.4], 'b-andalus': [8.5, 7.3], 'b-cafe': [7.5, 7.5], 'b-chile': [9, 4.8], 'b-finca': [8.5, 6.1]};
 let icons = [], nextIcon = 0;
-function clearIcons() { icons = []; $('scen').replaceChildren(); nextIcon = 0; }
+function clearIcons() { icons = []; nextIcon = 0; for (const p2 of PLACES) for (const id of [...p2.icons, p2.stop]) iconPic(id);   // get the pictures ready
+  streets = []; lakes = []; nextStreet = 40; nextLake = 30; }
 function spawnIcon(dt) {
   if ((nextIcon -= v * dt) > 0) return;
-  nextIcon = rnd(22, 48);
-  const pl2 = PLACES[mth.place], id = Math.random() < .15 ? OTHER_FLAGS[ri(0, 2)] : pl2.icons[ri(0, pl2.icons.length - 1)];
+  nextIcon = rnd(5, 11);                           // lots more scenery than before (owner)
+  spawnStreet();
+  const pl2 = PLACES[mth.place], id = pl2.icons[ri(0, pl2.icons.length - 1)];
   const [w, h] = ICON_SIZE[id[0] === 'f' ? 'f' : id], left = Math.random() < .5;
-  const x = left ? rnd(-OX + w / 2, RL - 2 - w / 2) : rnd(RR + 2 + w / 2, W + OX - w / 2);
-  const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-  u.setAttribute('href', '#' + id); el.appendChild(u); $('scen').appendChild(el);
-  icons.push({el, x, y: hzOn() ? Y0 : -2, w, h});
+  if (streets.some(st => st.side !== (left ? 1 : -1) && st.y < Y0 + st.w + 6)) return;   // keep the side street clear
+  // spread out over the land: things far from the road show up in the distance and slide off the side of the screen as you pass
+  const out = Math.random() < .35 ? rnd(0, 6) : rnd(0, 60);
+  const x = left ? RL - 3 - w / 2 - out : RR + 3 + w / 2 + out;
+  icons.push({id, x, y: hzOn() ? Y0 : -2, w, h});
 }
-function placeIcons() {
-  for (const ic of icons) {
-    const k = sk(ic.y), x = sx(ic.x, ic.y), y = sy(ic.y);      // smaller and closer to the road far away
-    Object.assign(ic.el.style, {left: (OX + x - ic.w * k / 2) * S + 'px', top: (y - ic.h * k) * S + 'px', width: ic.w * k * S + 'px', height: ic.h * k * S + 'px',
-      opacity: hzOn() ? clamp(tripP(ic.y) / .1, 0, 1) : 1});
+// Side streets: a T-junction every so often, with a stop sign on the SIDE street (you on the main road have right of way),
+// and small lakes now and then. Both are painted on the ground and move with the road.
+let streets = [], lakes = [], nextStreet = 40, nextLake = 30;
+function addIcon(id, x, y) {
+  const [w, h] = ICON_SIZE[id[0] === 'f' ? 'f' : id];
+  icons.push({id, x, y, w, h});
+}
+function spawnStreet() {
+  const pl2 = PLACES[mth.place];
+  if (nextStreet <= 0) {
+    nextStreet = rnd(90, 170);
+    const side = Math.random() < .5 ? -1 : 1, w = 9;   // street width (world units along the road)
+    streets.push({y: Y0, side, w});
+    // stop sign on the corner of the side street, on the right-hand side of a car coming out of it
+    addIcon(pl2.stop, side > 0 ? RR + 5 : RL - 5, side > 0 ? Y0 - .5 : Y0 + w + 2);
   }
+  if (nextLake <= 0) {
+    nextLake = rnd(70, 150);
+    if (Math.random() < pl2.lakes * 1.6) {
+      const side = Math.random() < .5 ? -1 : 1, rx = rnd(9, 16), ry = rnd(4, 7);
+      const out = rnd(2, 30);
+      if (!streets.some(st => st.side === side && st.y < Y0 + st.w + ry * 2 + 4)) lakes.push({x: side > 0 ? RR + 4 + rx + out : RL - 4 - rx - out, y: Y0 - ry, rx, ry});
+    }
+  }
+}
+// Roadside things are painted on the game canvas: each drawing is turned into a picture once, then drawn at any size
+// (much faster on phones than moving lots of page elements every frame)
+const iconPics = {};
+function iconPic(id) {
+  if (id in iconPics) return iconPics[id];
+  iconPics[id] = null;
+  const sym = document.getElementById(id); if (!sym) return null;
+  const vb = sym.getAttribute('viewBox'), [w, h] = ICON_SIZE[id[0] === 'f' ? 'f' : id], px = S * 1.3 * 1.6 * Math.min(3, devicePixelRatio || 1);
+  const c = document.createElement('canvas'); c.width = Math.ceil(w * px); c.height = Math.ceil(h * px);
+  const img = new Image();
+  img.onload = () => { c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); iconPics[id] = c; };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${c.width}" height="${c.height}">${sym.innerHTML}</svg>`);
+  return null;
+}
+function drawIcons() {
+  for (const ic of [...icons].sort((a, b) => a.y - b.y)) {   // far ones first, so near ones stand in front
+    const pic = iconPic(ic.id); if (!pic) continue;
+    const k = sk(ic.y) * (hzOn() ? 1.3 : 1), x = sx(ic.x, ic.y), y = sy(ic.y);   // smaller and closer to the road far away
+    g.globalAlpha = hzOn() ? clamp(tripP(ic.y) / .1, 0, 1) : 1;
+    g.drawImage(pic, x - ic.w * k / 2, y - ic.h * k, ic.w * k, ic.h * k);
+  }
+  g.globalAlpha = 1;
 }
 // Each run visits every stop once, in a new random order; after the last one, a fresh order (never the same stop twice in a row)
 function newRoute(last) {
@@ -1826,12 +2122,12 @@ function arrive(i) {
   a.hidden = false;
   const k = Math.min(a.offsetWidth / 412, a.offsetHeight / 640);   // offset sizes ignore the pop-in animation's scaling
   $('aUse').setAttribute('href', '#s-' + pl2.id); $('aName').textContent = pl2.name; $('aSub').textContent = pl2.sub;
-  a.style.background = pl2.ground === 'grass' ? '#7d9a4a' : '#e0a458';
+  a.style.background = GROUND[pl2.ground][1];
   Object.assign(a.querySelector('.aroad').style, {width: 72 * k + 'px', marginLeft: -36 * k + 'px'});
   Object.assign(a.querySelector('.acar').style, {width: 12 * k + 'px', height: 20 * k + 'px', marginLeft: -6 * k + 'px'});
   a.hidden = false; a.className = ''; void a.offsetWidth; a.className = 'on';
   $('mathQ').style.visibility = $('boards').style.visibility = 'hidden';
-  mth.arr = 3.2; mth.goPlace = i;
+  mth.arr = 2.2; mth.goPlace = i;   // keep in step with the #arrive animation
   beep(523, .1, 'triangle', .08); setTimeout(() => beep(659, .1, 'triangle', .08), 120); setTimeout(() => beep(784, .2, 'triangle', .08), 240);
 }
 function endArrive() { const a = $('arrive'); a.hidden = true; a.className = ''; $('mathQ').style.visibility = $('boards').style.visibility = ''; }
@@ -1933,10 +2229,12 @@ function updateMath(dt) {
   }
   if (M.arr > 0) {                               // arriving somewhere new: no questions until the scene has played
     M.arr -= dt;
-    if (M.place !== M.goPlace && M.arr < 2.5) { M.place = M.goPlace; showLoc(); }   // new roadside scenery from here on (old icons scroll away)
+    if (M.place !== M.goPlace && M.arr < 1.6) { M.place = M.goPlace; showLoc(); }   // new roadside scenery from here on (old icons scroll away)
     if (M.arr <= 0) endArrive();
   }
-  if (pack === 'es') { spawnIcon(dt); for (const ic of icons) ic.y += v * dt; icons = icons.filter(ic => { if (ic.y < H + 20) return true; ic.el.remove(); return false; }); }
+  if (pack === 'es') { nextStreet -= v * dt; nextLake -= v * dt; for (const o of streets) o.y += v * dt; for (const o of lakes) o.y += v * dt;
+    streets = streets.filter(o => o.y < H + 40); lakes = lakes.filter(o => o.y - o.ry < H + 40);
+    spawnIcon(dt); for (const ic of icons) ic.y += v * dt; icons = icons.filter(ic => { const X = sx(ic.x, ic.y), r = ic.w * sk(ic.y); return ic.y < H + 20 && X - r < W + OX + 2 && X + r > -OX - 2; }); }   // gone off the bottom or the side
   if (M.next > 0 && !(M.arr > 0) && (M.next -= dt) <= 0) {       // glide back to the middle, then the next question
     if (pack === 'es' && M.runLeft <= 0) {                        // end of a run of one type: maybe a new type, with a NEXT card
       const t = nextType(M.type); M.runLeft = ri(3, 5);
@@ -2048,31 +2346,109 @@ function measureHorizon() {
   hzY = Math.min(py() - 70, bottom + 3 + HZ.sky);
 }
 
-const PEAKS = [[0, 5], [.12, 12.5], [.24, 6.5], [.38, 15.5], [.52, 7.5], [.66, 14], [.8, 6], [.92, 11], [1, 5.5]];   // x (0-1 across), height
-function drawSky() {
-  const x0 = -OX - 2, w = W + 2 * OX + 4, sk2 = g.createLinearGradient(0, 0, 0, hzY);
-  sk2.addColorStop(0, '#8fd0ff'); sk2.addColorStop(1, '#dff3ff');
+// Each place gets its own skyline on the horizon (owner: more difference between places). x is 0-1 across, h is height in
+// game units. The question box covers the middle, so the landmarks stand near the sides.
+const PEAKS = [[0, 5], [.12, 12.5], [.24, 6.5], [.38, 15.5], [.52, 7.5], [.66, 14], [.8, 6], [.92, 11], [1, 5.5]];
+const SKY = {
+  MX: {sky: ['#8fd0ff', '#fde9c8'], layers: [['#d9a37a', [[0, 4], [.04, 4], [.06, 9], [.2, 9], [.23, 4], [.35, 5], [.5, 6], [.62, 4], [.75, 5], [.78, 11], [.9, 11], [.93, 5], [1, 4]]]], extra: 'pyramid'},
+  CU: {layers: [['#a3b4cf', [[0, 8], [.1, 16], [.22, 10], [.35, 18], [.5, 11], [.65, 17], [.8, 9], [.92, 15], [1, 8]], 10], ['#7f9a5a', [[0, 4], [.15, 7], [.3, 4], [.5, 6], [.7, 3.5], [.85, 7], [1, 4]]]], extra: 'towers'},
+  AC: {sky: ['#a8d8f0', '#e8f6ff'], layers: [['#3f7440', [[0, 10], [.06, 20], [.13, 8], [.2, 17], [.3, 9], [.42, 19], [.55, 10], [.66, 21], [.76, 9], [.86, 18], [.94, 10], [1, 14]]]], extra: 'mist'},
+  MP: {layers: [['#8fa8c8', PEAKS, 10], ['#3f7440', [[0, 3], [.7, 3], [.78, 12], [.82, 20], [.86, 21], [.9, 14], [.95, 5], [1, 4]]]], extra: 'terraces'},
+  SE: {sky: ['#8fd0ff', '#fff1d6'], layers: [['#cbb98a', [[0, 3], [.2, 5], [.4, 3], [.6, 4.5], [.8, 3], [1, 4]]]], extra: 'giralda'},
+  PR: {sky: ['#7fd0ff', '#e6f7ff'], layers: [['#6fae8a', [[0, 0], [.82, 0], [.88, 5], [.95, 6], [1, 4]]]], extra: 'sea'},
+  AR: {sky: ['#9ad6ff', '#eef8ff'], layers: [], extra: 'city'},
+  CL: {layers: [['#8f9cc8', [[0, 12], [.1, 22], [.22, 14], [.35, 24], [.5, 15], [.65, 23], [.78, 13], [.9, 21], [1, 12]], 8]], extra: 'tower'},
+  CO: {layers: [['#6fa86a', [[0, 7], [.15, 11], [.3, 6], [.5, 10], [.7, 6], [.85, 11], [1, 7]]], ['#4f9a4a', [[0, 3], [.2, 6], [.4, 3], [.6, 5], [.8, 3], [1, 5]]]], extra: 'waxpalms'}};
+function drawSky(id) {
+  const sp = SKY[id] || SKY.CU, x0 = -OX - 2, w = W + 2 * OX + 4, X = f => x0 + f * w, cols = sp.sky || ['#8fd0ff', '#dff3ff'];
+  const sk2 = g.createLinearGradient(0, 0, 0, hzY); sk2.addColorStop(0, cols[0]); sk2.addColorStop(1, cols[1]);
   g.fillStyle = sk2; g.fillRect(x0, -2, w, hzY + 2.5);
-  const pt = ([x, h]) => [x0 + x * w, hzY - h];
-  g.fillStyle = '#9aa7d6'; g.beginPath(); g.moveTo(x0, hzY);
-  for (const pk of PEAKS) g.lineTo(...pt(pk));
-  g.lineTo(x0 + w, hzY); g.closePath(); g.fill();
-  g.fillStyle = '#fffdf7';                        // snow caps on the tall peaks, following each slope
-  for (let i = 1; i < PEAKS.length - 1; i++) {
-    if (PEAKS[i][1] < 10) continue;
-    const [px2, py2] = pt(PEAKS[i]), [lx, ly] = pt(PEAKS[i - 1]), [rx, ry] = pt(PEAKS[i + 1]), t = 3.4 / PEAKS[i][1];
-    g.beginPath(); g.moveTo(px2, py2); g.lineTo(px2 + (rx - px2) * t, py2 + (ry - py2) * t); g.lineTo(px2 + (lx - px2) * t, py2 + (ly - py2) * t); g.closePath(); g.fill();
+  if (sp.extra === 'sea') {                       // San Juan: the sea on the horizon
+    g.fillStyle = '#2fa3d6'; g.fillRect(x0, hzY - 4, w, 4.5);
+    g.fillStyle = '#bfe8f6'; for (let i = 0; i < 9; i++) g.fillRect(X((i * .113 + .03) % 1), hzY - 3 + (i % 3), 3, .35);
+  }
+  for (const [col, pts, snowAt] of sp.layers) {
+    g.fillStyle = col; g.beginPath(); g.moveTo(x0, hzY + .5);
+    for (const [x, h] of pts) g.lineTo(X(x), hzY - h);
+    g.lineTo(x0 + w, hzY + .5); g.closePath(); g.fill();
+    if (snowAt) {                                 // snow caps on the tall peaks, following each slope
+      g.fillStyle = '#fffdf7';
+      for (let i = 1; i < pts.length - 1; i++) {
+        if (pts[i][1] < snowAt) continue;
+        const px2 = X(pts[i][0]), py2 = hzY - pts[i][1], t = (id === 'CL' ? 6.5 : 3.4) / pts[i][1];
+        const [lx, lh] = pts[i - 1], [rx, rh] = pts[i + 1];
+        g.beginPath(); g.moveTo(px2, py2); g.lineTo(px2 + (X(rx) - px2) * t, py2 + (pts[i][1] - rh) * t); g.lineTo(px2 + (X(lx) - px2) * t, py2 + (pts[i][1] - lh) * t); g.closePath(); g.fill();
+      }
+    }
+  }
+  const e = sp.extra;
+  if (e === 'pyramid') {                          // México: a stepped pyramid
+    g.fillStyle = '#c98f6a'; for (let i = 0; i < 4; i++) g.fillRect(X(.12) - 6 + i * 1.4, hzY - 2 - i * 2, 12 - i * 2.8, 2.2);
+    g.fillRect(X(.12) - 1, hzY - 10.5, 2, 2);
+  } else if (e === 'towers') {                    // Cusco: the twin church towers
+    g.fillStyle = '#c9b48a'; for (const fx of [.86, .9]) { g.fillRect(X(fx) - 1, hzY - 11, 2.4, 11); g.beginPath(); g.arc(X(fx) + .2, hzY - 11, 1.3, Math.PI, 0); g.fill(); }
+    g.fillRect(X(.86), hzY - 6, X(.9) - X(.86), 6);
+  } else if (e === 'mist') {                      // Aguas Calientes: cloud forest mist
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x0, hzY - 7, w, 3); g.fillRect(x0, hzY - 3, w, 1.5);
+  } else if (e === 'terraces') {                  // Machu Picchu: terraces under the big peak
+    g.strokeStyle = 'rgba(200,230,150,.6)'; g.lineWidth = .4;
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(X(.76) + i, hzY - 1 - i * 1.6); g.lineTo(X(.92) - i, hzY - 1 - i * 1.6); g.stroke(); }
+  } else if (e === 'giralda') {                   // Sevilla: the Giralda bell tower and the cathedral
+    const gx = X(.1); g.fillStyle = '#d9b98a';
+    g.fillRect(gx - 1.6, hzY - 14, 3.2, 14); g.fillRect(gx - 1.1, hzY - 17, 2.2, 3); g.fillRect(gx - .6, hzY - 19, 1.2, 2);
+    g.fillRect(gx + 2, hzY - 6, 9, 6); g.beginPath(); g.arc(gx + 6.5, hzY - 6, 2.5, Math.PI, 0); g.fill();
+  } else if (e === 'city') {                      // Buenos Aires: city blocks and the Obelisco
+    g.fillStyle = '#a9b8cf';
+    for (let i = 0; i < 26; i++) { const f = i / 25, h2 = 3 + ((i * 37) % 7); g.fillRect(X(f) - 1.6, hzY - h2, 3.4, h2 + .5); }
+    g.fillStyle = '#eeeae0'; const ox = X(.9); g.beginPath(); g.moveTo(ox - 1, hzY); g.lineTo(ox - .4, hzY - 15); g.lineTo(ox, hzY - 16.4); g.lineTo(ox + .4, hzY - 15); g.lineTo(ox + 1, hzY); g.fill();
+  } else if (e === 'tower') {                     // Santiago: the tall glass tower in front of the Andes
+    g.fillStyle = '#6f86a8'; const tx2 = X(.11); g.beginPath(); g.moveTo(tx2 - 1.8, hzY); g.lineTo(tx2 - 1.2, hzY - 18); g.lineTo(tx2 + 1.2, hzY - 18); g.lineTo(tx2 + 1.8, hzY); g.fill();
+    g.fillStyle = '#8ea3c2'; for (let i = 0; i < 10; i++) { const f = .02 + i * .016, h2 = 3 + (i * 5) % 5; g.fillRect(X(f), hzY - h2, 1.8, h2); }
+  } else if (e === 'waxpalms') {                  // Salento: tall wax palms on the hills
+    for (const [fx, h2] of [[.05, 15], [.09, 18], [.13, 13], [.88, 17], [.92, 14], [.96, 19]]) {
+      g.fillStyle = '#d8d2c2'; g.fillRect(X(fx) - .25, hzY - h2, .5, h2);
+      g.fillStyle = '#2f7a3a'; blob(X(fx), hzY - h2, 1.6, .8);
+    }
   }
 }
-function drawGroundH(grassy) {
-  g.fillStyle = grassy ? ART.grass : ART.sand; g.fillRect(-OX - 2, hzY, W + 2 * OX + 4, H + 4 - hzY);
+function drawLakes() {                            // small lakes beside the road
+  for (const lk of lakes) {
+    if (lk.y + lk.ry < Y0) continue;
+    const yc = Math.max(lk.y, Y0), cx = sx(lk.x, yc), cy = (sy(lk.y - lk.ry) + sy(lk.y + lk.ry)) / 2, ry = (sy(lk.y + lk.ry) - sy(lk.y - lk.ry)) / 2, rx = lk.rx * sk(yc);
+    if (ry <= .05) continue;
+    g.globalAlpha = clamp(hzF(tripP(lk.y)) * 6, 0, 1);
+    g.fillStyle = 'rgba(120,90,50,.25)'; g.beginPath(); g.ellipse(cx, cy + ry * .12, rx * 1.08, ry * 1.12, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#4aa8d8'; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#7cc8ec'; g.beginPath(); g.ellipse(cx - rx * .25, cy - ry * .3, rx * .45, ry * .25, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#3f8a45'; g.lineWidth = .35 * sk(yc) + .1;   // reeds at one end
+    for (let i = 0; i < 4; i++) { const rxp = cx + rx * (.72 + i * .07), b = cy + ry * .2; g.beginPath(); g.moveTo(rxp, b); g.lineTo(rxp + .2, b - 2.4 * sk(yc)); g.stroke(); }
+  }
+  g.globalAlpha = 1;
+}
+function drawStreets() {                          // side streets: T-junctions, the main road keeps going (it has right of way)
+  for (const st of streets) {
+    if (st.y + st.w < Y0) continue;
+    g.globalAlpha = clamp(hzF(tripP(st.y + st.w)) * 6, 0, 1);
+    const near = st.side > 0 ? RR + .1 : RL - .1, far = st.side > 0 ? W + OX + 400 : -OX - 400, a = Math.min(near, far), b = Math.max(near, far);
+    g.fillStyle = ART.road; quadW(st.y, st.y + st.w, a, b);
+    g.fillStyle = ART.line;                         // dashed centre line
+    for (let x = near + st.side * 6; Math.abs(x - near) < 120; x += st.side * 7) quadW(st.y + st.w / 2 - .3, st.y + st.w / 2 + .3, Math.min(x, x + st.side * 3.5), Math.max(x, x + st.side * 3.5));
+    // the stop line is on the side street, across the half that drives toward the main road
+    const ya = st.side > 0 ? st.y : st.y + st.w / 2, sl = st.side > 0 ? RR + 3 : RL - 3;
+    g.fillStyle = '#fffdf7'; quadW(ya, ya + st.w / 2, Math.min(sl, sl + st.side * 1.1), Math.max(sl, sl + st.side * 1.1));
+  }
+  g.globalAlpha = 1;
+}
+function drawGroundH(ground) {
+  const GC = GROUND[ground] || GROUND.sand;
+  g.fillStyle = GC[0]; g.fillRect(-OX - 2, hzY, W + 2 * OX + 4, H + 4 - hzY);
   const so = scroll % 64, yb = yBottom(), half = (W / 2 + OX) / HZ.narrow + 96;
   for (let y0 = Math.floor((Y0 - so) / 64) * 64 + so - 64; y0 < yb + 64; y0 += 64)
     for (let x0 = Math.floor((W / 2 - half) / 96) * 96; x0 < W / 2 + half; x0 += 96)
       for (const p of PATCH) {
         const y = y0 + p.y; if (y < Y0 || y > yb + 8) continue;
         const k = sk(y), x = sx(x0 + p.x, y); if (x < -OX - 14 || x > W + OX + 14) continue;
-        g.fillStyle = p.lite ? (grassy ? ART.grassLite : ART.sandLite) : (grassy ? ART.grassDark : ART.sandDark);
+        g.fillStyle = p.lite ? GC[2] : GC[1];
         blob(x, sy(y), p.rx * k, p.ry * k);
       }
 }
@@ -2175,7 +2551,7 @@ function update(dt) {
   }
   for (const d of deco) d.y += vs * dt;
   deco = deco.filter(d => d.y < H + 12);
-  engine();
+  music();
 }
 
 // ---------- Drawing (smooth cartoon art; the old pixel version is saved on branch pixel-art-v1) ----------
@@ -2282,7 +2658,8 @@ function draw() {
   if (shake > 0) g.translate(rnd(-1.5, 1.5), rnd(-1.5, 1.5));
   const yt = -2, yb = H + 2;
   if (hzOn()) {                                   // a run: the horizon road (signs come from far away under the question box)
-    drawSky(); drawGroundH(PLACES[mth.place || 0].ground === 'grass'); drawRoadH();
+    const pl2 = PLACES[mth.place || 0];
+    drawSky(pl2.id); drawGroundH(pl2.ground); drawLakes(); drawRoadH(); drawStreets(); drawIcons();
     for (const gt of mth.gates) drawGateH(gt);
     drawBoards();
   } else {                                        // the menu: the flat road
@@ -2290,7 +2667,6 @@ function draw() {
     for (const d of deco) drawDeco(d);
     drawRoad(yt, yb);
   }
-  if (mode === 'math') placeIcons();
   drawPlayer(px);
   for (const p of parts) { g.globalAlpha = clamp(p.life * 2, 0, 1); g.fillStyle = p.col; blob(p.x, p.y, .8, .8); }
   g.globalAlpha = 1;
@@ -2300,23 +2676,50 @@ function draw() {
 }
 
 // ---------- Sound (made in code, no files) ----------
-let ac = null, master, eng, engG;
+let ac = null, master;
 function audio() {
   if (ac) { ac.resume?.(); return; }
   try {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     master = ac.createGain(); master.gain.value = muted ? 0 : .5; master.connect(ac.destination);
-    eng = ac.createOscillator(); eng.type = 'sawtooth';
-    const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500;
-    engG = ac.createGain(); engG.gain.value = 0;
-    eng.connect(f); f.connect(engG); engG.connect(master); eng.start();
   } catch (e) { ac = null; }
 }
-function engine() {
+// ---------- Music (made in code, no files) ----------
+// A soft, original Spanish-style loop instead of the old engine hum (owner, 2026-12-21): a plucked guitar on the
+// Andalusian chords (Am G F E), a bass, a light shaker and a little marimba-like tune. Plays during a run only.
+const M8 = 60 / 104 / 2;                                     // one eighth note at 104 beats per minute
+const M_CH = [[57, 60, 64], [55, 59, 62], [53, 57, 60], [52, 56, 59]];   // Am G F E (one bar each)
+const M_BASS = [[45, 52], [43, 50], [41, 48], [40, 47]];    // root and fifth of each chord
+const M_TUNE = [69, 0, 72, 0, 76, 0, 74, 72,  71, 0, 74, 0, 71, 0, 67, 0,  69, 0, 72, 0, 77, 76, 74, 72,  71, 0, 68, 0, 71, 0, 0, 0,
+  76, 0, 76, 74, 72, 0, 69, 0,  74, 0, 74, 72, 71, 0, 67, 0,  72, 74, 76, 0, 77, 0, 76, 74,  76, 0, 71, 0, 68, 0, 64, 0];   // 8 bars
+const M_ARP = [0, 1, 2, 1, 0, 1, 2, 1];
+let musG = null, mNext = 0, mStep = 0, mOn = false;
+const mFreq = m => 440 * 2 ** ((m - 69) / 12);
+function tone(at, midi, type, vol, dur, cut) {
+  const o = ac.createOscillator(), gn = ac.createGain();
+  o.type = type; o.frequency.value = mFreq(midi);
+  gn.gain.setValueAtTime(0, at); gn.gain.linearRampToValueAtTime(vol, at + .008); gn.gain.exponentialRampToValueAtTime(.0005, at + dur);
+  let node = o;
+  if (cut) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cut; o.connect(f); node = f; }
+  node.connect(gn); gn.connect(musG); o.start(at); o.stop(at + dur + .03);
+}
+function musicStep(i, at) {
+  const bar = (i >> 3) % 4, e = i % 8, ch = M_CH[bar];
+  tone(at, ch[M_ARP[e]], 'triangle', e % 2 ? .05 : .07, .45, 2200);                 // guitar
+  if (e === 0 || e === 4) tone(at, M_BASS[bar][e ? 1 : 0] - 12, 'sine', .16, .5);    // bass
+  if (M_TUNE[i % 64]) tone(at, M_TUNE[i % 64], 'sine', .06, .3);                     // tune
+  const sh = noiseSrc(), hp = ac.createBiquadFilter(), gn = ac.createGain();         // shaker, louder off the beat
+  hp.type = 'highpass'; hp.frequency.value = 6500; gn.gain.setValueAtTime(e % 2 ? .05 : .025, at); gn.gain.exponentialRampToValueAtTime(.0005, at + .06);
+  sh.connect(hp); hp.connect(gn); gn.connect(musG); sh.start(at); sh.stop(at + .08);
+}
+function music() {
   if (!ac) return;
-  const now = ac.currentTime;
-  eng.frequency.setTargetAtTime(45 + v * .3, now, .1);
-  engG.gain.setTargetAtTime(state === 'play' ? .06 : 0, now, .08);
+  if (!musG) { musG = ac.createGain(); musG.gain.value = 0; musG.connect(master); }
+  const now = ac.currentTime, want = state === 'play' && mode === 'math';
+  musG.gain.setTargetAtTime(want ? .6 : 0, now, .25);   // background level: a bit under the right/wrong sounds
+  if (!want) { mOn = false; return; }
+  if (!mOn || mNext < now - .1) { mOn = true; mNext = now + .06; }   // (re)start cleanly after a pause or a hidden tab
+  while (mNext < now + .25) { musicStep(mStep, mNext); mNext += M8; mStep = (mStep + 1) % 64; }
 }
 function beep(f, d, type = 'square', vol = .12) {
   if (!ac) return;

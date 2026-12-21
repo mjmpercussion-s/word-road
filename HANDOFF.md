@@ -26,6 +26,15 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 - The car leans with its lane. Gaps "___" show as one plain line (question box, missed list, pop text).
 - Test page with all 5 options: proto.html on branch `question-tests`.
 
+## Scenery batch (branch `scenery`, built overnight 2026-12-21, A02-01; NOT live until the owner says "merge")
+- 9 places: the 6 old ones + BUENOS AIRES (AR), SANTIAGO (CL), SALENTO (CO, coffee region). `PLACES` has icons (repeat = more common), `stop` (the country's stop sign), `ground` (`GROUND` colours), `lakes` (chance).
+- Each place has its own skyline (`SKY` + `drawSky`), ground colour, ~4 new roadside items/buildings (symbols `i-*` / `b-*`), arrival scene `s-XX`.
+- Side streets (`streets`, `drawStreets`): T-junctions with the stop sign on the side street (main road has right of way); no random stop signs any more. Lakes (`lakes`, `drawLakes`).
+- Roadside items are painted on the canvas from pictures made once from the SVG symbols (`iconPic`, `drawIcons`), not page elements any more (faster). `#scen` is unused now.
+- Scenery spread into the open land (far things fill the land, slide off the side as you pass); about 4x as much.
+- Arrival box 2.2 s (was 3.2). Engine hum removed; music loop made in code (`music`, `musicStep`; Am-G-F-E guitar, bass, shaker, tune).
+- Words: 530 (+150). Place words for all 9 places. New `PAIR_GROUPS`: directions, bignumbers, birds, bugs.
+
 ## What's in the app
 - `index.html`: the whole game (copied from A01 `main` at commit d7ece3e, incl. the location tag).
   - Menu (approved mockup): WORD ROAD logo, START (opens the Spanish setup screen), language button (`#bLang` → `#ovLang` picker), GAMES link back to Catch Me If You Can, RESET HIGH SCORES (Spanish only).
