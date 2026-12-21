@@ -342,7 +342,7 @@ h1{font-family:var(--fun);font-weight:700;color:var(--cream);letter-spacing:.06e
 #stage.onover #hud2,#stage.onover #locTag{visibility:hidden}
 #ovOver{gap:14px}
 #ovOver.ms{gap:12px}
-#ovOver h1{font-size:clamp(34px,11vw,46px);letter-spacing:.07em;line-height:1.15}
+#ovOver h1{font-size:clamp(34px,11vw,46px);letter-spacing:.07em;line-height:1.15;font-kerning:none}   /* no kerning: it pulled the I and V of LIVES together (owner) */
 #ovOver .dim{font-size:16px;line-height:1.55}
 #newBest{font:700 18px var(--fun);color:var(--gold);letter-spacing:.08em}
 #missed{background:var(--cream);color:var(--dark);border:0;border-radius:22px;box-shadow:0 6px 0 #0002;padding:12px 16px;font:700 16px/1.3 var(--fun)}
@@ -2026,9 +2026,11 @@ const sy = y => hzOn() ? hzY + (py() - hzY) * hzF(tripP(y)) : y;       // world 
 const sk = y => hzOn() ? HZ.narrow + (1 - HZ.narrow) * hzF(tripP(y)) : 1;   // how big things are there (1 at the car)
 const sx = (x, y) => W / 2 + (x - W / 2) * sk(y);                      // world x -> screen x
 const yBottom = () => Y0 + hzP((H + 4 - hzY) / (py() - hzY)) * (py() - Y0);   // world y at the bottom of the screen
-// Signs start bigger than real distance would make them, then grow slowly and evenly (owner). The game's boards are
-// about twice as wide as the test page's, so .55 here starts them at about the same size on screen as the test's 75%.
-const signK = y => clamp(HZ.minScale + (1 - HZ.minScale) * tripP(y), HZ.minScale, 1);
+// Signs: far away they stay at least HZ.minScale big (bigger than real distance would make them, so they're readable).
+// Once real perspective catches up, they grow exactly like the road, so they never look like they shrink as they
+// come closer (owner, 2026-12-21: the old even growth made them look smaller next to the widening road).
+// The game's boards are about twice as wide as the test page's, so .55 starts them at about the test's size on screen.
+const signK = y => { const r = sk(y), m = HZ.minScale; return Math.min(1.4, Math.pow((m ** 4 + r ** 4) / (m ** 4 + 1), .25)); };   // a smooth "bigger of the two", exactly 1 at the car
 const signA = y => clamp(tripP(y) / .08, 0, 1);                        // quick fade-in at the horizon
 
 // The horizon sits just under the TALLEST question box (a two-line sentence with its hint), so it never moves mid-run
