@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Word Road (question test)</title>
 <!-- TEST PAGE (owner request, A02-01): two ways to show the answer signs without hiding them behind the question box.
-     1 FADE + PAUSE, and 3 versions of HORIZON (A subtle, B medium, C deep). Settings in STYLES at the top of the script.
+     1 FADE + PAUSE, and 4 versions of HORIZON (A subtle, B medium, C deep, B+C). Settings in STYLES at the top of the script.
      Simplified on purpose; the real game (index.html) is not changed. Uses words.csv and questions.csv. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,11 +60,13 @@ a{color:var(--orange)}
   <div id="toast"></div>
   <div class="ov on" id="ovStart"><div class="panel">
     <h1>Question test</h1>
-    <p class="sub">Four ways to show the answers without hiding them behind the question box. Try them all.</p>
+    <p class="sub">Five ways to show the answers without hiding them behind the question box. Try them all.</p>
     <button class="btn" data-style="fade">1 · FADE + PAUSE<small>signs fade in under the box, wait, then drive</small></button>
     <button class="btn" data-style="hA">2 · HORIZON A · subtle<small>road narrows a little · signs start at 75% size · dunes</small></button>
     <button class="btn" data-style="hB">3 · HORIZON B · medium<small>signs start at 60% size · hills</small></button>
     <button class="btn" data-style="hC">4 · HORIZON C · deep<small>road narrows a lot · signs start at 50% size · mountains</small></button>
+    <button class="btn" data-style="hBC">5 · HORIZON B+C · NEW<small>between B and C · signs start big (75%) and grow slowly · mountains</small></button>
+    <button class="btn" id="leanBtn" style="background:#2b2d42">CAR LEANS WITH ROAD: ON<small>tap to compare with the car straight</small></button>
     <p class="note">Tap left or right side to change lanes.<br>This is only a test page. <a href="index.html">Back to Word Road</a></p>
   </div></div>
   <div class="ov" id="ovOver"><div class="panel">
@@ -117,9 +119,12 @@ const STYLES = {
   hA: {name: 'HORIZON A · subtle', narrow: .70, minScale: .75, sky: 0, land: 'dunes'},
   hB: {name: 'HORIZON B · medium', narrow: .45, minScale: .60, sky: 24, land: 'hills'},
   hC: {name: 'HORIZON C · deep', narrow: .28, minScale: .50, sky: 60, land: 'mountains'},
+  // B+C: road between B and C; signs start at 75% and grow at an even, slow pace (not faster near the car)
+  hBC: {name: 'HORIZON B+C', narrow: .36, minScale: .75, sky: 42, land: 'mountains', slowGrow: true},
 };
 let style = 'fade', S0 = STYLES.fade, state = 'title', lane = 1, carX = 0, lives = 3, score = 0, streak = 0, correct = 0, asked = 0;
 let gate = null, nextIn = 0, missed = [], recent = [], parts = [], deco = [], shake = 0;
+let lean = true;                    // car leans to follow its lane toward the horizon
 let roadPos = 0;                    // how far the road has moved (in "trip" units: 1 = one sign's whole journey)
 const READ_T = 5.2;                 // seconds a sign takes from appearing to reaching the car
 const HOLD_T = 1.0, FADE_T = .45;   // FADE + PAUSE: wait under the box, and fade-in time
@@ -197,7 +202,7 @@ function update(dt) {
   if (!horizon() && gate.t < HOLD_T) gate.p = 0;          // FADE + PAUSE: wait under the box (the road keeps moving)
   else gate.p += speedP() * dt;
   gate.y = yOf(gate.p) + (horizon() ? 0 : 30);
-  gate.k = horizon() ? S0.minScale + (1 - S0.minScale) * persp(Math.min(1, gate.p)) : 1;
+  gate.k = horizon() ? S0.minScale + (1 - S0.minScale) * (S0.slowGrow ? Math.min(1, gate.p) : persp(Math.min(1, gate.p))) : 1;
   const end = carY() - 40;
   if (!gate.done && gate.y >= end) {
     gate.done = true; asked++;
@@ -276,7 +281,7 @@ function drawGate() {
   g.fillStyle = '#f05a5a'; for (let i = -2; i < 14; i++) { g.beginPath(); g.moveTo(mx + i * 12 * k, my + 18 * k); g.lineTo(mx + i * 12 * k + 6 * k, my + 18 * k); g.lineTo(mx + i * 12 * k + 12 * k, my); g.lineTo(mx + i * 12 * k + 6 * k, my); g.fill(); }
   g.restore();
   for (const i of [0, 2]) {
-    const word = gate.words[i === 0 ? 0 : 1], w2 = (roadW() / 3 - 14) * k, x = laneX(i, y) - w2 / 2;   // signs start at MIN_SCALE size, bigger than true distance would make them
+    const word = gate.words[i === 0 ? 0 : 1], w2 = (roadW() / 3 - 14) * k, off = Math.max(Math.abs(laneX(i, y) - W / 2), w2 / 2 + 5 * k), x = W / 2 + (i - 1) * off - w2 / 2;   // never overlap in the middle   // signs start at MIN_SCALE size, bigger than true distance would make them
     const hit = gate.hit === i, right = gate.side === i;
     g.fillStyle = '#00000026'; rr(x + 3, y - bh / 2 + 5, w2, bh, 16 * k); g.fill();
     g.fillStyle = hit ? (right ? '#2fbf71' : '#ef4b4b') : '#fffdf7'; rr(x, y - bh / 2, w2, bh, 16 * k); g.fill();
@@ -290,6 +295,10 @@ function drawGate() {
 function drawCar() {
   const x = carX, y = carY(), tilt = (laneX(lane, y) - carX) / 300;
   g.save(); g.translate(x, y); g.rotate(tilt);
+  if (lean && horizon()) {   // slant the car like its lane line, so it points at the horizon (top shifts toward the middle)
+    const f = (x - W / 2) / (halfAtP(pOfY(y)) * 2 / 3);
+    g.transform(1, 0, f * roadW() / 3 * (1 - S0.narrow) / (y - horizonY()), 1, 0, 0);
+  }
   g.fillStyle = '#00000030'; blob(4, 8, 30, 46);
   g.fillStyle = '#2b2d42'; for (const [a, b] of [[-25, -24], [25, -24], [-25, 22], [25, 22]]) { rr(a - 6, b - 10, 12, 20, 6); g.fill(); }
   const body = g.createLinearGradient(-24, 0, 24, 0); body.addColorStop(0, '#2f6fe0'); body.addColorStop(.5, '#4f8ff7'); body.addColorStop(1, '#2f6fe0');
@@ -310,6 +319,7 @@ function draw() {
 function steer(d) { if (state !== 'play' || !gate || gate.done) return; lane = Math.max(0, Math.min(2, lane + d)); }
 $('stage').addEventListener('pointerdown', e => { if (e.target.closest('button, a, .panel')) return; steer(e.clientX < W / 2 ? -1 : 1); });
 addEventListener('keydown', e => { if (e.key === 'ArrowLeft') steer(-1); else if (e.key === 'ArrowRight') steer(1); });
+$('leanBtn').addEventListener('click', () => { lean = !lean; $('leanBtn').firstChild.textContent = `CAR LEANS WITH ROAD: ${lean ? 'ON' : 'OFF'}`; });
 for (const b of document.querySelectorAll('[data-style]')) b.addEventListener('click', () => start(b.dataset.style));
 $('again').addEventListener('click', () => start(style));
 $('home').addEventListener('click', () => { state = 'title'; S0 = STYLES.fade; $('ovOver').classList.remove('on'); $('ovStart').classList.add('on'); });
