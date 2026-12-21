@@ -2014,7 +2014,8 @@ function boardLayout(text, w, max1, max2) {
 // The game itself is unchanged: gates still move down in flat "world" units (y from -24 to the car) at the same speed.
 // Only the drawing changes: world spots are shown through a real camera view, so far things are small and slow
 // and near things big and fast, and the road lines, scenery and signs all move together.
-const HZ = {narrow: .36, sky: 5, minScale: .55};  // road width at the horizon (1 = no narrowing); sky (game units) between the question box and the horizon; sign size when it first appears
+const HZQ = new URLSearchParams(location.search);   // test links: ?road=.45 (road width at the horizon), ?signs=old
+const HZ = {narrow: clamp(+HZQ.get('road') || .36, .2, .9), sky: 5, minScale: .55, real: HZQ.get('signs') !== 'old'};   // real = signs follow the road's perspective exactly (consistent, owner 2026-12-21); ?signs=old = the big-far-away version  // road width at the horizon (1 = no narrowing); sky (game units) between the question box and the horizon; sign size when it first appears
 const Y0 = -24;                                   // where gates start (world y) = the horizon
 let hzY = 60;                                     // the horizon line on screen, in game units (set by measureHorizon)
 const hzOn = () => mode === 'math' && state !== 'title';
@@ -2030,7 +2031,8 @@ const yBottom = () => Y0 + hzP((H + 4 - hzY) / (py() - hzY)) * (py() - Y0);   //
 // Once real perspective catches up, they grow exactly like the road, so they never look like they shrink as they
 // come closer (owner, 2026-12-21: the old even growth made them look smaller next to the widening road).
 // The game's boards are about twice as wide as the test page's, so .55 starts them at about the test's size on screen.
-const signK = y => { const r = sk(y), m = HZ.minScale; return Math.min(1.4, Math.pow((m ** 4 + r ** 4) / (m ** 4 + 1), .25)); };   // a smooth "bigger of the two", exactly 1 at the car
+const signK = y => { const r = sk(y), m = HZ.minScale; if (HZ.real) return Math.min(1.4, r);   // test: exactly like the road
+  return Math.min(1.4, Math.pow((m ** 4 + r ** 4) / (m ** 4 + 1), .25)); };   // a smooth "bigger of the two", exactly 1 at the car
 const signA = y => clamp(tripP(y) / .08, 0, 1);                        // quick fade-in at the horizon
 
 // The horizon sits just under the TALLEST question box (a two-line sentence with its hint), so it never moves mid-run
