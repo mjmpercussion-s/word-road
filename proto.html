@@ -173,14 +173,18 @@ function gameOver() {
 
 // ---------- Where things are on screen ----------
 // Everything on the road (signs, lines, kerbs, trees) uses one "trip" position p: 0 = horizon (or top), 1 = the car.
-// HORIZON: screen height follows p^1.7, so far things move slowly and near things fast, all at the same road speed.
-const persp = p => Math.pow(Math.max(0, p), 1.7);
+// HORIZON: real camera perspective. Everything moves at one steady road speed; on screen that looks slow far away
+// and faster up close, exactly like painted lines on a real road (the old p^1.7 curve made things "stick" at the horizon).
+// depth z: 1 at the car, 1/narrow at the horizon. persp(p) = how far down the screen (0 = horizon line, 1 = the car).
+const zOf = p => 1 / S0.narrow + (1 - 1 / S0.narrow) * p;
+const persp = p => (1 / Math.max(.05, zOf(Math.max(0, p))) - S0.narrow) / (1 - S0.narrow);
+const unpersp = f => (1 / (S0.narrow + (1 - S0.narrow) * f) - 1 / S0.narrow) / (1 - 1 / S0.narrow);
 const topY = () => horizon() ? horizonY() : qBottom() + 12;
 const yOf = p => horizon() ? horizonY() + (carY() - horizonY()) * persp(p) : topY() + (carY() - topY()) * p;
-const pMax = () => horizon() ? Math.pow((H + 20 - horizonY()) / (carY() - horizonY()), 1 / 1.7) : (H + 20 - topY()) / (carY() - topY());
+const pMax = () => horizon() ? unpersp((H + 20 - horizonY()) / (carY() - horizonY())) : (H + 20 - topY()) / (carY() - topY());
 const halfAtP = p => roadW() / 2 * (horizon() ? S0.narrow + (1 - S0.narrow) * persp(p) : 1);
 const laneXp = (i, p) => W / 2 + (i - 1) * halfAtP(p) * 2 / 3;
-const pOfY = y => horizon() ? Math.pow(clamp((y - horizonY()) / (carY() - horizonY()), 0, 9), 1 / 1.7) : (y - topY()) / (carY() - topY());
+const pOfY = y => horizon() ? unpersp(clamp((y - horizonY()) / (carY() - horizonY()), 0, 9)) : (y - topY()) / (carY() - topY());
 const laneX = (i, y) => laneXp(i, pOfY(y));
 const speedP = () => 1 / READ_T;               // the road moves at the same pace as the signs
 
@@ -286,9 +290,11 @@ function drawGate() {
     g.fillStyle = '#00000026'; rr(x + 3, y - bh / 2 + 5, w2, bh, 16 * k); g.fill();
     g.fillStyle = hit ? (right ? '#2fbf71' : '#ef4b4b') : '#fffdf7'; rr(x, y - bh / 2, w2, bh, 16 * k); g.fill();
     g.fillStyle = hit ? '#fff' : '#2b2d42'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    let fs = Math.round(26 * k); g.font = `700 ${fs}px Fredoka, system-ui, sans-serif`;
-    while (g.measureText(word).width > w2 - 12 && fs > 10) { fs--; g.font = `700 ${fs}px Fredoka, system-ui, sans-serif`; }
-    g.fillText(word, x + w2 / 2, y + 1);
+    // text grows smoothly: pick the size once at full scale, then scale the drawing (no jumps between whole font sizes)
+    let fs = 26; g.font = `700 ${fs}px Fredoka, system-ui, sans-serif`;
+    const fullW = w2 / k;
+    while (g.measureText(word).width > fullW - 12 && fs > 10) { fs--; g.font = `700 ${fs}px Fredoka, system-ui, sans-serif`; }
+    g.save(); g.translate(x + w2 / 2, y + 1); g.scale(k, k); g.fillText(word, 0, 0); g.restore();
   }
   g.restore();
 }
