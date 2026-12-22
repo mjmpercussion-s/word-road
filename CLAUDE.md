@@ -15,4 +15,4 @@ Read HANDOFF.md first. Until Word Road has its own CHANGE_LIST.md, the plan live
 
 ## Test links (owner rule, 2026-12-22)
 - A test link must open straight on the thing being tested. The owner should never have to play through 10-20 questions (or several tries) to reach it. Add a test shortcut (for example a `?place=CR` style link parameter, a ready-made start state, or a test page) and give the owner the exact link.
-- Word Road has `?place=<ID>` (start the run in that place and show its arrival box; IDs in `PLACES`), `?road=.45` and `?signs=old`.
+- Word Road has `?place=<ID>` (start the run in that place and show its arrival box; IDs in `PLACES`), `?streets=demo` (a side street every few seconds, cycling straight / away / toward), `?road=.45` and `?signs=old`. Combine with `&`.

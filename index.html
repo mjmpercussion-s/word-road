@@ -2115,7 +2115,7 @@ function spawnIcon(dt) {
 }
 // Side streets: a T-junction every so often, with a stop sign on the SIDE street (you on the main road have right of way),
 // and small lakes now and then. Both are painted on the ground and move with the road.
-let streets = [], lakes = [], nextStreet = 40, nextLake = 30;
+let streetN = 0, streets = [], lakes = [], nextStreet = 40, nextLake = 30;
 function addIcon(id, x, y) {
   const [w, h] = ICON_SIZE[id[0] === 'f' ? 'f' : id];
   icons.push({id, x, y, w, h});
@@ -2123,11 +2123,14 @@ function addIcon(id, x, y) {
 function spawnStreet() {
   const pl2 = PLACES[mth.place];
   if (nextStreet <= 0) {
-    nextStreet = rnd(90, 170);
+    // Much less often, with random long stretches in between (owner, 2026-12-22). ?streets=demo = one every few seconds, for testing the look.
+    nextStreet = HZQ.get('streets') === 'demo' ? rnd(110, 160) : Math.random() < .25 ? rnd(160, 300) : rnd(380, 900);
     const side = Math.random() < .5 ? -1 : 1, w = 9;   // street width (world units along the road)
-    streets.push({y: Y0, side, w});
+    // a mix: straight across, angled away from you, or angled toward you
+    const slant = HZQ.get('streets') === 'demo' ? [0, SLANT, -SLANT][streetN++ % 3] : [0, 0, SLANT, -SLANT][ri(0, 3)];
+    streets.push({y: Y0, side, w, slant});
     // stop sign on the corner of the side street, on the right-hand side of a car coming out of it
-    addIcon(pl2.stop, side > 0 ? RR + 5 : RL - 5, (side > 0 ? Y0 - .5 : Y0 + w + 2) - SLANT * 5);
+    addIcon(pl2.stop, side > 0 ? RR + 5 : RL - 5, (side > 0 ? Y0 - .5 : Y0 + w + 2) - slant * 5);
     icons[icons.length - 1].turn = side;   // turned to face the side street (the cars that have to stop)
   }
   if (nextLake <= 0) {
@@ -2506,7 +2509,7 @@ function drawLakes() {                            // small lakes beside the road
   }
   g.globalAlpha = 1;
 }
-const SLANT = .35;                                // side streets head off at a slight angle, away from you (owner)
+const SLANT = .35;                                // how much an angled side street leans (each street picks straight, away or toward you)
 function polyW(pts) {                             // a shape on the ground, given as world points
   g.beginPath(); pts.forEach(([x, y], i) => { const X = sx(x, y), Y = sy(y); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); g.fill();
 }
@@ -2514,7 +2517,7 @@ function drawStreets() {                          // side streets: T-junctions, 
   for (const st of streets) {
     if (st.y + st.w < Y0) continue;
     g.globalAlpha = clamp(hzF(tripP(st.y + st.w)) * 6, 0, 1);
-    const near = st.side > 0 ? RR + .1 : RL - .1, X = d => near + st.side * d, Yo = d => -SLANT * d;   // d = distance along the side street
+    const near = st.side > 0 ? RR + .1 : RL - .1, X = d => near + st.side * d, Yo = d => -st.slant * d;   // d = distance along the side street
     g.fillStyle = ART.road;
     for (let d = 0; d < 150; d += 10) {           // in short pieces, so the part past the horizon is simply left out
       if (st.y + st.w + Yo(d + 10) < Y0) break;
