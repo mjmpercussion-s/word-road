@@ -27,7 +27,7 @@ Word Road is the language-learning driving game split out of A01 "Catch Me If Yo
 - Test page with all 5 options: proto.html on branch `question-tests`.
 
 ## Scenery batch (branch `scenery`, built overnight 2026-12-21, A02-01; NOT live until the owner says "merge")
-- 9 places: the 6 old ones + BUENOS AIRES (AR), SANTIAGO (CL), SALENTO (CO, coffee region). `PLACES` has icons (repeat = more common), `stop` (the country's stop sign), `ground` (`GROUND` colours), `lakes` (chance).
+- 11 places: the 6 old ones + BUENOS AIRES (AR), SANTIAGO (CL), SALENTO (CO, coffee region) + LA HABANA (HA, Cuba) and LA FORTUNA (CR, Costa Rica, Arenal volcano; branch `places2`). `PLACES` has icons (repeat = more common), `stop` (the country's stop sign), `ground` (`GROUND` colours), `lakes` (chance).
 - Each place has its own skyline (`SKY` + `drawSky`), ground colour, ~4 new roadside items/buildings (symbols `i-*` / `b-*`), arrival scene `s-XX`.
 - Side streets (`streets`, `drawStreets`): T-junctions with the stop sign on the side street (main road has right of way); no random stop signs any more. Lakes (`lakes`, `drawLakes`).
 - Roadside items are painted on the canvas from pictures made once from the SVG symbols (`iconPic`, `drawIcons`), not page elements any more (faster). `#scen` is unused now.
