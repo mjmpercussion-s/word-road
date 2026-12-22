@@ -2245,6 +2245,9 @@ function setupMath() {
   $('boards').innerHTML = ''; esRecent = [];
   mth = {gates: [], cur: null, lives: 3, score: 0, correct: 0, asked: 0, streak: 0, bestStreak: 0, missed: [], log: [], T: 6, v: 40, next: 0, glide: false, lock: 0, endIn: 0, place: 0, arr: 0, goPlace: 0, type: 'tr', runLeft: 99, card: 0};
   if (pack === 'es') { qRecent = []; mth.type = nextType(null); mth.runLeft = ri(3, 5); mth.route = newRoute(-1); mth.leg = 0; mth.place = mth.goPlace = mth.route[0]; }
+  // Test links: ?place=CR starts the run in that place and shows its arrival box right away (owner: tests should open on the thing being tested)
+  const tp = pack === 'es' ? PLACES.findIndex(p2 => p2.id === (HZQ.get('place') || '').toUpperCase()) : -1;
+  if (tp >= 0) { mth.route = [tp, ...mth.route.filter(i => i !== tp)]; mth.place = mth.goPlace = tp; setTimeout(() => state === 'play' && mode === 'math' && arrive(tp), 1300); }
   $('typeCard').classList.remove('on'); $('mathQ').classList.remove('dim');
   clearIcons(); endArrive();
   pl = 1; px = tx = LANES[1];
